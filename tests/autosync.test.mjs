@@ -135,6 +135,35 @@ for (const [name, type, opts] of [['Chromium', chromium, { args: ['--mute-audio'
     assert.deepEqual(await watchedOf(B.page), ['1x2', '1x3', '1x4']);
   });
 
+  await check('an open pick stays on the ticket when B\'s changes land (show page and home)', async () => {
+    const ticket = async () => [await A.page.locator('[data-title]').textContent(), await A.page.locator('[data-code]').textContent()];
+    const markOnB = async () => {
+      await B.page.locator('.row[data-k="2x5"] .check').click();
+      await new Promise(r => setTimeout(r, 300));
+      await syncNow(B.page);
+      await syncNow(A.page);
+      await new Promise(r => setTimeout(r, 800)); // the redraw runs after the sync settles
+    };
+    // show page: pick 2x5 from the list, B marks it watched
+    await A.page.locator('.row[data-k="2x5"] .t').click();
+    const picked = await ticket();
+    assert.equal(await A.page.locator('#watchBtn').textContent(), 'Mark as watched');
+    await markOnB();
+    assert.ok((await watchedOf(A.page)).includes('2x5'), 'the mark arrived');
+    assert.deepEqual(await ticket(), picked, 'same episode still on the ticket');
+    await A.page.locator('#watchBtn', { hasText: 'Watched ✓' }).waitFor();
+    assert.ok(await A.page.locator('.row[data-k="2x5"].current.watched').count(), 'row still highlighted, now watched');
+    // home: a random pick survives B un-marking it again
+    await A.page.goto(`${ORIGIN}/?nosw#/`);
+    await A.page.locator('#surpriseBtn').click();
+    await A.page.waitForFunction(() => !document.querySelector('#surpriseBtn').disabled && document.querySelector('[data-ticket]').classList.contains('landed'), null, { timeout: 20000 });
+    const home = [...await ticket(), await A.page.locator('[data-show]').textContent()];
+    await markOnB();
+    assert.ok(!(await watchedOf(A.page)).includes('2x5'), 'the un-mark arrived');
+    assert.deepEqual([...await ticket(), await A.page.locator('[data-show]').textContent()], home, 'same pick still on the home ticket');
+    await A.page.goto(`${ORIGIN}/?nosw#/show/bobs-burgers`);
+  });
+
   await check('a sync with nothing new spends no server write', async () => {
     const before = writes;
     await syncNow(A.page); await syncNow(B.page);
