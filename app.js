@@ -1084,6 +1084,22 @@
   loadIndex().then(route);
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:' && !/[?&]nosw\b/.test(location.search)) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    // An iPhone home screen app resumes the copy in memory instead of reloading, so a new version would
+    // never show. Check for one whenever the app comes back to the front; when the new service worker
+    // takes over (it skips waiting), reload once so the new files run. Not on first install, when
+    // nothing controlled the page before.
+    const hadController = !!navigator.serviceWorker.controller;
+    let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      reloading = true;
+      const go = () => location.reload();
+      if (isSpinning()) setTimeout(go, 1500); else go();
+    });
+    navigator.serviceWorker.register('sw.js').then(reg => {
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') reg.update().catch(() => {});
+      });
+    }).catch(() => {});
   }
 })();
