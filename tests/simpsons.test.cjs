@@ -28,8 +28,8 @@ const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); i
   await page.waitForFunction(() => document.querySelectorAll('#list .row').length > 800);
   const loadMs = Date.now() - t0;
   const rows = await page.locator('#list .row').count();
-  ok(rows === 820, `820 rows rendered (${rows}), page ready in ${loadMs} ms`);
-  ok((await page.textContent('#count')).trim() === '820 episodes', 'count says 820 episodes');
+  ok(rows === 824, `824 rows rendered (${rows}), page ready in ${loadMs} ms`);
+  ok((await page.textContent('#count')).trim() === '824 episodes', 'count says 824 episodes');
   const seasonChips = await page.locator('#seasonChips .chip[data-s]').count();
   ok(seasonChips === 38, `38 season chips (${seasonChips})`);
   ok(await page.locator('#seasonChips.dense').count() === 1, 'season chips use the dense style');
@@ -109,7 +109,7 @@ const ok = (cond, msg) => { console.log((cond ? '  ok   ' : '  FAIL ') + msg); i
   // season filter still works
   await page.click('#seasonChips .chip[data-all]'); // all -> none
   await page.click('#seasonChips .chip[data-s="38"]');
-  ok((await page.textContent('#pool')).match(/^\d+ episodes? in the pot/) && !(await page.textContent('#pool')).startsWith('820'), `season 38 only: ${(await page.textContent('#pool')).trim()}`);
+  ok((await page.textContent('#pool')).match(/^\d+ episodes? in the pot/) && !(await page.textContent('#pool')).startsWith('824'), `season 38 only: ${(await page.textContent('#pool')).trim()}`);
   await page.click('#pickBtn');
   await page.waitForFunction(() => !document.querySelector('[data-ticket]').classList.contains('spinning'));
   ok(/^Season 38 · /.test((await page.textContent('[data-code]')).trim()), `season 38 pick: ${(await page.textContent('[data-code]')).trim()}`);

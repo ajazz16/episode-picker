@@ -17,7 +17,7 @@ async function run(type, name) {
 
   await pg.goto(BASE + '#/'); await pg.waitForSelector('.show-card');
   const sub = await T(pg.locator('#barSub'));
-  check(sub.includes('6 shows') && sub.includes('102 films') && sub.includes('1387 episodes'), 'home bar: ' + sub);
+  check(sub.includes('6 shows') && sub.includes('102 films') && sub.includes('1391 episodes'), 'home bar: ' + sub);
   check((await T(pg.locator('.show-card', { hasText: 'Studio Ghibli' }))).includes('25 films'), 'ghibli card says 25 films');
   check((await T(pg.locator('.show-card', { hasText: "Bob's Burgers" }))).includes('313 episodes'), 'TV card still says episodes');
   check(await T(pg.locator('#surpriseBtn')) === 'Pick something to watch', 'home button wording, all shows');

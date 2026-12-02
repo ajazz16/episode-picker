@@ -89,7 +89,7 @@ def parse_wiki(text, season, extras=None):
     for a, b in zip(starts, starts[1:]):
         block = text[a:b]
         f = {}
-        for m in re.finditer(r'\n\s*\|\s*([\w]+)\s*=\s*([^\n]*)', block):
+        for m in re.finditer(r'\n[ \t]*\|[ \t]*([\w]+)[ \t]*=[ \t]*([^\n]*)', block):  # [ \t], not \s: an empty field mustn't swallow the next line
             f.setdefault(m.group(1), m.group(2))
         dates = re.findall(r'\{\{Start date\|(\d{4})\|(\d{1,2})\|(\d{1,2})', f.get('OriginalAirDate', ''))
         date = '%s-%02d-%02d' % (dates[0][0], int(dates[0][1]), int(dates[0][2])) if dates else ''
