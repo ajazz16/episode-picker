@@ -56,9 +56,30 @@ Only add a crossover when at least two sources confirm it (for Buffy + Angel: Do
 
 Only add an episode when at least two independent sources confirm it (the show's wikis, TVmaze summaries, Wikipedia, published lists). A holiday only mentioned in a gag doesn't count.
 
+## Backup & sync
+
+The **Backup & sync** screen (linked at the bottom of the home page) saves everything on a device, or moves it to another one. Nothing leaves the device except in the file or link you make.
+
+- **Backup file**: a dated `episode-picker-backup-YYYY-MM-DD.json`. On iPhone it opens the share sheet, so it can go straight to Files or iCloud Drive. Restoring shows what's inside first, then offers **Merge** (adds the watched marks, keeps this device's settings) or **Replace** (this device ends up exactly like the file).
+- **Sync link + QR code**: the same data, compressed into a link (`#/import/<code>`). Opening it shows the same Merge or Replace choice. Everything sits after the `#`, so it never reaches a server. With every built-in show fully watched the link is about 750 characters.
+
+One format serves both, and is meant for automatic sync later (`backup.js` documents it):
+
+```
+{ "app": "episode-picker", "version": 1, "exported": "<ISO date>",
+  "state":  <the whole episode-picker-v2 object>,
+  "custom": { "<slug>": { "tvmaze": 123, "name": "...", "color": "#...", ... } } }
+```
+
+- Files keep the full episode lists of shows added from TVmaze, so a restore works offline. Links carry only each added show's TVmaze id, name and colour, and the other device fetches the episodes again (if TVmaze can't be reached, nothing is changed).
+- In links, `watched` is packed by episode key, never by list position: TV marks are one bitset per show, season by season (`{ "n": [eps per season], "b": "<bits>" }`), and film ids travel as 24-bit hashes (`"h"`) matched against the other device's film list. Anything else goes as plain keys (`"x"`).
+- Unknown fields are kept, so newer settings survive a trip through an older copy of the app. Bump `version` only for a change older copies can't read; they then refuse the file with a "newer version" message instead of half-reading it.
+- `qr.js` is a small QR encoder written for this app (no outside code).
+
 ## Files
 
 - `index.html`, `app.js`, `app.css`: the app
+- `backup.js`, `qr.js`: Backup & sync, loaded the first time that screen opens
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
 - `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers, `holidays.json` has holiday episodes)
 - `tools/build_show.py`: builds a show file

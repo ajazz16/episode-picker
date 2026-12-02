@@ -251,6 +251,9 @@
     if (m) return renderShow(decodeURIComponent(m[1]), m[2]);
     if (o) return renderOrder(decodeURIComponent(o[1]));
     if (h.startsWith('/add')) return renderAdd();
+    const bk = h.match(/^\/(backup|import\/(.+))/);
+    if (bk) return loadBackup().then(B => bk[2] ? B.renderLink(backupCtx, bk[2]) : B.renderScreen(backupCtx))
+      .catch(() => { view().innerHTML = '<div class="status">Couldn’t open Backup & sync. Check your connection and try again.</div>'; });
     return renderHome();
   }
 
@@ -302,6 +305,7 @@
         ${cards}
         <a class="add-card" href="#/add"><span><span class="plus">+</span>Add a show</span></a>
       </div>
+      <a class="order-link" href="#/backup"><span><b>Backup & sync</b> Save your watched marks to a file, or move them to another device.</span><span aria-hidden="true">&#8594;</span></a>
       <p class="note">Shows marked “This device” were added in the app and live in this browser only.
       Built-in shows come from TVmaze and Wikipedia. Watched marks are saved in this browser.</p>`;
 
@@ -936,6 +940,31 @@
       }
     });
   }
+
+  // ----- backup & sync (backup.js, loaded on first use) -----
+  let backupLoad = null;
+  const loadScript = src => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
+  const loadBackup = () => backupLoad ||= Promise.all([loadScript('qr.js'), loadScript('backup.js')]).then(() => window.EPBackup)
+    .catch(err => { backupLoad = null; throw err; });
+  // Saves a whole new state + custom shows, or neither (storage full), then reloads them in memory.
+  function commitAll(newState, newCustom) {
+    const before = [localStorage.getItem(STATE_KEY), localStorage.getItem(CUSTOM_KEY)];
+    try {
+      localStorage.setItem(CUSTOM_KEY, JSON.stringify(newCustom));
+      localStorage.setItem(STATE_KEY, JSON.stringify(newState));
+    } catch (_) {
+      [STATE_KEY, CUSTOM_KEY].forEach((k, i) => { try { before[i] === null ? localStorage.removeItem(k) : localStorage.setItem(k, before[i]); } catch (_) {} });
+      return false;
+    }
+    for (const k of Object.keys(state)) delete state[k];
+    Object.assign(state, readJSON(STATE_KEY, {}));
+    state.shows = state.shows || {};
+    for (const k of Object.keys(custom)) delete custom[k];
+    Object.assign(custom, readJSON(CUSTOM_KEY, {}));
+    for (const k of Object.keys(loaded)) delete loaded[k];
+    return true;
+  }
+  const backupCtx = { $, esc, view, setBar, setTheme, toast, route, metaFor, shortName, loadShow, fetchFromTVmaze, state, custom, commit: commitAll, DEFAULT_ACCENT };
 
   // ---------- start ----------
   window.addEventListener('hashchange', route);
