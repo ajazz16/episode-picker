@@ -8,7 +8,7 @@
   const S = window.EpisodeSync;
   // The deployed Worker (tools/sync-worker). With no address the Automatic sync card stays hidden.
   const DEFAULT_URL = 'https://episode-picker-sync.ajazz16.workers.dev';
-  const KEY = 'episode-picker-sync-v1'; // { code, sync, seen, last, error }
+  const KEY = 'episode-picker-sync-v1'; // { code, saved, sync, seen, last, error }
   const DEBOUNCE = 4000, EVERY = 5 * 60 * 1000, TIMEOUT = 15000;
   const CODE_RE = /^[A-Za-z0-9_-]{22}$/;
   const clone = v => JSON.parse(JSON.stringify(v));
@@ -33,7 +33,7 @@
 
   function status() {
     const r = read();
-    return { available: !!url(), on: !!(r && r.code), code: r && r.code, last: r && r.last, error: r && r.error, busy: !!running };
+    return { available: !!url(), on: !!(r && r.code), code: r && r.code, saved: !!(r && r.saved !== false), last: r && r.last, error: r && r.error, busy: !!running };
   }
 
   async function call(method, code, body) {
@@ -131,11 +131,22 @@
   }
 
   // Turn on: with a code from another device, or a new one. Nothing here is dated yet, so the first sync is a plain merge.
+  // A new code starts unsaved: the app asks the person to put it in their password manager until they say they have.
   function turnOn(code) {
     if (code && !CODE_RE.test(code)) return false;
-    if (!write({ code: code || newCode(), sync: S.emptySync(), seen: null, last: null })) return false;
+    if (!write({ code: code || newCode(), saved: !!code, sync: S.emptySync(), seen: null, last: null })) return false;
     start();
     return true;
+  }
+  function markSaved() { const r = read(); if (r) { r.saved = true; write(r); emit(); } }
+  // A pasted code or a whole sync link -> the code, or null
+  function codeFrom(text) {
+    const t = String(text || '').trim();
+    const m = /#\/sync\/([^\s?#]+)/.exec(t);
+    let c = m ? m[1] : t;
+    try { c = decodeURIComponent(c); } catch (_) { return null; }
+    c = c.replace(/\s+/g, ''); // the app shows the code in groups of four
+    return CODE_RE.test(c) ? c : null;
   }
   function turnOff() { clearInterval(every); clearTimeout(timer); write(null); emit(); }
   const linkFor = code => `${location.origin}${location.pathname}#/sync/${code}`;
@@ -148,5 +159,5 @@
     start();
   }
 
-  window.EPAutoSync = { init, changed, syncNow, turnOn, turnOff, status, linkFor, onChange: f => { listeners.add(f); return () => listeners.delete(f); }, CODE_RE };
+  window.EPAutoSync = { init, changed, syncNow, turnOn, turnOff, markSaved, codeFrom, status, linkFor, onChange: f => { listeners.add(f); return () => listeners.delete(f); }, CODE_RE };
 })();

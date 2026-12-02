@@ -331,6 +331,16 @@ mark { background: #ffd970; color: inherit; border-radius: 3px; padding: 0 1px; 
 .choice > button { justify-self: stretch; justify-content: center; }
 .card.backup .choice p { justify-self: start; font-size: 14px; }
 @media (max-width: 560px) { .choice { grid-template-columns: 1fr; text-align: center; } .card.backup .choice p { justify-self: center; } }
+/* automatic sync: the code people save, and the paste-a-code form */
+.sync-code { justify-self: center; font: 600 22px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .5px; word-spacing: 4px;
+  padding: 10px 16px; border: 2px dashed var(--ink); border-radius: 10px; background: var(--paper); color: var(--ink); user-select: all; overflow-wrap: anywhere; }
+.sync-code.small { font-size: 15px; padding: 4px 10px; border-width: 1.5px; }
+.code-line { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; font-size: 14px; color: var(--ink-soft); }
+.card.backup p.tip { font-size: 14px; }
+.code-form { display: grid; gap: 8px; border-top: 2px dashed var(--line); padding-top: 14px; margin-top: 6px; }
+.code-form label { font-size: 14px; color: var(--ink-soft); }
+.code-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.code-row .search { flex: 1 1 220px; min-width: 0; max-width: 420px; }
 
 /* ---------- halloweenies ---------- */
 .row .sub.film-note { font-style: italic; }
