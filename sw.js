@@ -1,9 +1,9 @@
 // Episode Picker service worker: works offline, but always prefers fresh files when online.
-const CACHE = 'episode-picker-v1';
+const CACHE = 'episode-picker-v2';
 const SHELL = [
   './', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'shows/index.json',
+  'shows/index.json', 'shows/watch-orders.json',
 ];
 
 self.addEventListener('install', event => {

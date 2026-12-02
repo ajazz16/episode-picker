@@ -22,5 +22,17 @@
   "seasons": 7,
   "source": "TVmaze, cross-checked with Wikipedia",
   "updated": "2026-12-01"
+ },
+ {
+  "slug": "angel",
+  "name": "Angel",
+  "years": "1999–2004",
+  "network": "The WB",
+  "tvmaze": 428,
+  "color": "#1f3a5f",
+  "count": 110,
+  "seasons": 5,
+  "source": "TVmaze, cross-checked with Wikipedia",
+  "updated": "2026-12-01"
  }
 ]

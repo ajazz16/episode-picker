@@ -1,0 +1,69 @@
+[
+ {
+  "slug": "buffy-angel",
+  "name": "Buffy + Angel",
+  "shows": ["buffy", "angel"],
+  "about": "Both shows in original air order, with each show kept in its own episode order. On nights when both aired, Buffy comes first, as it did on TV.",
+  "sources": "Crossovers confirmed by at least two of: Doux Reviews' Buffy/Angel crossover guide, Wikipedia's episode summaries, TVmaze's episode summaries.",
+  "crossovers": [
+   {
+    "tier": "crossover",
+    "title": "Angel's phone call",
+    "note": "Angel calls Buffy from L.A. and hangs up without a word. Both shows show the call.",
+    "eps": [["buffy", 4, 1], ["angel", 1, 1]]
+   },
+   {
+    "tier": "crossover",
+    "title": "The Gem of Amarra",
+    "note": "Spike hunts a ring that makes vampires unkillable. Oz carries it to Angel in L.A., with Spike close behind.",
+    "eps": [["buffy", 4, 3], ["angel", 1, 3]]
+   },
+   {
+    "tier": "crossover",
+    "title": "Angel's Thanksgiving visit",
+    "note": "A vision sends Angel to Sunnydale to protect Buffy in secret. She finds out and follows him back to L.A.",
+    "eps": [["angel", 1, 7], ["buffy", 4, 8], ["angel", 1, 8]]
+   },
+   {
+    "tier": "crossover",
+    "title": "Faith wakes up",
+    "note": "Faith comes out of her coma, runs from Sunnydale to L.A., and the fallout lands back in Sunnydale.",
+    "eps": [["buffy", 4, 15], ["buffy", 4, 16], ["angel", 1, 18], ["angel", 1, 19], ["buffy", 4, 20]]
+   },
+   {
+    "tier": "crossover",
+    "title": "Shared flashbacks",
+    "note": "The same flashback scenes, seen once from Spike's side and once from Darla's.",
+    "eps": [["buffy", 5, 7], ["angel", 2, 7]]
+   },
+   {
+    "tier": "crossover",
+    "title": "After “The Gift”",
+    "note": "Willow brings Angel news from Sunnydale, and Angel opens season 3 mourning Buffy.",
+    "eps": [["buffy", 5, 22], ["angel", 2, 22], ["angel", 3, 1]]
+   },
+   {
+    "tier": "crossover",
+    "title": "Faith heads to Sunnydale",
+    "note": "Faith and Willow leave L.A. together, and Faith turns up in Sunnydale for the final battle.",
+    "eps": [["angel", 4, 15], ["buffy", 7, 18]]
+   },
+   {
+    "tier": "crossover",
+    "title": "The amulet",
+    "note": "Angel is handed a mysterious amulet in his season finale and brings it to Buffy for her last fight.",
+    "eps": [["angel", 4, 22], ["buffy", 7, 21], ["buffy", 7, 22]]
+   },
+   { "tier": "guest", "note": "Wesley, last seen on Buffy season 3, joins Angel's team.", "eps": [["angel", 1, 10]] },
+   { "tier": "guest", "note": "Darla, from Buffy season 1, comes back.", "eps": [["angel", 1, 22]] },
+   { "tier": "guest", "note": "Drusilla, from Buffy season 2, returns.", "eps": [["angel", 2, 10]] },
+   { "tier": "guest", "note": "Drusilla, from Buffy season 2, returns.", "eps": [["angel", 2, 11]] },
+   { "tier": "guest", "note": "Harmony from Sunnydale turns up in L.A.", "eps": [["angel", 2, 17]] },
+   { "tier": "guest", "note": "Angel comes to Sunnydale after Joyce's death.", "eps": [["buffy", 5, 17]] },
+   { "tier": "guest", "note": "Faith, from Buffy, is back.", "eps": [["angel", 4, 13]] },
+   { "tier": "guest", "note": "Faith, from Buffy, is back.", "eps": [["angel", 4, 14]] },
+   { "tier": "guest", "note": "Spike, from Buffy, joins the cast.", "eps": [["angel", 5, 1]] },
+   { "tier": "guest", "note": "Angel and Spike chase news of Buffy to Rome.", "eps": [["angel", 5, 20]] }
+  ]
+ }
+]

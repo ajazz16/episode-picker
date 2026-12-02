@@ -39,13 +39,55 @@
 
   // ---------- data ----------
   let builtIn = [];
+  let orders = [];
   const loaded = {};
+  const xIndex = new Map(); // "slug:SxE" -> [{ order, group, i }]
   async function loadIndex() {
     try {
       const r = await fetch('shows/index.json', { cache: 'no-cache' });
       builtIn = await r.json();
     } catch (_) { builtIn = []; }
+    try {
+      const r = await fetch('shows/watch-orders.json', { cache: 'no-cache' });
+      orders = r.ok ? await r.json() : [];
+    } catch (_) { orders = []; }
+    xIndex.clear();
+    for (const o of orders) for (const g of o.crossovers || []) g.eps.forEach(([slug, s, e], i) => {
+      const k = `${slug}:${s}x${e}`;
+      if (!xIndex.has(k)) xIndex.set(k, []);
+      xIndex.get(k).push({ order: o, group: g, i });
+    });
     await migrateV1();
+  }
+  const xoversFor = (slug, e) => xIndex.get(`${slug}:${epKey(e)}`) || [];
+  const ordersFor = slug => orders.filter(o => o.shows.includes(slug));
+  const shortName = slug => {
+    const m = metaFor(slug);
+    if (!m) return slug;
+    return ({ 'Buffy the Vampire Slayer': 'Buffy' })[m.name] || m.name;
+  };
+  const epRef = ([slug, s, e]) => `${shortName(slug)} S${pad(s)}E${pad(e)}`;
+  const epHref = ([slug, s, e]) => `#/show/${encodeURIComponent(slug)}/${s}x${e}`;
+  async function epTitle([slug, s, e]) {
+    try { const sh = await loadShow(slug); const x = sh.episodes.find(y => y.s === s && y.e === e); return x ? x.title : ''; } catch (_) { return ''; }
+  }
+  // Crossover / guest notes for the ticket. Fills titles of the other episodes in the background.
+  function xoverHTML(slug, e) {
+    return xoversFor(slug, e).map(({ group: g, i }) => {
+      if (g.tier === 'guest') return `<div class="xo-note"><span class="badge guest">Guest</span> ${esc(g.note)}</div>`;
+      const steps = g.eps.map((ref, j) => j === i
+        ? `<li class="here"><b>${esc(epRef(ref))}</b> (this one)</li>`
+        : `<li><a href="${epHref(ref)}" data-ref="${ref.join('|')}">${esc(epRef(ref))}</a></li>`).join('');
+      return `<div class="xo-note"><span class="badge xo">Crossover</span> <b>${esc(g.title)}</b>, part ${i + 1} of ${g.eps.length}
+        <div>${esc(g.note)}</div><ol class="xo-steps">${steps}</ol></div>`;
+    }).join('');
+  }
+  function fillRefTitles(root) {
+    root.querySelectorAll('a[data-ref]').forEach(async a => {
+      const [slug, s, e] = a.dataset.ref.split('|');
+      const t = await epTitle([slug, +s, +e]);
+      if (t && a.isConnected) a.textContent = `${epRef([slug, +s, +e])}: ${t}`;
+    });
   }
   const allShows = () => {
     const ids = new Set(builtIn.map(s => s.tvmaze));
@@ -127,7 +169,8 @@
     const links = [];
     if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
     if (withShow) links.push(`<a href="#/show/${encodeURIComponent(show.slug)}">Open ${esc(show.name)}</a>`);
-    $('[data-links]', t).innerHTML = links.join('');
+    $('[data-links]', t).innerHTML = links.join('') + xoverHTML(show.slug, e);
+    fillRefTitles(t);
     void t.offsetWidth;
     t.classList.add('landed');
   }
@@ -170,9 +213,11 @@
     cleanup(); cleanup = () => {};
     clearTimeout(spinTimer); spinTimer = null;
     const h = location.hash.replace(/^#/, '') || '/';
-    const m = h.match(/^\/show\/([^/?]+)/);
+    const m = h.match(/^\/show\/([^/?]+)(?:\/(\d+x\d+))?/);
+    const o = h.match(/^\/order\/([^/?]+)/);
     window.scrollTo(0, 0);
-    if (m) return renderShow(decodeURIComponent(m[1]));
+    if (m) return renderShow(decodeURIComponent(m[1]), m[2]);
+    if (o) return renderOrder(decodeURIComponent(o[1]));
     if (h.startsWith('/add')) return renderAdd();
     return renderHome();
   }
@@ -208,6 +253,17 @@
           <div class="pool" id="surprisePool"></div>
         </div>
       </section>
+      ${orders.filter(o => o.shows.every(sl => shows.some(x => x.slug === sl))).map(o => `
+      <div class="section-head"><h2>Watch in order</h2></div>
+      <a class="order-card" href="#/order/${encodeURIComponent(o.slug)}" data-order="${esc(o.slug)}">
+        <div class="stripes">${o.shows.map(sl => `<i style="background:${esc((metaFor(sl) || {}).color || colorFor(sl))}"></i>`).join('')}</div>
+        <div class="oc-body">
+          <div class="oc-name">${esc(o.name)}</div>
+          <div class="oc-next" data-next>Loading...</div>
+          <div class="progress"><i data-prog style="width:0%"></i></div>
+        </div>
+        <span class="oc-go" aria-hidden="true">&#8594;</span>
+      </a>`).join('')}
       <div class="section-head"><h2>Your shows</h2></div>
       <div class="shows">
         ${cards}
@@ -257,10 +313,188 @@
       });
     });
     cleanup = () => setTheme(DEFAULT_ACCENT);
+    document.querySelectorAll('.order-card').forEach(async card => {
+      const o = orders.find(x => x.slug === card.dataset.order);
+      try {
+        const seq = await orderSequence(o);
+        const done = seq.filter(isWatchedRef).length;
+        const next = seq.find(x => !isWatchedRef(x));
+        $('[data-next]', card).innerHTML = next
+          ? `Next up: <b>${esc(shortName(next.slug))} ${code(next.e)}</b> ${esc(next.e.title)}`
+          : 'You’ve finished both shows.';
+        $('[data-prog]', card).style.width = `${Math.round(done / seq.length * 100)}%`;
+        $('.progress', card).setAttribute('aria-label', `${done} of ${seq.length} watched`);
+      } catch (_) { $('[data-next]', card).textContent = 'Couldn’t load the episode lists.'; }
+    });
+  }
+
+  // ----- combined watch order -----
+  const isWatchedRef = x => showState(x.slug).watched.includes(epKey(x.e));
+  async function orderSequence(o) {
+    const data = await Promise.all(o.shows.map(sl => loadShow(sl)));
+    const lists = data.map((sh, i) => sh.episodes.map(e => ({ slug: o.shows[i], e })));
+    const at = lists.map(() => 0), out = [];
+    // Each show stays in its own episode order; the shows interleave by air date.
+    // On a tie the show listed first wins (Buffy aired before Angel on shared nights).
+    for (;;) {
+      let best = -1;
+      lists.forEach((l, i) => {
+        if (at[i] >= l.length) return;
+        if (best < 0 || (l[at[i]].e.airdate || '9999') < (lists[best][at[best]].e.airdate || '9999')) best = i;
+      });
+      if (best < 0) break;
+      out.push(lists[best][at[best]++]);
+    }
+    return out;
+  }
+
+  async function renderOrder(slug) {
+    const o = orders.find(x => x.slug === slug);
+    if (!o) { location.hash = '#/'; return; }
+    let seq;
+    try { seq = await orderSequence(o); } catch (_) {
+      setBar(o.name, '', true);
+      view().innerHTML = '<div class="status">Couldn’t load the episode lists. Check your connection and try again.</div>';
+      return;
+    }
+    const first = metaFor(o.shows[0]);
+    setTheme(first ? first.color : DEFAULT_ACCENT);
+    const nX = (o.crossovers || []).filter(g => g.tier === 'crossover').length;
+    setBar(o.name, `${seq.length} episodes · ${nX} crossovers`, true);
+    const ost = (state.orders ||= {})[slug] ||= { filter: 'all' };
+    let selected = null;
+
+    // Section labels by TV year: each season belongs to the broadcast year (August to July)
+    // its first episode aired in, and a section lists every show's season from that year.
+    const tvYear = d => { const [y, m] = (d || '0000-00').split('-').map(Number); return m >= 8 ? y : y - 1; };
+    const seasonYear = {};
+    seq.forEach(x => { const k = `${x.slug}:${x.e.s}`; if (!(k in seasonYear)) seasonYear[k] = tvYear(x.e.airdate); });
+    const yearLabel = {};
+    o.shows.forEach(sl => Object.entries(seasonYear).forEach(([k, y]) => {
+      const [slug, s] = k.split(':');
+      if (slug === sl) (yearLabel[y] ||= []).push(`${shortName(sl)} S${s}`);
+    }));
+    const eras = seq.map(x => yearLabel[seasonYear[`${x.slug}:${x.e.s}`]].join(' · '));
+
+    view().innerHTML = `
+      <section class="card picker" aria-label="Next up">
+        ${ticketHTML({ code: '', title: '', meta: '' })}
+        <div class="btn-row">
+          <button class="pick-btn" id="doneBtn" type="button">Mark watched</button>
+        </div>
+        <div class="btn-row">
+          <button class="ghost" id="backToNext" type="button" hidden>Back to next up</button>
+          <button class="ghost" id="findBtn" type="button">Show in list</button>
+        </div>
+        <div class="pool" id="orderProgress" style="margin-top:12px"></div>
+      </section>
+      <p class="note">${esc(o.about)}</p>
+      <section aria-label="Watch order">
+        <div class="section-head">
+          <h2>Watch order</h2>
+          <div class="chips" role="radiogroup" aria-label="Show">
+            <button type="button" class="chip" role="radio" data-f="all">Everything</button>
+            <button type="button" class="chip" role="radio" data-f="xo">Crossovers and guests</button>
+          </div>
+        </div>
+        <div id="orderList"></div>
+      </section>
+      <p class="note">${esc(o.sources)}</p>`;
+
+    const nextUp = () => seq.find(x => !isWatchedRef(x));
+    const showTicket = () => {
+      const x = selected || nextUp();
+      const tk = $('[data-ticket]');
+      $('#backToNext').hidden = !selected;
+      const done = seq.filter(isWatchedRef).length;
+      $('#orderProgress').textContent = `${done} of ${seq.length} watched · ${seq.length - done} to go`;
+      if (!x) {
+        tk.classList.add('empty');
+        $('[data-show]', tk).hidden = true;
+        $('[data-code]', tk).textContent = 'All done';
+        $('[data-title]', tk).textContent = 'You’ve finished both shows';
+        $('[data-meta]', tk).textContent = 'Untick an episode below to watch it again.';
+        $('[data-links]', tk).innerHTML = '';
+        $('#doneBtn').hidden = true;
+        return;
+      }
+      $('#doneBtn').hidden = false;
+      fillTicket(view(), metaFor(x.slug) ? { ...metaFor(x.slug), slug: x.slug } : { slug: x.slug, name: x.slug }, x.e, { withShow: true });
+      $('[data-code]', tk).textContent = `${selected ? 'Selected' : 'Next up'} · ${shortName(x.slug)} ${code(x.e)}`;
+      const w = isWatchedRef(x);
+      $('#doneBtn').textContent = w ? 'Watched ✓ (tap to undo)' : 'Mark watched';
+      $('#doneBtn').classList.toggle('done', w);
+      document.querySelectorAll('.row.current').forEach(r => r.classList.remove('current'));
+      const row = document.querySelector(`.row[data-id="${x.slug}:${epKey(x.e)}"]`);
+      if (row) row.classList.add('current');
+    };
+    const toggle = x => {
+      const st = showState(x.slug), k = epKey(x.e);
+      st.watched = st.watched.includes(k) ? st.watched.filter(y => y !== k) : [...st.watched, k];
+      saveState();
+      const row = document.querySelector(`.row[data-id="${x.slug}:${k}"]`);
+      if (row) { const on = isWatchedRef(x); row.classList.toggle('watched', on); const c = $('.check', row); c.textContent = on ? '✓' : ''; c.setAttribute('aria-pressed', on); }
+    };
+    $('#doneBtn').addEventListener('click', () => {
+      const x = selected || nextUp(); if (!x) return;
+      toggle(x);
+      if (!selected) toast(`Marked ${shortName(x.slug)} ${code(x.e)} watched`);
+      selected = null;
+      showTicket();
+    });
+    $('#backToNext').addEventListener('click', () => { selected = null; showTicket(); });
+    $('#findBtn').addEventListener('click', () => {
+      const x = selected || nextUp(); if (!x) return;
+      if (ost.filter === 'xo' && !xoversFor(x.slug, x.e).length) { ost.filter = 'all'; saveState(); renderList(); }
+      const row = document.querySelector(`.row[data-id="${x.slug}:${epKey(x.e)}"]`);
+      if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.focus({ preventScroll: true }); }
+    });
+
+    const renderList = () => {
+      document.querySelectorAll('[data-f]').forEach(b => { const on = b.dataset.f === ost.filter; b.setAttribute('aria-pressed', on); b.setAttribute('aria-checked', on); });
+      let html = '', era = null, open = false;
+      seq.forEach((x, idx) => {
+        const xs = xoversFor(x.slug, x.e);
+        if (ost.filter === 'xo' && !xs.length) return;
+        if (eras[idx] !== era) {
+          if (open) html += '</div></div>';
+          era = eras[idx];
+          html += `<div class="season"><h3>${esc(era)}</h3><div class="rows">`;
+          open = true;
+        }
+        const m = metaFor(x.slug) || {};
+        const w = isWatchedRef(x);
+        const xo = xs.find(y => y.group.tier === 'crossover'), gu = xs.find(y => y.group.tier === 'guest');
+        const sub = xo ? `<span class="sub"><span class="badge xo">Crossover</span> ${esc(xo.group.title)}, part ${xo.i + 1} of ${xo.group.eps.length}</span>`
+          : gu ? `<span class="sub"><span class="badge guest">Guest</span> ${esc(gu.group.note)}</span>` : '';
+        html += `<div class="row${w ? ' watched' : ''}${xo ? ' xo' : ''}" data-id="${x.slug}:${epKey(x.e)}" tabindex="0" role="button" aria-label="${esc(shortName(x.slug) + ' ' + code(x.e) + ' ' + x.e.title)}">
+          <span class="se"><span class="pill-show" style="--c:${esc(m.color || colorFor(x.slug))}">${esc(shortName(x.slug))}</span>${code(x.e)}</span>
+          <span class="t">${esc(x.e.title)}${sub}</span>
+          <span class="d">${esc(fmtDate(x.e.airdate))}</span>
+          <button class="check" type="button" aria-label="Watched" aria-pressed="${w}" title="Mark as watched">${w ? '✓' : ''}</button>
+        </div>`;
+      });
+      if (open) html += '</div></div>';
+      $('#orderList').innerHTML = html;
+      showTicket();
+    };
+    const byId = new Map(seq.map(x => [`${x.slug}:${epKey(x.e)}`, x]));
+    $('#orderList').addEventListener('click', ev => {
+      const row = ev.target.closest('.row'); if (!row) return;
+      const x = byId.get(row.dataset.id);
+      if (ev.target.closest('.check')) { toggle(x); showTicket(); return; }
+      selected = x; showTicket();
+      $('[data-ticket]').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    $('#orderList').addEventListener('keydown', ev => {
+      if ((ev.key === 'Enter' || ev.key === ' ') && ev.target.classList.contains('row')) { ev.preventDefault(); ev.target.click(); }
+    });
+    document.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', () => { ost.filter = b.dataset.f; saveState(); renderList(); }));
+    renderList();
   }
 
   // ----- show page -----
-  async function renderShow(slug) {
+  async function renderShow(slug, preKey) {
     const meta = metaFor(slug);
     let show;
     try { show = await loadShow(slug); } catch (_) { show = null; }
@@ -289,6 +523,9 @@
           <div class="pool" id="pool"></div>
         </div>
       </section>
+      ${ordersFor(slug).map(o => `<a class="order-link" href="#/order/${encodeURIComponent(o.slug)}">
+        <span><b>Watching ${esc(o.shows.map(shortName).join(' and '))} together?</b> See the combined watch order with every crossover marked.</span>
+        <span aria-hidden="true">&#8594;</span></a>`).join('')}
       <section aria-label="All episodes">
         <div class="section-head">
           <h2>All episodes</h2>
@@ -374,7 +611,8 @@
     $('#watchBtn').addEventListener('click', () => current && toggleWatched(current));
 
     // search + list
-    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4)].join(' | ')) }));
+    const xoText = e => xoversFor(slug, e).map(x => x.group.tier === 'crossover' ? 'crossover ' + x.group.title : 'guest ' + x.group.note).join(' ');
+    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), xoText(e)].join(' | ')) }));
     const matches = q => {
       q = norm(q.trim());
       if (!q) return show.episodes;
@@ -406,6 +644,11 @@
       const a = ys[0], b = ys[ys.length - 1];
       return a === b ? a : `${a}–${b}`;
     };
+    const xoLine = e => xoversFor(slug, e).map(({ group: g, i }) => {
+      if (g.tier === 'guest') return `<span class="sub"><span class="badge guest">Guest</span> ${esc(g.note)}</span>`;
+      const others = g.eps.filter((_, j) => j !== i).map(epRef).join(', ');
+      return `<span class="sub"><span class="badge xo">Crossover</span> ${esc(g.title)}, with ${esc(others)}</span>`;
+    }).join('');
     const renderList = () => {
       const q = $('#search').value;
       const res = matches(q);
@@ -420,9 +663,9 @@
           const w = isWatched(e), up = !aired(e);
           const credit = [e.writer && 'Written by ' + e.writer, e.director && 'directed by ' + e.director].filter(Boolean).join(', ');
           const altLine = e.alt && q.trim() && norm(e.alt).includes(norm(q.trim())) ? `<span class="sub">also listed as ${hl(e.alt, q)}</span>` : '';
-          html += `<div class="row${w ? ' watched' : ''}${up ? ' upcoming' : ''}${current && epKey(current) === epKey(e) ? ' current' : ''}" data-k="${epKey(e)}" tabindex="0" role="button" aria-label="${esc(code(e) + ' ' + e.title)}">
+          html += `<div class="row${w ? ' watched' : ''}${up ? ' upcoming' : ''}${xoversFor(slug, e).some(x => x.group.tier === 'crossover') ? ' xo' : ''}${current && epKey(current) === epKey(e) ? ' current' : ''}" data-k="${epKey(e)}" tabindex="0" role="button" aria-label="${esc(code(e) + ' ' + e.title)}">
             <span class="se">${code(e)}</span>
-            <span class="t">${hl(e.title, q)}${altLine}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}</span>
+            <span class="t">${hl(e.title, q)}${altLine}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}</span>
             <span class="d">${up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
             <button class="check" type="button" aria-label="Watched" aria-pressed="${w}" title="Mark as watched">${w ? '✓' : ''}</button>
           </div>`;
@@ -484,6 +727,11 @@
 
     renderChips(); renderPool(); renderList();
     if (meta && meta.count !== show.episodes.length) meta.count = show.episodes.length;
+    if (preKey && byKey.has(preKey)) {
+      show1(byKey.get(preKey));
+      const row = document.querySelector(`.row[data-k="${preKey}"]`);
+      if (row) row.scrollIntoView({ block: 'center' });
+    }
   }
 
   // ----- add a show -----

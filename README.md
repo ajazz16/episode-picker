@@ -10,6 +10,7 @@ Live: https://ajazz16.github.io/episode-picker/
 - **Search** every episode by title, writer, director, year, or codes like `S5E16`, `5x16`, `season 8`, `#300`.
 - **Watched marks** and settings are saved in the browser.
 - **Add a show** from TVmaze right in the app. Those shows are saved on that device only.
+- **Watch orders** for shows that belong together (Buffy + Angel): one combined list in air order, a Next up button, and crossover episodes marked.
 
 ## Built-in shows
 
@@ -25,12 +26,24 @@ It pulls the episode list from TVmaze, reads writer and director credits from Wi
 | --- | --- | --- |
 | Bob's Burgers | 313 (S1 to S16) | |
 | Buffy the Vampire Slayer | 144 (S1 to S7) | Air dates follow Wikipedia where TVmaze differs ("Earshot", "Teacher's Pet") |
+| Angel | 110 (S1 to S5) | |
+
+## Watch orders and crossovers
+
+`shows/watch-orders.json` defines combined watch orders. The app interleaves the shows by air date, keeping each show in its own episode order (the first show listed wins a tie, since Buffy aired before Angel on shared nights).
+
+Each entry in `crossovers` is either:
+
+- `crossover`: a story that runs across both shows. `eps` lists the episodes in the order to watch them; the app shows "part 2 of 3" and links between them.
+- `guest`: a character from the other show appears in one episode.
+
+Only add a crossover when at least two sources confirm it (for Buffy + Angel: Doux Reviews' crossover guide, Wikipedia's episode summaries, TVmaze). Notes are written fresh, never copied.
 
 ## Files
 
 - `index.html`, `app.js`, `app.css`: the app
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
-- `shows/`: built-in show data (`index.json` lists them)
+- `shows/`: built-in show data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers)
 - `tools/build_show.py`: builds a show file
 
 Run locally with `python3 -m http.server 8417` and open http://localhost:8417.

@@ -219,6 +219,52 @@ mark { background: #ffd970; color: inherit; border-radius: 3px; padding: 0 1px; 
   font-size: 14px; z-index: 20; box-shadow: 0 6px 20px rgba(0,0,0,.25);
 }
 
+/* ---------- crossovers + watch order ---------- */
+.badge {
+  display: inline-block; font: 700 11px var(--font); letter-spacing: .5px; text-transform: uppercase;
+  border-radius: 6px; padding: 2px 6px; vertical-align: 1px; white-space: nowrap;
+}
+.badge.xo { background: var(--bun); color: var(--ink); border: 1.5px solid var(--ink); }
+.badge.guest { background: transparent; color: var(--ink-soft); border: 1.5px dashed var(--ink-soft); }
+.row.xo { box-shadow: inset 5px 0 0 var(--bun); }
+.row .se { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
+.pill-show {
+  background: var(--c); color: var(--paper); border-radius: 6px; padding: 1px 6px;
+  font: 700 11px var(--font); letter-spacing: .3px; color: #fffaf0;
+}
+.xo-note {
+  width: 100%; max-width: 560px; margin-top: 10px; text-align: left;
+  background: #fff3cf; border: 2px solid var(--ink); border-radius: 10px; padding: 10px 12px;
+  font-size: 14px; line-height: 1.45; color: var(--ink);
+}
+.xo-note div { margin-top: 4px; color: var(--ink-soft); }
+.xo-steps { margin: 6px 0 0; padding-left: 22px; display: grid; gap: 2px; }
+.xo-steps li.here { color: var(--ink); }
+.ticket .links { flex-direction: column; align-items: center; }
+.ticket .links > a + a { margin-top: -4px; }
+.pick-btn.done { background: var(--pickle); }
+
+.order-card {
+  display: grid; grid-template-columns: 14px 1fr auto; align-items: stretch; text-decoration: none; color: inherit;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius);
+  box-shadow: 4px 4px 0 var(--ink); overflow: hidden; transition: transform .1s, box-shadow .1s;
+}
+.order-card:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+.order-card .stripes { display: grid; border-right: 2px solid var(--ink); }
+.order-card .stripes i { display: block; }
+.oc-body { padding: 14px 16px; display: grid; gap: 8px; min-width: 0; }
+.oc-name { font-family: var(--display); font-size: 24px; line-height: 1.1; }
+.oc-next { font-size: 14px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.oc-next b { color: var(--ink); font-weight: 600; }
+.oc-go { display: grid; place-items: center; padding: 0 18px; font-size: 24px; }
+.order-link {
+  margin-top: 22px; display: flex; gap: 12px; align-items: center; justify-content: space-between;
+  text-decoration: none; color: var(--ink); background: #fff3cf;
+  border: 2px solid var(--ink); border-radius: 12px; padding: 12px 16px; font-size: 14px;
+}
+.order-link:hover { background: #ffeab0; }
+.order-link span:last-child { font-size: 20px; }
+
 @media (max-width: 560px) {
   .row { grid-template-columns: 56px 1fr 36px; }
   .row .d { display: none; }
