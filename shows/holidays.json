@@ -1,0 +1,107 @@
+{
+ "_about": "Holiday episodes. Each one is confirmed by at least two of: the Bob's Burgers Wiki holiday categories, TVmaze episode summaries, Wikipedia (episode summaries and its list of Halloween television specials), and published Halloween episode rankings (BuzzFeed, Popheist).",
+ "bobs-burgers": [
+  {
+   "id": "valentines",
+   "name": "Valentine's Day",
+   "eps": [
+    "3x13",
+    "5x11",
+    "6x7",
+    "7x9",
+    "8x8",
+    "9x13",
+    "11x11",
+    "12x12"
+   ]
+  },
+  {
+   "id": "st-patricks",
+   "name": "St. Patrick's Day",
+   "eps": [
+    "10x16"
+   ]
+  },
+  {
+   "id": "easter",
+   "name": "Easter",
+   "eps": [
+    "7x16"
+   ]
+  },
+  {
+   "id": "mothers-day",
+   "name": "Mother's Day",
+   "eps": [
+    "7x20",
+    "8x19",
+    "12x20",
+    "13x22"
+   ]
+  },
+  {
+   "id": "labor-day",
+   "name": "Labor Day",
+   "eps": [
+    "13x2"
+   ]
+  },
+  {
+   "id": "halloween",
+   "name": "Halloween",
+   "eps": [
+    "3x2",
+    "4x2",
+    "5x2",
+    "6x3",
+    "7x3",
+    "8x3",
+    "9x4",
+    "10x4",
+    "11x4",
+    "12x3",
+    "13x6",
+    "15x4",
+    "16x3"
+   ]
+  },
+  {
+   "id": "thanksgiving",
+   "name": "Thanksgiving",
+   "eps": [
+    "3x5",
+    "4x5",
+    "5x4",
+    "6x4",
+    "7x6",
+    "8x5",
+    "9x7",
+    "10x8",
+    "11x7",
+    "12x8",
+    "13x8"
+   ]
+  },
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "eps": [
+    "3x9",
+    "4x8",
+    "5x6",
+    "6x5",
+    "7x7",
+    "8x6",
+    "8x7",
+    "9x10",
+    "10x10",
+    "11x10",
+    "12x10",
+    "13x10",
+    "14x10",
+    "15x9",
+    "16x9"
+   ]
+  }
+ ]
+}

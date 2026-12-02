@@ -57,8 +57,17 @@
       if (!xIndex.has(k)) xIndex.set(k, []);
       xIndex.get(k).push({ order: o, group: g, i });
     });
+    try {
+      const r = await fetch('shows/holidays.json', { cache: 'no-cache' });
+      holidays = r.ok ? await r.json() : {};
+    } catch (_) { holidays = {}; }
     await migrateV1();
   }
+  // holidays: { slug: [{ id, name, eps: ['3x9', ...] }] }, in calendar order
+  let holidays = {};
+  const holidaysFor = slug => Array.isArray(holidays[slug]) ? holidays[slug] : [];
+  const holidayOf = (slug, e) => holidaysFor(slug).filter(h => h.eps.includes(epKey(e)));
+  const activeHoliday = slug => holidaysFor(slug).find(h => h.id === showState(slug).holiday) || null;
   const xoversFor = (slug, e) => xIndex.get(`${slug}:${epKey(e)}`) || [];
   const ordersFor = slug => orders.filter(o => o.shows.includes(slug));
   const shortName = slug => {
@@ -197,12 +206,15 @@
   }
   const isSpinning = () => spinTimer !== null;
 
-  // pool for one show, honoring its season filter and skip-watched toggle
+  // pool for one show, honoring its holiday or season filter and skip-watched toggle.
+  // A chosen holiday replaces the season filter (holiday episodes span every season).
   function poolFor(show) {
     const st = showState(show.slug);
-    const seasons = st.seasons ? new Set(st.seasons) : null;
+    const hol = activeHoliday(show.slug);
+    const only = hol ? new Set(hol.eps) : null;
+    const seasons = !hol && st.seasons ? new Set(st.seasons) : null;
     const watched = new Set(st.watched);
-    return show.episodes.filter(e => aired(e) && (!seasons || seasons.has(e.s)) && !(st.skipWatched && watched.has(epKey(e))));
+    return show.episodes.filter(e => aired(e) && (!only || only.has(epKey(e))) && (!seasons || seasons.has(e.s)) && !(st.skipWatched && watched.has(epKey(e))));
   }
 
   // ---------- views ----------
@@ -517,7 +529,9 @@
         <button class="pick-btn" id="pickBtn" type="button">Pick a random episode</button>
         <div class="btn-row" id="watchRow" hidden><button class="ghost" id="watchBtn" type="button">Mark as watched</button></div>
         <div class="options">
-          <div class="label">Pick from seasons</div>
+          ${holidaysFor(slug).length ? `<div class="label">Holidays</div>
+          <div class="chips" id="holidayChips" role="radiogroup" aria-label="Holiday"></div>` : ''}
+          <div class="label" id="seasonLabel">Pick from seasons</div>
           <div class="chips" id="seasonChips"></div>
           <div class="toggles"><label><input type="checkbox" id="skipWatched"> Skip episodes I've watched</label></div>
           <div class="pool" id="pool"></div>
@@ -548,17 +562,31 @@
       const p = poolFor(show);
       $('#pool').textContent = p.length
         ? `${p.length} episode${p.length === 1 ? '' : 's'} in the pot`
+        : activeHoliday(slug) ? 'Nothing left in the pot. Pick another holiday or unmark some watched episodes.'
         : 'Nothing left in the pot. Pick more seasons or unmark some watched episodes.';
       $('#pickBtn').disabled = p.length === 0 || isSpinning();
     };
     const renderChips = () => {
       const on = st.seasons ? new Set(st.seasons) : new Set(seasons);
       const allOn = on.size === seasons.length;
+      const hol = activeHoliday(slug);
+      $('#seasonChips').classList.toggle('muted', !!hol);
+      $('#seasonLabel').textContent = hol ? `Pick from seasons (off while ${hol.name} is on)` : 'Pick from seasons';
+      if ($('#holidayChips')) $('#holidayChips').innerHTML = [{ id: '', name: 'Any episode' }, ...holidaysFor(slug)].map(h => {
+        const on = (hol ? hol.id : '') === h.id;
+        return `<button type="button" class="chip hol-chip" role="radio" data-h="${esc(h.id)}" aria-checked="${on}" aria-pressed="${on}">${esc(h.name)}${h.eps ? ` <span class="n">${h.eps.length}</span>` : ''}</button>`;
+      }).join('');
       $('#seasonChips').innerHTML = seasons.map(s => `<button type="button" class="chip" data-s="${s}" aria-pressed="${on.has(s)}" aria-label="Season ${s}">${s}</button>`).join('')
         + `<button type="button" class="chip small" data-all>${allOn ? 'None' : 'All'}</button>`;
     };
+    if ($('#holidayChips')) $('#holidayChips').addEventListener('click', ev => {
+      const b = ev.target.closest('.chip'); if (!b || isSpinning()) return;
+      st.holiday = b.dataset.h || null;
+      saveState(); renderChips(); renderPool(); renderList();
+    });
     $('#seasonChips').addEventListener('click', ev => {
       const b = ev.target.closest('.chip'); if (!b) return;
+      if (st.holiday) { st.holiday = null; saveState(); renderChips(); renderPool(); renderList(); return; } // first tap just switches seasons back on
       const on = st.seasons ? new Set(st.seasons) : new Set(seasons);
       if (b.hasAttribute('data-all')) {
         if (on.size === seasons.length) on.clear(); else seasons.forEach(s => on.add(s));
@@ -612,8 +640,14 @@
 
     // search + list
     const xoText = e => xoversFor(slug, e).map(x => x.group.tier === 'crossover' ? 'crossover ' + x.group.title : 'guest ' + x.group.note).join(' ');
-    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), xoText(e)].join(' | ')) }));
+    const holText = e => holidayOf(slug, e).map(h => 'holiday ' + h.name).join(' ');
+    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), xoText(e), holText(e)].join(' | ')) }));
     const matches = q => {
+      const hol = activeHoliday(slug);
+      const res = matchQuery(q);
+      return hol ? res.filter(e => hol.eps.includes(epKey(e))) : res;
+    };
+    const matchQuery = q => {
       q = norm(q.trim());
       if (!q) return show.episodes;
       const m = q.match(/^s(?:eason)?\s*(\d{1,4})\s*(?:e(?:p(?:isode)?)?\s*(\d{1,3}))?$/) || q.match(/^(\d{1,4})x(\d{1,3})$/);
@@ -649,10 +683,17 @@
       const others = g.eps.filter((_, j) => j !== i).map(epRef).join(', ');
       return `<span class="sub"><span class="badge xo">Crossover</span> ${esc(g.title)}, with ${esc(others)}</span>`;
     }).join('');
+    const holLine = e => {
+      const hs = holidayOf(slug, e);
+      return hs.length ? `<span class="sub">${hs.map(h => `<span class="badge hol" data-hol="${esc(h.id)}">${esc(h.name)}</span>`).join(' ')}</span>` : '';
+    };
     const renderList = () => {
       const q = $('#search').value;
       const res = matches(q);
-      $('#count').textContent = q.trim() ? `${res.length} of ${show.episodes.length} episodes match` : `${show.episodes.length} episodes`;
+      const hol = activeHoliday(slug);
+      $('#count').textContent = hol
+        ? (q.trim() ? `${res.length} of ${hol.eps.length} ${hol.name} episodes match` : `${hol.eps.length} ${hol.name} episode${hol.eps.length === 1 ? '' : 's'}`)
+        : q.trim() ? `${res.length} of ${show.episodes.length} episodes match` : `${show.episodes.length} episodes`;
       if (!res.length) { $('#list').innerHTML = '<div class="none">No episodes match that. Try a different word.</div>'; return; }
       const by = new Map();
       res.forEach(e => { if (!by.has(e.s)) by.set(e.s, []); by.get(e.s).push(e); });
@@ -665,7 +706,7 @@
           const altLine = e.alt && q.trim() && norm(e.alt).includes(norm(q.trim())) ? `<span class="sub">also listed as ${hl(e.alt, q)}</span>` : '';
           html += `<div class="row${w ? ' watched' : ''}${up ? ' upcoming' : ''}${xoversFor(slug, e).some(x => x.group.tier === 'crossover') ? ' xo' : ''}${current && epKey(current) === epKey(e) ? ' current' : ''}" data-k="${epKey(e)}" tabindex="0" role="button" aria-label="${esc(code(e) + ' ' + e.title)}">
             <span class="se">${code(e)}</span>
-            <span class="t">${hl(e.title, q)}${altLine}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}</span>
+            <span class="t">${hl(e.title, q)}${altLine}${holLine(e)}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}</span>
             <span class="d">${up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
             <button class="check" type="button" aria-label="Watched" aria-pressed="${w}" title="Mark as watched">${w ? '✓' : ''}</button>
           </div>`;

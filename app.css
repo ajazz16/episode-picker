@@ -122,6 +122,10 @@ main { max-width: 980px; margin: 0 auto; padding: 20px 16px calc(env(safe-area-i
 }
 .chip[aria-pressed="true"] { background: var(--bun); }
 .chip.small { background: transparent; border-style: dashed; }
+.chip .n { font-weight: 500; color: var(--ink-soft); margin-left: 2px; }
+.chip[aria-pressed="true"] .n { color: var(--ink); }
+.chips.muted .chip { opacity: .4; }
+.badge.hol { background: var(--cream); color: var(--ink); border: 1.5px solid var(--ink-soft); text-transform: none; letter-spacing: 0; }
 .toggles { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 14px; }
 .toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
 .toggles input { width: 18px; height: 18px; accent-color: var(--accent); }
