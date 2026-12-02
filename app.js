@@ -33,7 +33,9 @@
   const STATE_KEY = 'episode-picker-v2';
   const CUSTOM_KEY = 'episode-picker-custom-v1';
   const readJSON = (k, fallback) => { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch (_) { return fallback; } };
-  const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (_) { return false; } };
+  const writeJSON = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (_) { return false; } if (k === STATE_KEY || k === CUSTOM_KEY) syncChanged(); return true; };
+  // automatic sync (autosync.js) hears about every save of watched marks, settings or added shows
+  const syncChanged = opts => { if (window.EPAutoSync) window.EPAutoSync.changed(opts); };
 
   const state = readJSON(STATE_KEY, { shows: {}, pickFrom: 'all' });
   state.shows = state.shows || {};
@@ -325,8 +327,8 @@
     if (m) return renderShow(decodeURIComponent(m[1]), m[2]);
     if (o) return renderOrder(decodeURIComponent(o[1]));
     if (h.startsWith('/add')) return renderAdd();
-    const bk = h.match(/^\/(backup|import\/(.+))/);
-    if (bk) return loadBackup().then(B => bk[2] ? B.renderLink(backupCtx, bk[2]) : B.renderScreen(backupCtx))
+    const bk = h.match(/^\/(backup|import\/(.+)|sync\/(.+))/);
+    if (bk) return loadBackup().then(B => bk[2] ? B.renderLink(backupCtx, bk[2]) : bk[3] ? B.renderJoin(backupCtx, bk[3]) : B.renderScreen(backupCtx))
       .catch(() => { view().innerHTML = '<div class="status">Couldn’t open Backup & sync. Check your connection and try again.</div>'; });
     return renderHome();
   }
@@ -1057,10 +1059,11 @@
   // ----- backup & sync (backup.js, loaded on first use) -----
   let backupLoad = null;
   const loadScript = src => new Promise((ok, fail) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = fail; document.head.appendChild(s); });
-  const loadBackup = () => backupLoad ||= Promise.all([loadScript('qr.js'), loadScript('backup.js')]).then(() => window.EPBackup)
+  const loadBackup = () => backupLoad ||= Promise.all([loadScript('qr.js'), loadScript('backup.js'), loadScript('sync-merge.js')])
+    .then(() => loadScript('autosync.js')).then(() => { window.EPAutoSync.init(syncCtx); return window.EPBackup; })
     .catch(err => { backupLoad = null; throw err; });
   // Saves a whole new state + custom shows, or neither (storage full), then reloads them in memory.
-  function commitAll(newState, newCustom) {
+  function commitAll(newState, newCustom, opts) {
     const before = [localStorage.getItem(STATE_KEY), localStorage.getItem(CUSTOM_KEY)];
     try {
       localStorage.setItem(CUSTOM_KEY, JSON.stringify(newCustom));
@@ -1075,13 +1078,19 @@
     for (const k of Object.keys(custom)) delete custom[k];
     Object.assign(custom, readJSON(CUSTOM_KEY, {}));
     for (const k of Object.keys(loaded)) delete loaded[k];
+    syncChanged(opts);
     return true;
   }
   const backupCtx = { $, esc, view, setBar, setTheme, toast, route, metaFor, shortName, loadShow, fetchFromTVmaze, state, custom, commit: commitAll, DEFAULT_ACCENT };
+  // What automatic sync needs. applied(): another device's changes just landed, so redraw where we are.
+  const syncCtx = { state, custom, commit: commitAll, fetchFromTVmaze, loadBackup,
+    applied: async () => { if (/^#\/(backup|import|sync)/.test(location.hash)) return; const y = window.scrollY; await route(); window.scrollTo(0, y); } };
 
   // ---------- start ----------
   window.addEventListener('hashchange', route);
   loadIndex().then(route);
+  // automatic sync is on for this device: start it (the scripts load in the background)
+  if (readJSON('episode-picker-sync-v1', null)) loadBackup().catch(() => {});
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:' && !/[?&]nosw\b/.test(location.search)) {
     // An iPhone home screen app resumes the copy in memory instead of reloading, so a new version would

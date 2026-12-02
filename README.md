@@ -93,7 +93,7 @@ Only add an episode when at least two independent sources confirm it (the show's
 
 ## Backup & sync
 
-The **Backup & sync** screen (linked at the bottom of the home page) saves everything on a device, or moves it to another one. Nothing leaves the device except in the file or link you make.
+The **Backup & sync** screen (linked at the bottom of the home page) saves everything on a device, moves it to another one, or keeps a person's devices in step automatically. Without automatic sync, nothing leaves the device except in the file or link you make.
 
 - **Backup file**: a dated `episode-picker-backup-YYYY-MM-DD.json`. On iPhone it opens the share sheet, so it can go straight to Files or iCloud Drive. Restoring shows what's inside first, then offers **Merge** (adds the watched marks, keeps this device's settings) or **Replace** (this device ends up exactly like the file).
 - **Sync link + QR code**: the same data, compressed into a link (`#/import/<code>`). Opening it shows the same Merge or Replace choice. Everything sits after the `#`, so it never reaches a server. With every built-in show fully watched the link is about 750 characters.
@@ -111,10 +111,19 @@ One format serves both, and is meant for automatic sync later (`backup.js` docum
 - Unknown fields are kept, so newer settings survive a trip through an older copy of the app. Bump `version` only for a change older copies can't read; they then refuse the file with a "newer version" message instead of half-reading it.
 - `qr.js` is a small QR encoder written for this app (no outside code).
 
+### Automatic sync
+
+Each person turns it on once and gets a sync code (128 random bits). Their other devices join by opening the sync link (`#/sync/<code>`) or scanning its QR. Nobody signs in: the code is the only secret. The Worker runs at `https://episode-picker-sync.ajazz16.workers.dev` (`DEFAULT_URL` in `autosync.js`; with it empty, the card is hidden).
+
+- A device syncs when the app opens, when it comes back to the front, every 5 minutes while open, and a few seconds after a change.
+- It sends backup format **version 2**, which is version 1 plus `sync`: change clocks for every watched mark, each show's settings, the top-level settings and each added show. `sync-merge.js` merges two of them. The newest change wins per episode, so un-marking syncs too. Marks made before sync was on count as undated, so they just combine.
+- The server is `tools/sync-worker/`, a Cloudflare Worker on the free plan with KV storage. It uses the same merge, and its README has the one-time setup. Files and links are still written as version 1.
+
 ## Files
 
 - `index.html`, `app.js`, `app.css`: the app
 - `backup.js`, `qr.js`: Backup & sync, loaded the first time that screen opens
+- `autosync.js`, `sync-merge.js`: automatic sync (loaded with Backup & sync, or at start when it's on); `tools/sync-worker/`: its server
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
 - `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers, `holidays.json` has holiday episodes)
 - `filmsheet.js`: reads a film list published from a Google Sheet (Halloweenies)

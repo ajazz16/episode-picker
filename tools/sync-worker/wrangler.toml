@@ -1,0 +1,12 @@
+name = "episode-picker-sync"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Pages that may call the Worker. Add http://localhost:<port> while testing locally.
+ALLOWED_ORIGINS = "https://ajazz16.github.io"
+
+[[kv_namespaces]]
+binding = "SYNC"
+# Created 2026-12-02 with `npx wrangler kv namespace create SYNC`.
+id = "73e686910eea4911b82eb251788f504d"
