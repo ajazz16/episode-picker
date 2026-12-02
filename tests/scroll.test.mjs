@@ -1,14 +1,16 @@
 import { chromium, webkit } from 'playwright';
 const base = process.env.BASE || 'http://127.0.0.1:8417'; let fail = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fail++; };
+// Wait for the target episode's own row: after an in-app jump the previous show's current row is still
+// there until the new list arrives, so plain '.row.current' can match the old page.
 const centered = r => Math.abs(r.mid - r.h / 2) < 60;
 for (const [n, t] of [['chromium', chromium], ['webkit', webkit]]) for (const vw of [{ width: 390, height: 844 }, { width: 1100, height: 900 }]) {
   const b = await t.launch(n === 'chromium' ? { args: ['--mute-audio'] } : {});
   const p = await b.newPage({ viewport: vw });
   const pos = s => p.evaluate(s => { const r = (typeof s === 'string' ? document.querySelector(s) : document.activeElement).getBoundingClientRect(); return { mid: r.top + r.height / 2, h: innerHeight }; }, s);
-  await p.goto(base + '/?nosw#/show/simpsons/30x10'); await p.waitForSelector('.row.current'); await p.waitForTimeout(800);
+  await p.goto(base + '/?nosw#/show/simpsons/30x10'); await p.waitForSelector('.row.current[data-k="30x10"]'); await p.waitForTimeout(800);
   ok(centered(await pos('.row.current')), `${n} ${vw.width}: deep link to Simpsons 30x10 is centered`);
-  await p.goto(base + '/?nosw#/show/bobs-burgers/16x9'); await p.waitForSelector('.row.current'); await p.waitForTimeout(800);
+  await p.goto(base + '/?nosw#/show/bobs-burgers/16x9'); await p.waitForSelector('.row.current[data-k="16x9"]'); await p.waitForTimeout(800);
   ok(centered(await pos('.row.current')), `${n} ${vw.width}: deep link to Bob's 16x9 is centered`);
   await p.goto(base + '/?nosw#/order/buffy-angel'); await p.waitForSelector('#orderList .row');
   const ids = await p.$$eval('#orderList .row', rs => rs.slice(0, 200).map(r => r.dataset.id));
