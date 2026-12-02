@@ -1,0 +1,26 @@
+[
+ {
+  "slug": "bobs-burgers",
+  "name": "Bob's Burgers",
+  "years": "2011–",
+  "network": "FOX",
+  "tvmaze": 107,
+  "color": "#c8362b",
+  "count": 313,
+  "seasons": 16,
+  "source": "TVmaze, cross-checked with Wikipedia",
+  "updated": "2026-12-01"
+ },
+ {
+  "slug": "buffy",
+  "name": "Buffy the Vampire Slayer",
+  "years": "1997–2003",
+  "network": "UPN",
+  "tvmaze": 427,
+  "color": "#5b1a2e",
+  "count": 144,
+  "seasons": 7,
+  "source": "TVmaze, cross-checked with Wikipedia",
+  "updated": "2026-12-01"
+ }
+]

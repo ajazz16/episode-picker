@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Build a built-in show for the Episode Picker.
+
+Usage:
+  python3 tools/build_show.py "Buffy the Vampire Slayer" [--wiki "Buffy the Vampire Slayer season {n}"] [--slug buffy]
+
+Episode list, numbering and air dates come from TVmaze. When --wiki is given, each
+season page on Wikipedia is read for writer/director credits and its titles and air
+dates are cross-checked against TVmaze. Wikipedia's title wins when the two differ,
+and TVmaze's spelling is kept as "alt" so search finds both.
+
+Writes shows/<slug>.json and adds or updates the entry in shows/index.json.
+Plot summaries are never copied from either source.
+"""
+import argparse, json, re, subprocess, sys, time, unicodedata, urllib.parse
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+UA = 'EpisodePicker/1.0 (personal episode list builder)'
+
+
+def get_json(url, tries=5):
+    # curl uses the system certificates, which python.org's Python on macOS doesn't.
+    for i in range(tries):
+        r = subprocess.run(['curl', '-sfL', '-A', UA, '--max-time', '30', url], capture_output=True)
+        try:
+            return json.loads(r.stdout.decode('utf-8'))
+        except ValueError:  # rate limits come back as non-JSON or an HTTP error
+            if i == tries - 1:
+                raise RuntimeError(f'could not fetch {url}')
+            time.sleep(5 * (i + 1))
+
+
+def slugify(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]+', '-', s.lower().replace("'", '')).strip('-')
+
+
+def key(s):
+    s = unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').decode()
+    return re.sub(r'[^a-z0-9]', '', s.lower().replace('&', 'and'))
+
+
+def writing_credits(m):
+    """{{WritingCredits|t=Teleplay|s=Story|...}} -> "Story: X; teleplay: Y"."""
+    f = dict(x.split('=', 1) for x in m.group(1).split('|') if '=' in x)
+    labels = {'s': 'story', 't': 'teleplay', 'st': 'story & teleplay', 'w': ''}
+    parts = [(labels[k] + ': ' if labels[k] else '') + f[k].strip() for k in ('st', 'w', 's', 't') if f.get(k)]
+    return '; '.join(parts)
+
+
+def clean(v):
+    v = re.sub(r'<ref[^>]*/>', '', v)
+    v = re.sub(r'<ref.*?(</ref>|$)', '', v, flags=re.S)
+    v = re.sub(r'<!--.*?-->', '', v, flags=re.S)
+    v = re.sub(r'\{\{(?:[Aa]bbr|[Ss]ortname)\|([^|}]*)\|([^|}]*)[^}]*\}\}', r'\1 \2', v)
+    v = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', v)
+    v = re.sub(r'\{\{(?:WritingCredits|StoryTeleplay)\|([^{}]*)\}\}', writing_credits, v)
+    v = re.sub(r'\{\{[^{}]*\}\}', '', v)
+    v = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', v)
+    v = re.sub(r'<br\s*/?>|<hr\s*/?>', ' / ', v)
+    v = re.sub(r'<[^>]+>', '', v)
+    v = v.replace("'''", '').replace("''", '').replace('&amp;', '&').replace('&nbsp;', ' ')
+    return re.sub(r'\s+', ' ', v).strip().strip('"').strip()
+
+
+def wiki_season(title):
+    url = ('https://en.wikipedia.org/w/api.php?action=parse&prop=wikitext&format=json'
+           '&formatversion=2&redirects=1&page=' + urllib.parse.quote(title))
+    data = get_json(url)
+    if 'parse' not in data:
+        return None
+    return data['parse']['wikitext']
+
+
+def parse_wiki(text, season):
+    """Return {(season, episode): {title, writer, director, airdate}} from Episode list templates."""
+    out = {}
+    starts = [m.start() for m in re.finditer(r'\{\{(?:#invoke:)?Episode list', text)]
+    starts.append(len(text))
+    for a, b in zip(starts, starts[1:]):
+        block = text[a:b]
+        f = {}
+        for m in re.finditer(r'\n\s*\|\s*([\w]+)\s*=\s*([^\n]*)', block):
+            f.setdefault(m.group(1), m.group(2))
+        dates = re.findall(r'\{\{Start date\|(\d{4})\|(\d{1,2})\|(\d{1,2})', f.get('OriginalAirDate', ''))
+        date = '%s-%02d-%02d' % (dates[0][0], int(dates[0][1]), int(dates[0][2])) if dates else ''
+        parts = int(clean(f.get('NumParts', '1')) or 1)
+        title = clean(f.get('Title', ''))
+        for p in range(1, parts + 1):
+            sfx = '' if parts == 1 else f'_{p}'
+            ep = clean(f.get('EpisodeNumber2' + sfx, ''))
+            if not ep.isdigit():
+                continue
+            t = title if parts == 1 else f'{title}, Part {p}'
+            out[(season, int(ep))] = {
+                'title': t,
+                'writer': clean(f.get('WrittenBy' + sfx, f.get('WrittenBy', ''))),
+                'director': clean(f.get('DirectedBy' + sfx, f.get('DirectedBy', ''))),
+                'airdate': date,
+            }
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('query')
+    ap.add_argument('--wiki', help='Wikipedia season page pattern with {n}')
+    ap.add_argument('--slug')
+    ap.add_argument('--color', help='accent color for the show card, e.g. #7a1f3d')
+    a = ap.parse_args()
+
+    show = get_json('https://api.tvmaze.com/singlesearch/shows?embed=episodes&q=' + urllib.parse.quote(a.query))
+    tv = [e for e in show['_embedded']['episodes'] if e.get('number') and e.get('type') == 'regular']
+    seasons = sorted({e['season'] for e in tv})
+    print(f"TVmaze: {show['name']} ({show.get('premiered')} to {show.get('ended')}), {len(tv)} episodes, seasons {seasons}")
+
+    wiki = {}
+    if a.wiki:
+        for n in seasons:
+            time.sleep(3)
+            text = wiki_season(a.wiki.format(n=n))
+            if text is None:
+                print(f'  Wikipedia: no page for season {n}')
+                continue
+            got = parse_wiki(text, n)
+            print(f'  Wikipedia season {n}: {len(got)} episodes')
+            wiki.update(got)
+
+    eps, issues = [], []
+    for i, e in enumerate(sorted(tv, key=lambda e: (e['season'], e['number'])), 1):
+        k = (e['season'], e['number'])
+        w = wiki.get(k)
+        title, alt = e['name'], ''
+        if w:
+            if w['title']:
+                title = w['title']
+            if key(w['title']) != key(e['name']):
+                issues.append(f'title S{k[0]}E{k[1]}: wiki "{w["title"]}" / tvmaze "{e["name"]}"')
+                alt = e['name']
+            if w['airdate'] and e.get('airdate') and w['airdate'] != e['airdate']:
+                issues.append(f'date S{k[0]}E{k[1]}: wiki {w["airdate"]} / tvmaze {e["airdate"]}')
+        elif a.wiki:
+            issues.append(f'missing on Wikipedia: S{k[0]}E{k[1]} {e["name"]}')
+        eps.append({
+            'n': i, 's': e['season'], 'e': e['number'], 'title': title, 'alt': alt,
+            'airdate': (w or {}).get('airdate') or e.get('airdate') or '',
+            'writer': (w or {}).get('writer', ''), 'director': (w or {}).get('director', ''),
+            'runtime': e.get('runtime'), 'tv': e['id'],
+        })
+    extra = sorted(set(wiki) - {(e['season'], e['number']) for e in tv})
+    for k in extra:
+        issues.append(f'only on Wikipedia: S{k[0]}E{k[1]} {wiki[k]["title"]}')
+
+    slug = a.slug or slugify(show['name'])
+    years = (show.get('premiered') or '')[:4]
+    if show.get('ended') and show['ended'][:4] != years:
+        years += '–' + show['ended'][:4]
+    elif not show.get('ended'):
+        years += '–'
+    net = (show.get('network') or show.get('webChannel') or {}).get('name', '')
+    meta = {
+        'slug': slug, 'name': show['name'], 'years': years, 'network': net,
+        'tvmaze': show['id'], 'color': a.color or '', 'count': len(eps),
+        'seasons': len(seasons),
+        'source': 'TVmaze, cross-checked with Wikipedia' if a.wiki else 'TVmaze',
+        'updated': time.strftime('%Y-%m-%d'),
+    }
+    (ROOT / 'shows').mkdir(exist_ok=True)
+    (ROOT / 'shows' / f'{slug}.json').write_text(
+        json.dumps({**meta, 'episodes': eps}, ensure_ascii=False, indent=1) + '\n')
+    idx_path = ROOT / 'shows' / 'index.json'
+    idx = json.loads(idx_path.read_text()) if idx_path.exists() else []
+    idx = [s for s in idx if s['slug'] != slug] + [meta]
+    idx_path.write_text(json.dumps(idx, ensure_ascii=False, indent=1) + '\n')
+
+    print(f'Wrote shows/{slug}.json ({len(eps)} episodes)')
+    if issues:
+        print(f'{len(issues)} differences between sources:')
+        for x in issues:
+            print('  ' + x)
+    else:
+        print('Sources agree on every title and air date.')
+
+
+if __name__ == '__main__':
+    sys.exit(main())
