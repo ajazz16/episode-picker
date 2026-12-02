@@ -6,7 +6,7 @@
  "network": "Feature films",
  "color": "#2f6a8f",
  "count": 25,
- "source": "Wikipedia's list of Studio Ghibli works, cross-checked with ghibli.jp and TMDb",
+ "source": "Wikipedia's list of Studio Ghibli works, cross-checked with ghibli.jp and TMDb. Synopses: Wikipedia (CC BY-SA 4.0)",
  "updated": "2026-12-02",
  "_about": "One entry per feature film. Watched marks are keyed by `id`, so keep ids stable. `tag` marks edge cases: Nausicaä was made by Topcraft before Ghibli was founded, Ocean Waves and Earwig and the Witch premiered on TV, The Red Turtle is a co-production with Wild Bunch. Runtimes are ghibli.jp's.",
  "episodes": [
@@ -20,7 +20,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 116,
    "link": "https://en.wikipedia.org/wiki/Nausicaä_of_the_Valley_of_the_Wind_(film)",
-   "tag": "Before Ghibli"
+   "tag": "Before Ghibli",
+   "synopsis": "One thousand years have passed since the Seven Days of Fire, an apocalyptic war that destroyed civilization and caused an ecocide, creating the vast Toxic Jungle, a poisonous forest swarming with giant mutant insects. In the kingdom of the Valley of the Wind, a prophecy predicts a savior \"clothed in a blue robe, descending onto a golden field\".",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Nausicaä_of_the_Valley_of_the_Wind_(film)"
   },
   {
    "n": 2,
@@ -32,7 +35,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 124,
    "link": "https://en.wikipedia.org/wiki/Castle_in_the_Sky",
-   "tag": ""
+   "tag": "",
+   "synopsis": "An airship carrying Sheeta – an orphan girl abducted by the government agent Muska – is attacked by Dola and her air pirate gang, who seek Sheeta's crystal necklace. Attempting to escape, Sheeta falls from the airship but is saved by the crystal's magic, which gently lowers her to the ground. Pazu, an orphan working as a mechanic in a 19th-century mining town, catches her and takes her home to recover.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Castle_in_the_Sky"
   },
   {
    "n": 3,
@@ -44,7 +50,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 86,
    "link": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In 1950s Japan, university professor Tatsuo Kusakabe and his daughters Satsuki and Mei (approximately ten and four years old, respectively) move into an old house close to the hospital where the girls' mother, Yasuko, is recovering from a long-term illness. The house is inhabited by small, dark, dust-like house spirits called susuwatari that can be seen when moving from bright places to dark ones. The susuwatari leave to find another empty house.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/My_Neighbor_Totoro"
   },
   {
    "n": 4,
@@ -56,7 +65,10 @@
    "director": "Isao Takahata",
    "runtime": 88,
    "link": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In March 1945, American bombers destroy most of Kobe during the waning days of the Pacific War. 14-year-old Seita and his 4-year-old sister, Setsuko, children of an Imperial Japanese Navy captain, survive, but their mother dies. She is cremated in a mass grave outside and Seita is seen carrying a small wooden box containing her ashes. Seita conceals their mother's death from Setsuko. The siblings move in with an aunt. He hides his mother's box of ashes in the garden.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Grave_of_the_Fireflies"
   },
   {
    "n": 5,
@@ -68,7 +80,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 102,
    "link": "https://en.wikipedia.org/wiki/Kiki%27s_Delivery_Service",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In a world where witches exist alongside non-magical humans, 13-year-old Kiki decides to go out on her own, which all young witches must do when they turn 13. She leaves with her familiar, a talking black cat named Jiji, and her mother's old, reliable broomstick. Kiki flies off into the cloudless night when the moon is full, searching for a new town for settlement.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Kiki%27s_Delivery_Service"
   },
   {
    "n": 6,
@@ -80,7 +95,10 @@
    "director": "Isao Takahata",
    "runtime": 119,
    "link": "https://en.wikipedia.org/wiki/Only_Yesterday_(1991_film)",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In 1982, Taeko Okajima lives in Tokyo as an unmarried office worker, and enjoys visiting the rural countryside. She decides to take another trip to visit her eldest sister Nanako's in-laws to help with the safflower harvest. While traveling at night on a sleeper train to Yamagata, she begins to recall memories of herself as a ten-year-old schoolgirl in 1966, and her intense desire to go on holiday like her classmates, all of whom have family outside of the big city.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Only_Yesterday_(1991_film)"
   },
   {
    "n": 7,
@@ -92,7 +110,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 93,
    "link": "https://en.wikipedia.org/wiki/Porco_Rosso",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In 1929, Italian World War I fighter ace and bounty hunter Porco Rosso responds to a call from an ocean liner that was attacked by airborne pirates who took child hostages and valuables. Porco, cursed to have a pig's head by unknown means, outmaneuvers the pirates and rescues the hostages, letting the pirates escape with half the valuables. At night, he dines with his childhood friend, Gina, at her Hotel Adriano.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Porco_Rosso"
   },
   {
    "n": 8,
@@ -104,7 +125,10 @@
    "director": "Tomomi Mochizuki",
    "runtime": 72,
    "link": "https://en.wikipedia.org/wiki/Ocean_Waves",
-   "tag": "TV film"
+   "tag": "TV film",
+   "synopsis": "In Kōchi, Taku Morisaki receives a call from his friend, Yutaka Matsuno, asking to meet at their high school. He finds Yutaka with an attractive female transfer student, Rikako Muto, whom Yutaka was asked to show around. Rikako is academically gifted and good at sports, but also arrogant. Taku believes she is unhappy about leaving Tokyo.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Ocean_Waves"
   },
   {
    "n": 9,
@@ -116,7 +140,10 @@
    "director": "Isao Takahata",
    "runtime": 119,
    "link": "https://en.wikipedia.org/wiki/Pom_Poko",
-   "tag": ""
+   "tag": "",
+   "synopsis": "The story begins in late 1960s Japan. A group of tanuki are threatened by a giant suburban development project called New Tama, in the Tama Hills on the outskirts of Tokyo. The development is cutting into their forest habitat and dividing their land. The story resumes in early 1990s Japan, during the first few years of the Heisei era.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Pom_Poko"
   },
   {
    "n": 10,
@@ -128,7 +155,10 @@
    "director": "Yoshifumi Kondō",
    "runtime": 111,
    "link": "https://en.wikipedia.org/wiki/Whisper_of_the_Heart",
-   "tag": ""
+   "tag": "",
+   "synopsis": "Shizuku Tsukishima is an impulsive but well read and creative young girl that is a  student at Mukaihara Junior High School, where she is best friends with Yūko Harada. She lives in Tokyo with her parents Asako and Seiya and older sister Shiho, and is keen on creative writing. One evening, she looks through the checkout cards in her library books and discovers they were all checked out previously by someone named Seiji Amasawa.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Whisper_of_the_Heart"
   },
   {
    "n": 11,
@@ -140,7 +170,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 133,
    "link": "https://en.wikipedia.org/wiki/Princess_Mononoke",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In Muromachi-era Japan, the last Emishi prince, Ashitaka, kills a gigantic demon to protect his village, but his arm is afflicted by its curse. The demon, once the boar god Nago, was corrupted by an iron ball embedded in its body. Learning that the curse will eventually kill him, Ashitaka is exiled to the west, seeking a cure by uncovering the source of Nago's hatred.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Princess_Mononoke"
   },
   {
    "n": 12,
@@ -152,7 +185,10 @@
    "director": "Isao Takahata",
    "runtime": 104,
    "link": "https://en.wikipedia.org/wiki/My_Neighbors_the_Yamadas",
-   "tag": ""
+   "tag": "",
+   "synopsis": "The film is a series of vignettes following the daily lives of the Yamada family: Takashi and Matsuko (the father and mother), Shige (Matsuko's mother), Noboru (the son, aged approximately 15), Nonoko (the daughter, aged approximately 10), and Pochi (the family dog).",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/My_Neighbors_the_Yamadas"
   },
   {
    "n": 13,
@@ -164,7 +200,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 125,
    "link": "https://en.wikipedia.org/wiki/Spirited_Away",
-   "tag": ""
+   "tag": "",
+   "synopsis": "Ten-year-old Chihiro Ogino and her parents are traveling to their new home in the countryside. They drive down an unexpected road and arrive in front of a tunnel leading to what appears to be an abandoned resort town, which her parents insist on exploring over Chihiro's protests. Upon finding a seemingly empty restaurant stocked with food, Chihiro's parents begin to eat.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Spirited_Away"
   },
   {
    "n": 14,
@@ -176,7 +215,10 @@
    "director": "Hiroyuki Morita",
    "runtime": 75,
    "link": "https://en.wikipedia.org/wiki/The_Cat_Returns",
-   "tag": ""
+   "tag": "",
+   "synopsis": "Haru Yoshioka is a shy but noble high school student who has a suppressed ability to talk with cats. One day, she saves a cat from being hit by a truck on a busy road. The cat she saved turns out to be Lune, Prince of the Cat Kingdom. As thanks, the cats give Haru unwanted gifts such as catnip and mice, and she is offered the Prince's hand in marriage. Her mixed reply is taken as a yes.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/The_Cat_Returns"
   },
   {
    "n": 15,
@@ -188,7 +230,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 119,
    "link": "https://en.wikipedia.org/wiki/Howl%27s_Moving_Castle_(film)",
-   "tag": ""
+   "tag": "",
+   "synopsis": "Sophie, a young milliner and eldest of three sisters, encounters a wizard named Howl on her way to visit her sister Lettie. Upon returning home, she meets the Witch of the Waste, who transforms her into the form of an old woman, unable to reveal the curse. Seeking to break the curse, Sophie leaves home and sets off through the countryside. She meets a living scarecrow, whom she calls \"Turnip Head\". He leads her to Howl's moving castle, which she enters without invitation.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Howl%27s_Moving_Castle_(film)"
   },
   {
    "n": 16,
@@ -200,7 +245,10 @@
    "director": "Gorō Miyazaki",
    "runtime": 115,
    "link": "https://en.wikipedia.org/wiki/Tales_from_Earthsea_(film)",
-   "tag": ""
+   "tag": "",
+   "synopsis": "As a war galley sails through a storm, two dragons fight above the clouds, ending in one's death. In the kingdom of Enlad, royal wizard Root proclaims the dragons to be a sign of a loss of balance in the world. The king is dealing with disease sweeping across his kingdom and the disappearance of his son, Prince Arren. For reasons unknown, Arren kills his father, steals his father's sword, and flees the castle.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Tales_from_Earthsea_(film)"
   },
   {
    "n": 17,
@@ -212,7 +260,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 101,
    "link": "https://en.wikipedia.org/wiki/Ponyo",
-   "tag": ""
+   "tag": "",
+   "synopsis": "Fujimoto, a misanthropic wizard who was once a human, lives underwater with his daughter Brunhilde and her numerous smaller sisters, who are goldfish-like creatures with human faces. While she and her siblings are on an outing with their father in his four-flippered submarine, Brunhilde sneaks off and floats away on the back of a jellyfish.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Ponyo"
   },
   {
    "n": 18,
@@ -224,7 +275,10 @@
    "director": "Hiromasa Yonebayashi",
    "runtime": 94,
    "link": "https://en.wikipedia.org/wiki/Arrietty",
-   "tag": ""
+   "tag": "",
+   "synopsis": "A boy named Shō tells the story of the week in summer he spent at his mother's home with his maternal great-aunt, Sadako, and the housemaid, Haru. Living within the walls of the house is a family of Borrowers, miniature human beings who come out at night to \"borrow\" small trinkets for survival; stern patriarch Pod, antsy matriarch Homily and their adventurous daughter Arrietty. When Shō arrives, he gets a glimpse of Arrietty hiding in the plants.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Arrietty"
   },
   {
    "n": 19,
@@ -236,7 +290,10 @@
    "director": "Gorō Miyazaki",
    "runtime": 91,
    "link": "https://en.wikipedia.org/wiki/From_Up_on_Poppy_Hill",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In 1963 Japan, teenager Umi Matsuzaki lives in Coquelicot Manor, a boarding house overlooking the Port of Yokohama. Her mother, Ryoko, is a medical professor studying in the United States. Umi runs the house and looks after her younger siblings and her grandmother. Each morning, Umi raises a set of signal flags with the message \"I pray for safe voyages\".",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/From_Up_on_Poppy_Hill"
   },
   {
    "n": 20,
@@ -248,7 +305,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 126,
    "link": "https://en.wikipedia.org/wiki/The_Wind_Rises",
-   "tag": ""
+   "tag": "",
+   "synopsis": "In 1918, a young Jiro Horikoshi longs to become a pilot, but his nearsightedness prevents it. Inspired by a magazine, he begins having recurring dreams of flying with his idol, Italian aircraft designer Giovanni Battista Caproni, aboard Caproni's aircraft. Caproni tells him that he has never flown a plane in his life, and that building planes is better than flying them.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/The_Wind_Rises"
   },
   {
    "n": 21,
@@ -260,7 +320,10 @@
    "director": "Isao Takahata",
    "runtime": 137,
    "link": "https://en.wikipedia.org/wiki/The_Tale_of_the_Princess_Kaguya_(film)",
-   "tag": ""
+   "tag": "",
+   "synopsis": "A bamboo cutter discovers a small scale girl inside a glowing bamboo shoot. Believing her to be a divine presence, he and his wife decide to raise her as their own, calling her \"Princess\". The girl grows rapidly, earning her the nickname \"Takenoko\" (タケノコ; \"Little Bamboo\") from the village children. Sutemaru (捨丸), the oldest among Takenoko's friends, develops a close relationship with her.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/The_Tale_of_the_Princess_Kaguya_(film)"
   },
   {
    "n": 22,
@@ -272,7 +335,10 @@
    "director": "Hiromasa Yonebayashi",
    "runtime": 103,
    "link": "https://en.wikipedia.org/wiki/When_Marnie_Was_There_(film)",
-   "tag": ""
+   "tag": "",
+   "synopsis": "Anna Sasaki is a 12-year-old girl with low self-esteem living in Sapporo with her foster parents, Yoriko and her husband. One day, Anna suffers an asthma attack at school. At the doctor's recommendation to send Anna to a place where the air is clean, Yoriko decides to have her spend summer break with Yoriko's relatives, Setsu and Kiyomasa Oiwa, who live in a rural seaside town located between Kushiro and Nemuro.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/When_Marnie_Was_There_(film)"
   },
   {
    "n": 23,
@@ -284,7 +350,10 @@
    "director": "Michaël Dudok de Wit",
    "runtime": 81,
    "link": "https://en.wikipedia.org/wiki/The_Red_Turtle",
-   "tag": "Co-production"
+   "tag": "Co-production",
+   "synopsis": "A man set adrift by a storm wakes up on a beach. He discovers that he is on an uninhabited island with plenty of fresh water, fruit, and a dense bamboo forest. It is dominated by a smooth rock hill. After a few nights he begins to hallucinate, seeing a bridge to lead him offshore and later a string quartet playing on the beach. He builds a raft from bamboo and attempts to sail away, but his raft is destroyed by an unseen creature in the sea, forcing him back to the island.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/The_Red_Turtle"
   },
   {
    "n": 24,
@@ -296,7 +365,10 @@
    "director": "Gorō Miyazaki",
    "runtime": 82,
    "link": "https://en.wikipedia.org/wiki/Earwig_and_the_Witch",
-   "tag": "TV film"
+   "tag": "TV film",
+   "synopsis": "In 1990s England, a witch named Scarlett, leaves her child, Earwig, at St. Morwald's Home for Children. The matron head of the home thinks that the name is unfit for a child and changes it to Erica Wigg. Years later, Earwig is a rambunctious 10-year-old who is very comfortable in an orphanage where everyone does what she wants. She likes living there with her friend Custard and does not want to get adopted.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/Earwig_and_the_Witch"
   },
   {
    "n": 25,
@@ -308,7 +380,10 @@
    "director": "Hayao Miyazaki",
    "runtime": 124,
    "link": "https://en.wikipedia.org/wiki/The_Boy_and_the_Heron",
-   "tag": ""
+   "tag": "",
+   "synopsis": "During the Pacific War, Mahito Maki loses his hospitalized mother, Hisako, in a fire. Mahito's father Shoichi, an air munitions factory owner, marries his late wife's sister, Natsuko, and they evacuate to her rural estate. Mahito, distant to the pregnant Natsuko, encounters a peculiar grey heron leading him to a sealed tower, the last known location of Natsuko's architect granduncle.",
+   "synopsisSource": "wikipedia",
+   "synopsisUrl": "https://en.wikipedia.org/wiki/The_Boy_and_the_Heron"
   }
  ]
 }

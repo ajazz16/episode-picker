@@ -7,7 +7,7 @@
  "color": "#c8362b",
  "count": 313,
  "seasons": 16,
- "source": "TVmaze, cross-checked with Wikipedia",
+ "source": "TVmaze, cross-checked with Wikipedia. Synopses: TVmaze and Wikipedia (CC BY-SA 4.0)",
  "updated": "2026-12-01",
  "episodes": [
   {
@@ -20,7 +20,9 @@
    "writer": "Loren Bouchard & Jim Dauterive",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7415
+   "tv": 7415,
+   "synopsis": "In the series premiere episode, Bob rallies the team to cook up some business, so he sends middle child Gene to push samples in the streets, eldest daughter Tina to work the grill and youngest daughter Louise to staff the counter. The day takes an unexpected turn when the health inspector pays a visit because of a little rumor Louise started during \"show and tell\" at school.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 2,
@@ -32,7 +34,9 @@
    "writer": "Loren Bouchard & Jim Dauterive",
    "director": "Kyounghee Lim",
    "runtime": 30,
-   "tv": 7416
+   "tv": 7416,
+   "synopsis": "When Bob learns that Linda's mother is coming for a visit, he wants nothing to do with it. Linda has been cracking the whip at home, making sure every shelf has been dusted and every bed has been made. When she discovers a leak in the roof, she sends Bob to fix it, but he gets stuck in a wall, leaving Linda and the kids to entertain their guests and run the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 3,
@@ -44,7 +48,9 @@
    "writer": "Nora Smith",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7417
+   "tv": 7417,
+   "synopsis": "When a controversial documentary filmmaker places a live cow outside of the family restaurant to make a statement, Bob is livid when it starts to scare away customers. However, to everyone's surprise, Bob treats the cow like a member of the family.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 4,
@@ -56,7 +62,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7418
+   "tv": 7418,
+   "synopsis": "When Tina develops a crush on the new martial arts instructor in town, she joins the class and ends up shirking her responsibilities at the restaurant. Bob finds out what's going on and decides to take matters into his own hands.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 5,
@@ -68,7 +76,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7419
+   "tv": 7419,
+   "synopsis": "Bob reluctantly lets Linda and the kids stage a musical murder mystery dinner theater in the restaurant, but on opening night, an abrupt interruption changes the play's creative direction.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 6,
@@ -80,7 +90,9 @@
    "writer": "Jon Schroeder",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7420
+   "tv": 7420,
+   "synopsis": "Tina is desperate to get her first kiss at her 13th birthday party. But after Louise breaks the deep fryer, Bob takes a second job as a late-night cab driver to pay for Tina's party. Things keep getting worse for Bob when the parents of Tina's crush refuse to let their son attend the party, and Bob has to do everything in his power to save his daughter's big day.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 7,
@@ -92,7 +104,9 @@
    "writer": "Holly Schlesinger",
    "director": "Boohwan Lim",
    "runtime": 30,
-   "tv": 7421
+   "tv": 7421,
+   "synopsis": "With a long weekend approaching, Linda sees an opportunity to capitalize on the tourist traffic by starting a bed and breakfast. But when the reservations are filled by some shady character, Louise plants listening devices all over the house to keep an ear on what's happening.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 8,
@@ -104,7 +118,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Kyounghee Lim",
    "runtime": 30,
-   "tv": 7422
+   "tv": 7422,
+   "synopsis": "When Linda asks Bob to let her sister hang her paintings in the restaurant for Art Week, Bob finds he's forced to contend with the city's Art Council, a shady troop of intimidating old ladies who control the art exhibited around town. Meanwhile, Louise, Gene and Tina are thrilled by all the attention their own art receives in the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 9,
@@ -116,7 +132,9 @@
    "writer": "Kit Boss",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7423
+   "tv": 7423,
+   "synopsis": "When Bob and Gene start watching Spaghetti Western films, they wind up alienating Louise. As Gene takes pointers from the films on how to deal with his archrival at school, Tina takes out her aggression and fights her way through a conflict-resolution program.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 10,
@@ -128,7 +146,9 @@
    "writer": "Loren Bouchard",
    "director": "Boohwan Lim",
    "runtime": 30,
-   "tv": 7424
+   "tv": 7424,
+   "synopsis": "When Bob's eccentric landlord, Mr. Fischoeder (guest voice Kline), pays the family a visit, he informs Bob that his rival across the street, Jimmy Pesto of Jimmy Pesto's Pizzeria, wants to take over Bob's lease so that he can expand his gift shop. With little time and not enough money, the Belcher family must cook up some business or luck to save the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 11,
@@ -140,7 +160,9 @@
    "writer": "Scott Jacobson",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7425
+   "tv": 7425,
+   "synopsis": "Bob and his family are forced to spend the weekend at Mort the Mortician's (guest voice Kindler) while the restaurant is being de-molded. Linda and Bob double date with Mort and a female mortician he meets online (guest voice Sedaris) while Tina babysits Gene and Louise in Mort's crematorium.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 12,
@@ -152,7 +174,9 @@
    "writer": "Aron Abrams & Greg Thompson",
    "director": "Boohwan Lim",
    "runtime": 30,
-   "tv": 7426
+   "tv": 7426,
+   "synopsis": "After the town's annual Lobsterfest is cancelled by a storm, Bob defiantly opens his doors for a festive celebration. When he wakes the next morning, Bob finds the restaurant in disarray and that the town has spurned him, but Bob won't let that deter him from further involvement in the celebratory weekend.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 13,
@@ -164,7 +188,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Kyounghee Lim",
    "runtime": 30,
-   "tv": 7427
+   "tv": 7427,
+   "synopsis": "Bob's hero, a washed-up baseball player named Torpedo Jones (guest voice Garant), starts pitching for the local minor league team. Torpedo befriends Bob, but the dark underbelly of minor league baseball threatens to corrupt the Belchers.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 14,
@@ -176,7 +202,9 @@
    "writer": "Jon Schroeder",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7428
+   "tv": 7428,
+   "synopsis": "The kids hunt for treasure in an abandoned taffy factory and Bob and Linda must find them before the factory's scheduled demolition.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 15,
@@ -188,7 +216,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7429
+   "tv": 7429,
+   "synopsis": "A bank robber (guest star Hader) holds up a bank across the street from Bob's Burgers. When the robbery goes awry, Bob finds himself at the center of a hostage crisis.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 16,
@@ -200,7 +230,9 @@
    "writer": "Holly Schlesinger",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7430
+   "tv": 7430,
+   "synopsis": "The kids con their way out of gym class with a bogus synchronized swimming independent study. Meanwhile, Bob welcomes a new soft serve ice cream machine to the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 17,
@@ -212,7 +244,9 @@
    "writer": "Scott Jacobson",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7431
+   "tv": 7431,
+   "synopsis": "Bob becomes obsessed with an old-school burger-flipping video game after Jimmy Pesto gets the high score and writes \"BOB SUX\" on the leader board.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 18,
@@ -224,7 +258,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 7432
+   "tv": 7432,
+   "synopsis": "Bob's family persuades him to buy a food truck and compete with the ones stealing his customers right outside the restaurant. When the Belchers bring their food truck to the \"Lolla-Pa-Foods-A-Festival,\" the Belcher kids' mischief causes the foodies and other truck owners to riot against them.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 19,
@@ -236,7 +272,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7433
+   "tv": 7433,
+   "synopsis": "Linda's sister Gayle joins the family ski trip. But before she does so, she picks up a heavily medicated Bob from Dr. Yap, the family dentist. When Bob mistakes Gayle for Linda and kisses her, Gayle falls for Bob. So Bob turns to Dr. Yap for help.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 20,
@@ -248,7 +286,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7434
+   "tv": 7434,
+   "synopsis": "When the restaurant receives a bad review from a food critic, the Belchers fear that the negative press will keep customers away. When Bob shows up at the critic's house for a redo, his plan quickly spirals out of control when the kids and his fellow restaurant owners show up to support him.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 21,
@@ -260,7 +300,9 @@
    "writer": "Holly Schlesinger",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7435
+   "tv": 7435,
+   "synopsis": "Tina starts hanging out with bad girl Tammy (guest star Jenny Slate, \"Saturday Night Live\") in an effort to get closer to Jimmy Junior (H. Jon Benjamin).",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 22,
@@ -272,7 +314,9 @@
    "writer": "Nora Smith",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7436
+   "tv": 7436,
+   "synopsis": "Bob appears in a cooking segment on a local news morning program, but Gene steals the show when he crashes the set with a sasquatch mask.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 23,
@@ -284,7 +328,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7437
+   "tv": 7437,
+   "synopsis": "A biker gang hangs out at Bob's Burgers as they mourn the loss of their beloved leader \"Horny Dave.\" Meanwhile, Louise (Kristen Schaal) has an identity crisis when her bunny ears are stolen and everyone - including the biker gang - rallies around her.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 24,
@@ -296,7 +342,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7438
+   "tv": 7438,
+   "synopsis": "In BOB'S BURGERS' first-ever Halloween-themed episode, the Belcher kids break their Halloween tradition by ditching their usual trick-or-treating route and venturing off to Kingshead Island, a posh neighborhood that is known for distributing full-sized candy bars. Meanwhile, Bob and Linda attend Teddy's annual \"Black and Orange\" party.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 25,
@@ -308,7 +356,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7439
+   "tv": 7439,
+   "synopsis": "Bob worries he's depriving his children of their summer vacation by making them work at the restaurant, so he fires them. However, the kids become so bored with their newfound freedom that they secretly get hired by a pair of married hippie farmers (guest voices and real-life spouses Nick Offerman and Megan Mullally), who hire the Belcher kids as \"weed pickers.\" Meanwhile, Bob hires Mickey the bank robber to help out at the restaurant, but soon regrets his decision.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 26,
@@ -320,7 +370,9 @@
    "writer": "Kit Boss",
    "director": "John Rice",
    "runtime": 30,
-   "tv": 7440
+   "tv": 7440,
+   "synopsis": "When Bob is invited to be a private chef on a docked cruise ship, he brings the family along to witness his skills outside of the restaurant. However, Bob's big day goes awry when the ship departs with the Belchers on board, and there is no one tending to the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 27,
@@ -332,7 +384,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 7441
+   "tv": 7441,
+   "synopsis": "In the series' first-ever Thanksgiving episode, it's Bob's favorite holiday of all time, and this year he is determined to make it the most memorable Thanksgiving ever. However, the plans change when Mr. Fischoeder (guest star Kevin Kline) needs to hire Bob as his chef, and Linda and the kids as his family to stage the perfect Thanksgiving dinner and make a former flame jealous.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 28,
@@ -344,7 +398,9 @@
    "writer": "Greg Thompson",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 7442
+   "tv": 7442,
+   "synopsis": "In an homage to \"Jaws,\" Bob's landlord and pier proprietor Mr. Fischoeder (guest voice Kevin Kline) buys a mechanical shark as a pier attraction, but when it turns wild and starts terrorizing the town, it's up to Bob and the family to stop it.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 29,
@@ -356,7 +412,9 @@
    "writer": "Jon Schroeder",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7443
+   "tv": 7443,
+   "synopsis": "After Tina accidentally wrecks the car, and gets the whole family involved with a slimy insurance agent (guest voice Bob Odenkirk), she worries that she's a \"jinx\".",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 30,
@@ -368,7 +426,9 @@
    "writer": "Holly Schlesinger",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 7444
+   "tv": 7444,
+   "synopsis": "After Gene gets suckered into dating Courtney (guest voice David Wain), his first girlfriend ever, the entire family wants him to break up with her when they decide she's totally annoying. But when Gene finally musters up the courage to end things, he falters after discovering that Courtney's father (guest voice John Michael Higgins ) writes jingles and could possibly launch his music career.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 31,
@@ -380,7 +440,9 @@
    "writer": "Kit Boss",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7445
+   "tv": 7445,
+   "synopsis": "Bob inherits a storage unit, and the whole family imagines it's filled with treasures. Instead, they find a man named Chet (guest star Zach Galifianakis) living inside. Linda, feeling the holiday spirit, persuades Bob to invite Chet to stay at the restaurant. It's discovered that this stranger, who claims he was once a mannequin, has a gift for intricate and living window displays. With the restaurant decked out in holiday cheer, the Christmas spirit is in the air.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 32,
@@ -392,7 +454,9 @@
    "writer": "Nora Smith",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7446
+   "tv": 7446,
+   "synopsis": "Linda frets that Louise doesn't like her and, to Louise's chagrin, forces her to attend a Mother-Daughter seminar to beef up their relationship. Meanwhile, with Linda gone, Tina asks Bob to indulge in his feminine side and teach her to shave her legs.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 33,
@@ -404,7 +468,9 @@
    "writer": "Scott Jacobson",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7447
+   "tv": 7447,
+   "synopsis": "Hugo, the loathsome health inspector who torments Bob, quits his job to become a nudist after discovering the town's new nude beach. His replacement, Tommy (guest voice Fred Armisen), seems nice enough until he blackmails the Belchers into letting him perform his terrible music at the restaurant, which drives all the customers away. Unable to tolerate it anymore, Bob decides upon the lesser of two evils and braves the nude beach (and bares.. well, everything else) to find Hugo and bring him back.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 34,
@@ -416,7 +482,9 @@
    "writer": "Greg Thompson",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7448
+   "tv": 7448,
+   "synopsis": "There is a \"Mad Pooper\" running wild at the Belcher children's middle school and Tina finds herself on a mission to get to the \"bottom\" of the situation.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 35,
@@ -428,7 +496,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7449
+   "tv": 7449,
+   "synopsis": "When a heart-shaped pancake simply doesn't cut it, the kids convince Bob to let them skip school in order to help him find a Valentine's Day gift that will \"wow\" Linda. Meanwhile, in the spirit of the romantic holiday, Linda sets up a speed-dating event at the restaurant that doesn't go exactly as planned.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 36,
@@ -440,7 +510,9 @@
    "writer": "Mike Benner",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 7450
+   "tv": 7450,
+   "synopsis": "Linda thinks Bob doesn't appreciate her and quits the restaurant to work at a grocery store. In her absence, Bob tries - and fails - to run the place on his own and the kids are stuck in the middle of the marital mayhem. Meanwhile, things get romantic for Tina when she meets her potential soul mate while restocking the milk fridge.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 37,
@@ -452,7 +524,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7451
+   "tv": 7451,
+   "synopsis": "In an homage to \"E.T. the Extra-Terrestrial,\" Gene finds an expensive talking toilet and befriends it. Together with Louise and Tina, the Belcher kids help the toilet hide from the evil toilet hunter.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 38,
@@ -464,7 +538,9 @@
    "writer": "Loren Bouchard & Nora Smith",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 7452
+   "tv": 7452,
+   "synopsis": "Sparks fly when Louise is determined to take down her Thomas Edison-obsessed science teacher by recreating a famous experiment where Thomas Edison (played by Gene) electrocutes an elephant named Topsy (played by Tina).",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 39,
@@ -476,7 +552,9 @@
    "writer": "Scott Jacobson",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7453
+   "tv": 7453,
+   "synopsis": "Jimmy Jr. is threatened when Tina starts dating a ballet dancer named Josh and the two boys get into an epic dance-off for her heart.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 40,
@@ -488,7 +566,9 @@
    "writer": "Kit Boss",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7454
+   "tv": 7454,
+   "synopsis": "The Belcher family road-trips down to Florida to visit Linda's parents who live in a senior home that - to Linda's complete horror - is full of senior swingers! Plus, to keep themselves entertained, Tina, Gene and Louise go on a hunt for a mysterious python that allegedly ate one of the residents' dogs.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 41,
@@ -500,7 +580,9 @@
    "writer": "Holly Schlesinger",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 7455
+   "tv": 7455,
+   "synopsis": "After the family car breaks down and ruins their plans for a movie night out, the Belchers find themselves competing on the TV game show \"Family Fracas!\" To the dismay of the program's host, they keep winning and coming back each night - that is until their lucky streak comes to a suspicious end.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 42,
@@ -512,7 +594,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7456
+   "tv": 7456,
+   "synopsis": "After Bob cuts his finger and faints at the sight of his own blood, Linda brings him to the hospital and leaves the kids home alone. Not ones to waste a golden opportunity, Tina, Gene and Louise transform the basement of the restaurant into a makeshift casino. But they get more than they gamble for when landlord Mr. Fischoeder (guest voice Kevin Kline) stops by and catches them in action.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 43,
@@ -524,7 +608,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Anthony Chun",
    "runtime": 30,
-   "tv": 7457
+   "tv": 7457,
+   "synopsis": "While accompanying Tina to a \"Boyz 4 Now\" concert, Louise develops a crush on one of the lead singers, Boo Boo - and is in disbelief that she actually likes a boy! Meanwhile, Gene gets creative - and slightly offensive - in a table-setting competition.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 44,
@@ -536,7 +622,9 @@
    "writer": "Jon Schroeder",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 7458
+   "tv": 7458,
+   "synopsis": "While acting as a parent chaperone on the school's trip to the museum, Bob has a father-daughter bonding moment with Louise. Meanwhile, Gene and his friends are on a hunt to find exhibits that feature the female anatomy. Also, Tina questions her dorkiness and, on the steps of the museum, Linda lends her unique chanting abilities to striking museum workers.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 45,
@@ -548,7 +636,9 @@
    "writer": "Greg Thompson",
    "director": "Wes Archer",
    "runtime": 30,
-   "tv": 7459
+   "tv": 7459,
+   "synopsis": "After Gene loses his confidence at his baseball game, Linda decides to sign him up for baseball camp. The only problem? She needs money to pay for it! Meanwhile, Tina discovers her love for espresso and becomes a caffeine addict.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 46,
@@ -560,7 +650,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7460
+   "tv": 7460,
+   "synopsis": "Bob, Linda and the kids go on a camping adventure and face the perils of nature...and Bob's intestines. Braving wild river rapids, eager squirrels and parent/child separation, the Belchers prove they are worth their mettle.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 47,
@@ -572,7 +664,9 @@
    "writer": "Mike Olsen",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7461
+   "tv": 7461,
+   "synopsis": "Tina, Gene and Louise are filled with the Halloween spirit and head out with their friends for a candy-fueled adventure. However, things take a turn for the worse, when the kids build their own fort and find themselves held hostage by Louise's wacko friend, Millie,.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 48,
@@ -584,7 +678,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7462
+   "tv": 7462,
+   "synopsis": "Linda is bored by Bob's tired attempts at Date Night and decides to sign up for flying lessons. When Bob won't join her, she becomes the target of \"Upskirt Kurt\", the most charming pilot in the air.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 49,
@@ -596,7 +692,9 @@
    "writer": "Scott Jacobson",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 7463
+   "tv": 7463,
+   "synopsis": "Bob scores a temporary gig as a cook at an \"underdog\" frat house and discovers that he fits right in! Hijinks ensue as Bob and the rest of the fraternity brothers find themselves in the middle of a collegiate prank war that involves the house's most famous alumnus, Dr. Yap. Meanwhile, the kids are on a mission to invade the frat house and get in on the action.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 50,
@@ -608,7 +706,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7464
+   "tv": 7464,
+   "synopsis": "Determined to have a perfect Thanksgiving, Bob meticulously prepares the family turkey. But, to his horror, he finds that someone then dumps the turkey in the toilet in an act of Thanksgiving sabotage.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 51,
@@ -620,7 +720,9 @@
    "writer": "Loren Bouchard & Nora Smith",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 7465
+   "tv": 7465,
+   "synopsis": "In an attempt to redeem a failed talent show performance from her past, Linda reunites with her former band mates from, the Ta-Ta's, to perform at their high school reunion. At the event, a former female classmate attempts to impress Bob, her high school crush, who, in turn, becomes very self-conscious about the unwanted attention.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 52,
@@ -632,7 +734,9 @@
    "writer": "Greg Thompson",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 7466
+   "tv": 7466,
+   "synopsis": "To Tina's delight, Bob becomes the substitute \"Home Ec\" teacher at her school and ends up creating a full-scale restaurant in the classroom. However, her excitement is short-lived as Bob's position causes father/daughter friction. But when Gene and Louise go to work for Bob's \"school\" restaurant, Linda must fend for herself at the family's \"other\" restaurant .",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 53,
@@ -644,7 +748,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Bernard Derriman & Jennifer Coyle",
    "runtime": 30,
-   "tv": 7467
+   "tv": 7467,
+   "synopsis": "After Linda accidentally kills the family tree, the Belchers must go out on Christmas day to find a new one. But when Bob cuts off a giant candy cane truck, they are forced to outrun the madman driver and spend the entire holiday together in the car. Back at the Belcher home, Bob's friend, Teddy, accidentally gets stuck in the kids' Santa trap.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 54,
@@ -656,7 +762,9 @@
    "writer": "Scott Jacobson",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7468
+   "tv": 7468,
+   "synopsis": "Linda plans a surprise slumber party much to Tina's dismay and Tina does everything she can to get the girls to go home. Linda becomes infatuated with a family of racoon's that are getting into the restaurants dumpster.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 55,
@@ -668,7 +776,9 @@
    "writer": "Kit Boss",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 7469
+   "tv": 7469,
+   "synopsis": "Tina becomes a magician's assistant in order to get closer to Jimmy Jr., while Bob becomes the victim of a magician's \"curse\".",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 56,
@@ -680,7 +790,9 @@
    "writer": "Jon Schroeder",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 7470
+   "tv": 7470,
+   "synopsis": "To compete with fellow \"restaurateur,\" Jimmy Pesto, and his blowout Super Bowl event, Bob is determined to create a Bob's Burgers commercial to air during the \"big game.\" In an effort to outshine Pesto, the Belchers recruit Randy, a documentarian, to assist with the filmmaking and hire on former pro football star Connie Frye to be the celebrity endorser.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 57,
@@ -692,7 +804,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7471
+   "tv": 7471,
+   "synopsis": "Bob and Linda visit school and learn that their kids' essays about their fantasy version of Wagstaff are \"too creative\" and \"offensive.\" Eugene transforms the school into a \"Fart School for the Gifted\" ; Tina, to her delight, depicts a world where she is romanced by countless zombie teenage boys; and Louise creates a school where she takes down a robotic Mr. Frond from the future.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 58,
@@ -704,7 +818,9 @@
    "writer": "Holly Schlesinger",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 7472
+   "tv": 7472,
+   "synopsis": "Tina isn't invited to her classmate Tammy's Bat Mitzvah, but ends up at the party anyway, because Bob and the family were hired to cater. Despite the invite snub, Tina is excited to scope out the Bfos. Things go awry and Louise and Tammy end up missing, so, to her total delight, Tina is left center stage.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 59,
@@ -716,7 +832,9 @@
    "writer": "Dan Fybel & Rich Rinaldi",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 7473
+   "tv": 7473,
+   "synopsis": "When Bob and Linda leave town for a romantic getaway, they ask Teddy to babysit Tina, Gene and Louise. While the 'rents are away, Teddy is eager to earn the coveted title of \"Uncle Teddy\" and does so by putting Tina's crush in his rightful place after discovering that he was just using her for - gasp - free burgers! Hijinks ensue.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 60,
@@ -728,7 +846,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7474
+   "tv": 7474,
+   "synopsis": "The Belchers take a trip on a train and, to their dismay, Louise, Gene and Tina are seated in a separate train car. Never one to follow the rules, Louise ropes the children into helping her on her mission to steal the vast chocolate supply from the restaurant car! Meanwhile, Bob and Linda indulge in some wine tasting and have a \"taste-off\" with a snobby couple.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 61,
@@ -740,7 +860,9 @@
    "writer": "Jon Schroeder",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 7475
+   "tv": 7475,
+   "synopsis": "After predicting that a telemarketer is calling the restaurant when the phone rings, Linda and the kids believe that she is a psychic. Needless to say her \"predictions\" irk Bob and spell out hilarious happenings.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 62,
@@ -752,7 +874,9 @@
    "writer": "Dan Mintz",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 7476
+   "tv": 7476,
+   "synopsis": "In an homage to the \"Bronies\" subculture, Tina attends her first Equestra-con, a convention based on her favorite animated pony show, \"The Equestranauts.\" To her surprise, she finds that the show's fans are middle-aged men. When a powerful super-fan tricks Tina out of her rare toy pony, it's up to Bob to go undercover to get it back.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 63,
@@ -764,7 +888,9 @@
    "writer": "Scott Jacobson",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 7477
+   "tv": 7477,
+   "synopsis": "Gene, Louise, and Tina discover a seaweed-covered object at the beach that turns out to be a large hunk of Ambergris - an extremely valuable, but illegal, by-product of whale poop that is used in high-end perfumes. But Louise tries to cheat Gene and Tina out of the profit she hopes to make by selling the treasure on the black market. Meanwhile, Bob and Linda deal with their psychologically unstable landlord who is building them a new bathroom.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 64,
@@ -776,7 +902,9 @@
    "writer": "Rich Rinaldi",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 7478
+   "tv": 7478,
+   "synopsis": "Upon learning that she has a cavity and needs a filling, Louise runs away from the dentist's office and seeks refuge at Aunt Gail's. When Louise refuses to go home, Linda sends Tina and Gene to join her and bets her that she won't last the weekend with Aunt Gail's \"craziness\".",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 65,
@@ -788,7 +916,9 @@
    "writer": "Greg Thompson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 7479
+   "tv": 7479,
+   "synopsis": "Tina decides to try out for the cheerleading squad, but it's actually Gene who gets noticed in the crowd for his spirit and cheering ability. Meanwhile, during her cheer audition, Tina falls and bites her tongue, leaving her unable to speak - and a mischievous Louise steps up to be her translator.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 66,
@@ -800,7 +930,9 @@
    "writer": "Nora Smith",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 7480
+   "tv": 7480,
+   "synopsis": "Motivated by the promise of a new beachside burger joint, Bob conspires with Felix to convince Mr. Fischoeder to sell Wonder Wharf. Meanwhile, Tina protests the destruction of the wharf's carousel by chaining herself to it.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 67,
@@ -812,7 +944,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7481
+   "tv": 7481,
+   "synopsis": "It's Linda and the kids to the rescue when Felix takes desperate measures, and puts Bob and Mr. Fischoeder in danger.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 68,
@@ -824,7 +958,9 @@
    "writer": "Nora Smith",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 7482
+   "tv": 7482,
+   "synopsis": "When Gene's \"Die Hard\"-inspired musical doesn't get picked for the school's fall performance, he decides to stage an underground show with the help of Louise. But Wagstaff Middle School families begin to feud when they learn that Eugene has planned his show on the very same night as Courtney's school-sanctioned \"Working Girl\"-inspired musical featuring Tina.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 69,
@@ -836,7 +972,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 15842
+   "tv": 15842,
+   "synopsis": "Tina begins an out-of-this-world romance with a ghost that is believed to be living in the Belcher's basement.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 70,
@@ -848,7 +986,9 @@
    "writer": "Dan Fybel",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 45308
+   "tv": 45308,
+   "synopsis": "Bob becomes Teddy's workout buddy after finding out his burgers contributed to Teddy's bad health. The two enroll in a stuntman boot camp where their friendship is put to the test. Meanwhile, the kids make an ice rink in the freezer, with Linda running their underground ice wrestling league.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 71,
@@ -860,7 +1000,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 39983
+   "tv": 39983,
+   "synopsis": "While Bob is boycotting the holiday, Linda and the kids spend Thanksgiving at the First Annual Fischoeder Turk-tacular Turkey Town Festival. However, a wild bird attack leads to total mayhem.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 72,
@@ -872,7 +1014,9 @@
    "writer": "Mike Benner",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 45309
+   "tv": 45309,
+   "synopsis": "Bob enters a burger-tasting contest, only to discover that his distinguishing ingredient is missing! To help out their dad, the kids go on a mission to find the ever-so-important black garlic.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 73,
@@ -884,7 +1028,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 45310
+   "tv": 45310,
+   "synopsis": "At Bob's father's Christmas party, Bob and \"Big Bob\" rehash an old argument and try to outdo each other in the kitchen. Meanwhile, the kids compete to find the best gift for their dad.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 74,
@@ -896,7 +1042,9 @@
    "writer": "Holly Schlesinger",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 45836
+   "tv": 45836,
+   "synopsis": "Tina goes undercover in her old Thundergirls troop to find the mole who is giving away their cookie secrets. Meanwhile, Linda dyes her hair blonde.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 75,
@@ -908,7 +1056,9 @@
    "writer": "Scott Jacobson",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 58251
+   "tv": 58251,
+   "synopsis": "When Tina is up for a big hall monitor promotion, she is determined to do whatever it takes to nab the powerful job. So, she enlists the help of Gene and Louise. Meanwhile, back at the restaurant, Linda gets artsy and begins to decorate the walls with customer artwork...on napkins.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 76,
@@ -920,7 +1070,9 @@
    "writer": "Rich Rinaldi",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 92017
+   "tv": 92017,
+   "synopsis": "Tina, Gene and Louise are ready to put the pedal to the metal when they join a go-kart league. Meanwhile, back at the restaurant Bob and Teddy partner up to serve Teddy's home-brewed beer on the sly.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 77,
@@ -932,7 +1084,9 @@
    "writer": "Jon Schroeder",
    "director": "Boohwan Lim & Kyounghee Lim",
    "runtime": 30,
-   "tv": 108511
+   "tv": 108511,
+   "synopsis": "In order to become an accepted member of the Community Garden, Bob must make a deal that results in giving Louise's enemy a job at the restaurant. Father and daughter are at odds and a choice must be made.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 78,
@@ -944,7 +1098,9 @@
    "writer": "Dan Fybel",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 117729
+   "tv": 117729,
+   "synopsis": "Tina teams up with Darryl to win the Cupid's Couple contest at the school dance. Meanwhile, Linda plans a full week of ambitious Valentine's Day activities for her and Bob.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 79,
@@ -956,7 +1112,9 @@
    "writer": "Greg Thompson",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 122952
+   "tv": 122952,
+   "synopsis": "Tina and Louise volunteer to run Jimmy Junior's class president campaign in order to keep Millie from winning, and ruining the school. Meanwhile, Bob becomes obsessed with a knife after talking himself into buying it for $300.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 80,
@@ -968,7 +1126,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 128995
+   "tv": 128995,
+   "synopsis": "Linda's sister, Gayle, arrives at Bob's Burgers in tears because her date for the evening was cancelled and she had theater tickets!!! Desperate to get out of the house after being grounded, the kids compete to be Aunt Gayle's \"date\" for the evening via an essay contest.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 81,
@@ -980,7 +1140,9 @@
    "writer": "Nora Smith",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 139702
+   "tv": 139702,
+   "synopsis": "Bob becomes obsessed with his new automatic helicopter. When it falls apart for no reason, he enters into a battle with the manufacturer in order to receive a refund. Gene assists Bob in his quest, but things quickly get out of hand and end in a crazy helicopter battle. Meanwhile, Louise and Linda help Tina prepare for her oral book report.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 82,
@@ -992,7 +1154,9 @@
    "writer": "Mike Benner",
    "director": "Cecilia Aranovich",
    "runtime": 30,
-   "tv": 141539
+   "tv": 141539,
+   "synopsis": "Bob and Linda head out on the town for a date - but to Linda's dismay, Bob's idea of romance proves \"trivial.\" Meanwhile, a wild chinchilla chase ensues after the school pet that Louis was charged with watching escapes out the front door.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 83,
@@ -1004,7 +1168,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 142183
+   "tv": 142183,
+   "synopsis": "The kids are sentenced to Saturday detention and will do anything it takes to leave early, so they can attend the Cotton Candy Festival. Meanwhile, Bob and Linda believe they are being scammed by a young girl at the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 84,
@@ -1016,7 +1182,9 @@
    "writer": "Holly Schlesinger",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 151672
+   "tv": 151672,
+   "synopsis": "Gene starts a band with Tina, Louise, Rudy, Peter and Daryl, only to be kicked out and left on his own. After declaring that he will never play his Casio again, Tina and Louise join forces to help Gene rediscover his love of music. Meanwhile, Linda deals with a horrible armpit rash that has everyone disgusted!",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 85,
@@ -1028,7 +1196,9 @@
    "writer": "Jon Schroeder",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 151673
+   "tv": 151673,
+   "synopsis": "It's Linda's birthday and Bob needs more time to plan her birthday surprise. But when he sends her out of the house as a distraction, she goes missing! Mayhem ensues as the Belchers must work together to find Linda.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 86,
@@ -1040,7 +1210,9 @@
    "writer": "Dan Fybel",
    "director": "Jennifer Coyle & Bernard Derriman",
    "runtime": 30,
-   "tv": 151674
+   "tv": 151674,
+   "synopsis": "In true Belcher fashion, the family gets stuck in a terrible storm while up in Craggy Neck. The storm is the least of their worries, however, when they are forced to take shelter with the mysterious owner of a large beach home.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 87,
@@ -1052,7 +1224,9 @@
    "writer": "Rich Rinaldi",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 151675
+   "tv": 151675,
+   "synopsis": "Bob and Louise are thrilled when they meet Hawk, the star of their favorite samurai vs. monster movie series, and decide to engineer a father-daughter reunion.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 88,
@@ -1064,7 +1238,9 @@
    "writer": "Scott Jacobson",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 151676
+   "tv": 151676,
+   "synopsis": "With the threat of a rent increase on Ocean Avenue, Bob and the other tenants organize a rent strike only to discover they will have to compete with each other on the grounds of Mr. Fischoeder's estate in order to keep their rents reasonable.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 89,
@@ -1076,7 +1252,9 @@
    "writer": "Greg Thompson",
    "director": "Don MacKinnon",
    "runtime": 30,
-   "tv": 182393
+   "tv": 182393,
+   "synopsis": "Bob notices that he has started to lose his hair. In a wave of nostalgia, Linda reminisces about Bob's mustache and how it made her fall for him years ago. Meanwhile, the kids tell their own versions of the story of how their parents met.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 90,
@@ -1088,7 +1266,9 @@
    "writer": "Holly Schlesinger & H. Jon Benjamin",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 236850
+   "tv": 236850,
+   "synopsis": "The upcoming Land Ship parade could mean increased business for Bob, until he learns that two port-o-potties will be placed in front the restaurant. Meanwhile, Tina learns from her friends that she's boring, so she joins up with Jordan who has been vandalizing the school with graffiti. But when Jordan wants to spray graffiti on the Land Ship, Tina must decide between ruining the parade or disappointing her new crush.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 91,
@@ -1100,7 +1280,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Jennifer Coyle",
    "runtime": 30,
-   "tv": 277903
+   "tv": 277903,
+   "synopsis": "The Belchers are ready for an amazing Halloween! Louise reveals that she has never been scared before and the family sets out to visit a spooky haunted house. When trouble ensues following their visit, the Belchers find themselves in a zany situation more frightening than they bargained for!",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 92,
@@ -1112,7 +1294,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 377752
+   "tv": 377752,
+   "synopsis": "When Gayle is injured, Linda sends Bob off to pick her up, so that she doesn't miss out on Thanksgiving festivities. But an unexpected snowstorm derails his trip home, and his epic plan to prepare the turkey is foiled. Bob then must put the fate of the turkey and the Belcher Thanksgiving in Linda's hands and spend time bonding with his sister-in-law.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 93,
@@ -1124,7 +1308,9 @@
    "writer": "Dan Fybel",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 385064
+   "tv": 385064,
+   "synopsis": "When a grumpy mall Santa threatens the kids with the dreaded Naughty List, Gene, Tina and Louise decide to put on a musical performance spectacular to earn their spot on the Nice List. Can they change Santa's mind in time to save their Christmas? Find out.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 94,
@@ -1136,7 +1322,9 @@
    "writer": "Nora Smith",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 500642
+   "tv": 500642,
+   "synopsis": "When Bob throws a dinner party to bond with his new friend, Gayle uses the opportunity to introduce the family to her new love interest. Little does she know, Louise has a long-standing feud with Gayle's boyfriend and her niece will stop at nothing to break them apart. Calamity ensues as Bob attempts to impress his new buddy and the kids take action.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 95,
@@ -1148,7 +1336,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 573773
+   "tv": 573773,
+   "synopsis": "Gene and Courtney get their big break when they are asked to be the new hosts of the morning announcements, but their romantic history threatens to get in the way. Meanwhile, Tina's attempt to play Cupid goes tragically awry when she volunteers to spear-head the Valentine's Day carnation fundraiser.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 96,
@@ -1160,7 +1350,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song & Bernard Derriman",
    "runtime": 30,
-   "tv": 583079
+   "tv": 583079,
+   "synopsis": "After Bob slips on the sidewalk, he is forced to take legal action in order to pay for surgery. In a turn of events, Bob finds himself under the care of Jairo, who promises to help him heal without a doctor. Meanwhile, the kids create a fake law firm to settle their personal discrepancies.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 97,
@@ -1172,7 +1364,9 @@
    "writer": "Scott Jacobson",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 583081
+   "tv": 583081,
+   "synopsis": "After a family vote rules against buying a new couch during TV Night, Louise takes matters into her own hands. The Belchers take sides as they are forced to decide whether memories are enough to keep their family sofa. Will they take the Sofa Queen's advice and learn to love a new couch.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 98,
@@ -1184,7 +1378,9 @@
    "writer": "Greg Thompson",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 583080
+   "tv": 583080,
+   "synopsis": "When Tina volunteers alongside Nurse Liz, she finds herself involved in the biggest scandal to hit Wagstaff: a lice infestation. Meanwhile, Bob makes improvements to the restaurant that end up driving customers away. Can the Belchers juggle both a crisis at the restaurant and lice.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 99,
@@ -1196,7 +1392,9 @@
    "writer": "Mike Benner",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 638055
+   "tv": 638055,
+   "synopsis": "When there is a bounce house crisis at Regular Sized Rudy's birthday party, the Belcher kids devise a scheme to save the day. Meanwhile, Bob deals with an unexpected guest at the restaurant and is forced to come to terms with a longstanding fear.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 100,
@@ -1208,7 +1406,9 @@
    "writer": "Jon Schroeder",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 638056
+   "tv": 638056,
+   "synopsis": "When Gene overhears talk about a mystical creature that lives nearby, he leads the Belcher kids and their friends on a journey to find it. Meanwhile, Linda's competitive nature takes over during downtime at the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 101,
@@ -1220,7 +1420,9 @@
    "writer": "Holly Schlesinger",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 647340
+   "tv": 647340,
+   "synopsis": "When Bob's longtime friend, Critter, finds himself in jail for unpaid parking tickets, the Belchers decide to do what they can to help him out. Meanwhile, Linda takes on a babysitting job that becomes more work than she signed up for.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 102,
@@ -1232,7 +1434,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 647341
+   "tv": 647341,
+   "synopsis": "When Dottie Minerva comes down with a bad case of mono, Tina gets her shot as soloist of the Hormone-iums. But as she rehearses for the big assembly, Tina realizes that her role in the play could ruin her social status. Meanwhile, Linda strikes gold with a business plan that she thinks could make the Belchers rich.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 103,
@@ -1244,7 +1448,9 @@
    "writer": "Jon Schroeder",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 647342
+   "tv": 647342,
+   "synopsis": "When Bob's friend, Warren, comes to town, he makes an offer to invest in the restaurant. Bob is thrilled that it finally could get a much-needed makeover, until he learns that Warren has some strong interior design choices in mind. Meanwhile, Warren's visit means one of the kids must give up their bedroom.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 104,
@@ -1256,7 +1462,9 @@
    "writer": "Scott Jacobson",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 647343
+   "tv": 647343,
+   "synopsis": "When Louise hears that Boo Boo is leaving Boyz 4 Now, she enters a contest that could give Tina the chance to meet him. Meanwhile, Bob and Linda learn an interesting piece of history regarding the restaurant, which leads to tension between Bob and Jimmy Pesto.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 105,
@@ -1268,7 +1476,9 @@
    "writer": "Nora Smith",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 647344
+   "tv": 647344,
+   "synopsis": "After finally convincing Bob and Linda to send her to horse camp, Tina realizes she has to part ways with Jericho, her imaginary horse. Meanwhile, Linda decides to create a restaurant camp in an attempt to make things fair for Gene and Louise.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 106,
@@ -1280,7 +1490,9 @@
    "writer": "Holly Schlesinger & H. Jon Benjamin",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 647345
+   "tv": 647345,
+   "synopsis": "Tina's ideas of love and romance are tested when she volunteers at a nursing home to earn her next Thunder Girls badge. Meanwhile, Bob makes new friends who lead him to make some questionable choices.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 107,
@@ -1292,7 +1504,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 647346
+   "tv": 647346,
+   "synopsis": "In the 100th episode of BOB'S BURGERS, the kids' goop war lands Bob in a sticky situation. The prank happens to occur on the same day that Skip Marooch calls to tell Bob that a journalist is coming to the restaurant to write a profile and the whole town gets involved.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 108,
@@ -1304,7 +1518,9 @@
    "writer": "Nora Smith",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 835551
+   "tv": 835551,
+   "synopsis": "When the youngest Belcher comes down with an epic case of the flu, Linda has a mishap as she tries to deliver Louise's favorite toy to her daughter's bedside. After Louise vows that she will never forgive her family for their mistake, she falls into a wild fever dream filled with familiar faces, zany musical numbers and a crazy adventure.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 109,
@@ -1316,7 +1532,9 @@
    "writer": "Dan Fybel",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 929913
+   "tv": 929913,
+   "synopsis": "Teddy organizes a day trip on his newly refurbished boat in an effort to impress his ex-wife, Denise. Meanwhile, Tina attempts to show that she is responsible enough for a cell phone by taking care of Bob's prized eraser from the restaurant. Can both Teddy and Tina prove themselves?",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 110,
@@ -1328,7 +1546,9 @@
    "writer": "Holly Schlesinger",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 929914
+   "tv": 929914,
+   "synopsis": "With Halloween quickly approaching, Tina reveals her brilliant idea that will finally win her first place in the annual costume contest. When Tammy steals her idea, Tina is forced to seek the help of Mr. Ambrose, who leads her to alternate and other-worldly methods of winning. Meanwhile, Bob is on a mission to figure out who is stealing his perfectly crafted pumpkins.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 111,
@@ -1340,7 +1560,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 929915
+   "tv": 929915,
+   "synopsis": "After a tip from Jimmy Pesto, Bob secures a new meat provider who claims to save clients money on every order. The Belchers quickly realize that the situation is too good to be true, as they find themselves involved in a full-blown investigation, led by Hugo and Ron. Will Bob crack under the pressure or will he lead the investigators to a huge victory?",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 112,
@@ -1352,7 +1574,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 974910
+   "tv": 974910,
+   "synopsis": "When Tina has a mishap that lands her in detention, Bob and Linda don't have a babysitter for their other kids, forcing them to let Gene and Louise stay at home alone. With the house to themselves, the younger Belchers find themselves in a sticky situation, while Bob and Linda get into surprising trouble with their accountant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 113,
@@ -1364,7 +1588,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Mauricio Pardo",
    "runtime": 30,
-   "tv": 974911
+   "tv": 974911,
+   "synopsis": "When Mr. Frond's (guest voice David Herman) annual play threatens to ruin the half day before Thanksgiving, Gene and Louise decide they need to sabotage it in order to save their long weekend. Unknowingly, Tina provides her holiday fan fiction as the subject matter and the kids get to work on their own version of the play. Meanwhile, Linda finds a potato with a striking resemblance to her late grandfather.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 114,
@@ -1376,7 +1602,9 @@
    "writer": "Nora Smith",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 976869
+   "tv": 976869,
+   "synopsis": "As the Belchers prepare for Christmas, Bob gets an unexpected call from Mr. Fischoeder (guest star Kevin Kline) asking him to bring food to a party at his home. When Bob arrives, he discovers that he has gotten involved in an intense gingerbread house building competition with Mr. Fischoeder's rowdy group of friends. Meanwhile, Linda and Teddy try to inspire some Christmas cheer in the neighbors as they take the kids caroling.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 115,
@@ -1388,7 +1616,9 @@
    "writer": "Greg Thompson",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1009803
+   "tv": 1009803,
+   "synopsis": "When Tina hurts her ankle, she is left with no choice but to telecommute to school. After enrolling in a program that allows her to send a robot version of herself to class, Tina finds herself having an unexpected breakthrough with Jimmy Jr. Will technology be the thing that finally unites Tina with her biggest crush of all time? Find out.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 116,
@@ -1400,7 +1630,9 @@
    "writer": "Steven Davis & Kelvin Yu",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1036954
+   "tv": 1036954,
+   "synopsis": "With Valentine's Day approaching, Tina, Gene and Louise each find themselves wrapped up in love-caused chaos. Meanwhile, Bob decides on a romantic gesture in order to impress Linda.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 117,
@@ -1412,7 +1644,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1044450
+   "tv": 1044450,
+   "synopsis": "When Gayle's cat, Mr. Business, secures pet agent Ian Amberson, Bob finds out that Linda may have been helping to fund the cat's career. Ever the skeptic, Bob is prepared to shut it down, but learns that Mr. Business could be on the verge of his big break.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 118,
@@ -1424,7 +1658,9 @@
    "writer": "Jon Schroeder",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1067418
+   "tv": 1067418,
+   "synopsis": "Louise is put in a sticky situation when she must defend one of her biggest foes at Wagstaff during a mock-trial. Meanwhile, Bob works with Jimmy Pesto to out a regular food-scammer.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 119,
@@ -1436,7 +1672,9 @@
    "writer": "Rich Rinaldi",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1075110
+   "tv": 1075110,
+   "synopsis": "When Gene learns that the formula for his favorite chocolate has changed, he works with the head of the company in an attempt to remedy the situation. Meanwhile, Bob gets wrapped up in one of Teddy's less-than-perfect plans.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 120,
@@ -1448,7 +1686,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1080729
+   "tv": 1080729,
+   "synopsis": "Linda jumps at the chance to chaperone Tina's weekend away at a heroine conference, but Tina's new friend could put Linda's perfect weekend in jeopardy. Meanwhile, the younger Belchers have plans for their weekend alone with Bob. What could possibly go wrong? Find out.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 121,
@@ -1460,7 +1700,9 @@
    "writer": "Dan Fybel",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1087372
+   "tv": 1087372,
+   "synopsis": "When Tina learns that the aquarium is in danger of closing, the Belcher children devise a scheme to keep it running. Meanwhile, Bob realizes that he could learn from Linda's customer service skills;",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 122,
@@ -1472,7 +1714,9 @@
    "writer": "Greg Thompson",
    "director": "Mauricio Pardo",
    "runtime": 30,
-   "tv": 1087373
+   "tv": 1087373,
+   "synopsis": "Louise talks her parents into helping sponsor her stop-motion photography with hamburger fllm; Then, when Tina is recruited by the debate team, she finds unexpected success and an even more unexpected relationship.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 123,
@@ -1484,7 +1728,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1096411
+   "tv": 1096411,
+   "synopsis": "The annual Easter egg hunt always brings out the competitive sides of Bob and Linda, but this time, the game goes awry. After the Belcher parents have a little too much fun hiding the eggs, the entire family is enlisted in finding the lone egg that is quickly rotting in its hiding place. Don't miss the calamity that ensues.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 124,
@@ -1496,7 +1742,9 @@
    "writer": "Rich Rinaldi",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1116408
+   "tv": 1116408,
+   "synopsis": "When Linda wins a contest to spend a dream weekend at the home where her favorite television show is filmed, things don't go quite as planned. Also, Teddy's back problems leave him stuck on the floor, while he babysits the kids.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 125,
@@ -1508,7 +1756,9 @@
    "writer": "Scott Jacobson",
    "director": "Mauricio Pardo",
    "runtime": 30,
-   "tv": 1117449
+   "tv": 1117449,
+   "synopsis": "Gene accompanies Bob on the last-ever rock-and-roll laser show at the planetarium and Linda and the girls go out for dinner at a wacky restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 126,
@@ -1520,7 +1770,9 @@
    "writer": "Jon Schroeder",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1117450
+   "tv": 1117450,
+   "synopsis": "After Louise gets in trouble at school, Linda is forced to meet with Mr. Frond and potentially could lose her hard-earned position as the Wagstaff bake sale leader. When she finds out that her daughter was actually trying to help another student, Linda is torn between following school policy or her own moral code. Don't miss a dose of mother-daughter drama.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 127,
@@ -1532,7 +1784,9 @@
    "writer": "Dan Fybel",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1117451
+   "tv": 1117451,
+   "synopsis": "Linda comes down with a nasty cold just in time for the Mother's Day show at Wagstaff. When Bob's outdated camcorder malfunctions, the kids perform a reimagined version of the pageant for Linda back at home. Will the kids' creative liberties be enough to make Linda feel the Mother's Day love?",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 128,
@@ -1544,7 +1798,9 @@
    "writer": "Steven Davis",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 1124554
+   "tv": 1124554,
+   "synopsis": "When the forecast calls for rain on the day of the Bog to Beach parade, Teddy convinces Bob to enter the float contest with the promise of an easy win. As the parade goes awry, Bob realizes he might need an attitude adjustment.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 129,
@@ -1556,7 +1812,9 @@
    "writer": "Kelvin Yu",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1176125
+   "tv": 1176125,
+   "synopsis": "When Bob finds out that the nearby wilderness equipment store is having a going out of business sale, he decides to finally realize his dream of becoming an outdoorsman. In true Bob fashion, he encounters a snafu that leaves him stuck in the store overnight to fend for himself. Meanwhile, Linda and the kids spend the night watching the rehearsal for Aunt Gayle's one-woman show.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 130,
@@ -1568,7 +1826,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Mauricio Pardo & Ian Hamilton",
    "runtime": 30,
-   "tv": 1224487
+   "tv": 1224487,
+   "synopsis": "To compete with Jimmy Pesto, Bob's Burgers begins serving brunch, but it quickly turns to chaos. Meanwhile, Tina, Gene and Louise decide to help Mr. Fischoeder's brother hide from him.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 131,
@@ -1580,7 +1840,9 @@
    "writer": "Greg Thompson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1312558
+   "tv": 1312558,
+   "synopsis": "When Mr. Frond's therapy dolls are mysteriously attacked, Louise teams up with Millie to help solve the case. Meanwhile, Teddy decides to get into the inspirational poster business, but ends up with mixed results.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 132,
@@ -1592,7 +1854,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Mauricio Pardo",
    "runtime": 30,
-   "tv": 1318363
+   "tv": 1318363,
+   "synopsis": "On Halloween night, Linda tries to impress the kids by taking them to look for a wolf that has been terrorizing the town. Meanwhile, an injured and medicated Bob believes that Teddy has turned into a werewolf. Don't miss the spooks.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 133,
@@ -1604,7 +1868,9 @@
    "writer": "Nora Smith",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1330033
+   "tv": 1330033,
+   "synopsis": "When Tina launches a babysitting enterprise, it is quickly derailed after her business nemesis, Tammy, is hired to work alongside her. Meanwhile, Bob and Linda check out their competition at a restaurant that's known for its burgers.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 134,
@@ -1616,7 +1882,9 @@
    "writer": "Jon Schroeder",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1335906
+   "tv": 1335906,
+   "synopsis": "When Teddy's family unexpectedly announces that they're coming for Thanksgiving, the Belchers reluctantly agree to pitch in. The preparation proves to be much more challenging than they had anticipated, especially upon discovering that Teddy is a secret hoarder.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 135,
@@ -1628,7 +1896,9 @@
    "writer": "Steven Davis",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1348799
+   "tv": 1348799,
+   "synopsis": "Linda is determined to host a party at the restaurant, in an effort to spread a little extra cheer around the neighborhood. But when she realizes that her prized ornaments have been stolen, she quickly begins questioning all guests, including Marshmallow's friend – Art the Artist. However, the kids have their own theory, attributing the robbery to the anti-Santa – The Bleaken.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 136,
@@ -1640,7 +1910,9 @@
    "writer": "Kelvin Yu",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1357207
+   "tv": 1357207,
+   "synopsis": "Linda is determined to host a party at the restaurant, in an effort to spread a little extra cheer around the neighborhood. But when she realizes that her prized ornaments have been stolen, she quickly begins questioning all guests, including Marshmallow's friend Art the Artist.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 137,
@@ -1652,7 +1924,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1376264
+   "tv": 1376264,
+   "synopsis": "After a rough break up on Valentine's Day, the Belcher women have a limo girls' night out to make Tina feel better. Meanwhile, Bob and Gene have a trapeze experience that brings them closer.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 138,
@@ -1664,7 +1938,9 @@
    "writer": "Scott Jacobson",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1400868
+   "tv": 1400868,
+   "synopsis": "When a new playground game is introduced, the school's social hierarchy is turned upside-down and Gene disapproves. Meanwhile, Linda fills in for the local library storyteller and pulls out all the stops to perfect her storyteller persona.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 139,
@@ -1676,7 +1952,9 @@
    "writer": "Dan Fybel",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1415702
+   "tv": 1415702,
+   "synopsis": "When the kids are given the task of making homemade gifts for their grandma's birthday, they set out to find a secret room filled with homemade ceramics which, according to urban legend, has been boarded up for years at their school. Meanwhile, Teddy starts a phone repair service and the adults become determined to improve his online rating.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 140,
@@ -1688,7 +1966,9 @@
    "writer": "Greg Thompson",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 1418895
+   "tv": 1418895,
+   "synopsis": "Tina allows Tammy to spend Spring Break with the Belchers – and even plays Cupid, setting up Tammy with Brett, a boy from out of town. Then, Gene and Bob enlist the help of Dr. Yap in finding a replacement baby tooth to complete Linda's collection, after Gene loses his own.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 141,
@@ -1700,7 +1980,9 @@
    "writer": "Rachel Hastings",
    "director": "Damon Wong",
    "runtime": 30,
-   "tv": 1422459
+   "tv": 1422459,
+   "synopsis": "After forgetting that they signed up Louise for a soccer league, the Belchers must help her prepare to play in the season's last game. With Bob coaching the soccer game, Linda and Gene seize the opportunity to turn the restaurant into a piano bar.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 142,
@@ -1712,7 +1994,9 @@
    "writer": "story: H. Jon Benjamin & Holly Schlesinger; teleplay: Holly Schlesinger",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1426535
+   "tv": 1426535,
+   "synopsis": "Gene gets invited to his first sleepover and is nervous about it, and when things don't go as planned, he realizes he had a right to be. Meanwhile, Bob and Linda record themselves while sleeping to prove who snores more",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 143,
@@ -1724,7 +2008,9 @@
    "writer": "Holly Schlesinger",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1430386
+   "tv": 1430386,
+   "synopsis": "Bob and Linda's double-date plans take a disastrous turn when the couples find themselves trapped inside an Escape Room. Meanwhile, with the parents out of the house, Louise hosts a zombie-movie night, but when the zombies turn out to be too scary, Tina must take charge.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 144,
@@ -1736,7 +2022,9 @@
    "writer": "Rich Rinaldi",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1430387
+   "tv": 1430387,
+   "synopsis": "The Belcher kids go to Outdoor Education only to have it rain, but Tina doesn't let the inclement weather get in the way of her having a nature-piphany, with the help of a hermit living in the woods. Meanwhile, Bob and Linda experience what it's like to be empty-nesters.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 145,
@@ -1748,7 +2036,9 @@
    "writer": "Kelvin Yu",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1430388
+   "tv": 1430388,
+   "synopsis": "After forgetting Bob's birthday, Linda and the kids attempt to plan a last-minute surprise party. In order to plan the party though, Linda asks Hugo if Bob can go with him while he's doing restaurant health inspections.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 146,
@@ -1760,7 +2050,9 @@
    "writer": "Rich Rinaldi",
    "director": "Mauricio Pardo",
    "runtime": 30,
-   "tv": 1430389
+   "tv": 1430389,
+   "synopsis": "Tina decides to join the Junior Lifeguards, but when she struggles with the training, one of her fellow junior guards, Parker, tries to convince her to quit. Meanwhile, business booms when Bob and Linda offer free wi-fi at the restaurant, but it is soon threatened by a cyber-attack.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 147,
@@ -1772,7 +2064,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1432071
+   "tv": 1432071,
+   "synopsis": "When a malicious juice truck owner tries to set up shop in the Belcher's alley, Louise devises a plan to win back their turf. Meanwhile, Linda learns that she can't always run to her sister's defense.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 148,
@@ -1784,7 +2078,9 @@
    "writer": "Steven Davis",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1432072
+   "tv": 1432072,
+   "synopsis": "The Belchers attend open houses for the free food, per Linda's \"momnipotent\" Mother's Day request. When Linda meets a charming real estate agent and agrees to a private showing, the kids stumble upon an unexpected surprise and the family ends up at the helm of a real estate scheme.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 149,
@@ -1796,7 +2092,9 @@
    "writer": "Nora Smith",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1432073
+   "tv": 1432073,
+   "synopsis": "When Louise's extensive Burobu card collection gets confiscated at school, she devises a tricky plan to get them back. Meanwhile, Bob must give a eulogy for an old acquaintance, despite an unfortunate incident that happened years ago.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 150,
@@ -1808,7 +2106,9 @@
    "writer": "Jon Schroeder",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1432074
+   "tv": 1432074,
+   "synopsis": "Just as Bob wonders if working in the restaurant business is worth it, a couple who fell in love at the restaurant asks the Belchers to cater their wedding. When things don't go as planned, Linda tries to save the day.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 151,
@@ -1820,7 +2120,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1486782
+   "tv": 1486782,
+   "synopsis": "Convinced she's met the love of her life, Tina decides to disguise herself as a boy and sneak into the Boyz 4 Now auditions to find him. Back at the restaurant, Teddy asks the rest of the Belcher gang to nurse his baby rat back to health.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 152,
@@ -1832,7 +2134,9 @@
    "writer": "Justin Hook",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1529393
+   "tv": 1529393,
+   "synopsis": "Desperate for the grand prize dune buggy at their local arcade, Louise, Tina and Gene devise a master plan, with the help of Mr. Fischoeder. Meanwhile, Teddy manages to convince Bob and Linda to take in a chicken by promising fresh eggs.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 153,
@@ -1844,7 +2148,9 @@
    "writer": "Greg Thompson",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1533536
+   "tv": 1533536,
+   "synopsis": "Tina, Louise and Gene get a taste of business when they join the school's Tweentrepeneurs club. Back at the restaurant, Bob and Linda find themselves outsmarted by a dine-and-dasher.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 154,
@@ -1856,7 +2162,9 @@
    "writer": "Dan Fybel",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1536861
+   "tv": 1536861,
+   "synopsis": "The kids set out for their regular Halloween shenanigans, but when everyone's candy bags start mysteriously disappearing, it's up to Tina, Louise and Gene to find the culprit. Meanwhile, Teddy decorates the restaurant to compete with another handyman on the street, but gets a little carried away.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 155,
@@ -1868,7 +2176,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1544177
+   "tv": 1544177,
+   "synopsis": "The kids learn the dangers of revenge when their plan to get back at the school guidance counselor gets them entangled in a deep rooted sibling rivalry between two pilots. Meanwhile, Linda and Bob put their game faces on when Teddy invites them to a paper airplane contest.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 156,
@@ -1880,7 +2190,9 @@
    "writer": "Scott Jacobson",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1548325
+   "tv": 1548325,
+   "synopsis": "Bob agrees to drive professional quilter Edith around town, after she convinces him to join in a plot for revenge. Meanwhile, the kids attend a lavish \"Gatsby\"-themed birthday party, and Linda helps Teddy expand his taste palate.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 157,
@@ -1892,7 +2204,9 @@
    "writer": "Nora Smith",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1552639
+   "tv": 1552639,
+   "synopsis": "The Belchers set out to save a turkey from a trip to the slaughterhouse, but when a local reporter catches wind of their schemes, the mission becomes more complicated than they had anticipated.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 158,
@@ -1904,7 +2218,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Kev Wotton",
    "runtime": 30,
-   "tv": 1556899
+   "tv": 1556899,
+   "synopsis": "Gene is livid when his best friend, Alex, ditches him to be Courtney's roller-dancing partner. Meanwhile, Teddy, Linda and Bob let their imaginations get the best of them when they discover someone stalking the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 159,
@@ -1916,7 +2232,9 @@
    "writer": "Steven Davis",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1561833
+   "tv": 1561833,
+   "synopsis": "Tina and her new science partner create a device that allows them to communicate with aliens, but their excitement turns to fear when they receive a dangerous warning message. Meanwhile, Bob attempts to sell mini coat racks he bought.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 160,
@@ -1928,7 +2246,9 @@
    "writer": "Holly Schlesinger",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1565505
+   "tv": 1565505,
+   "synopsis": "The battle is on when some angsty teenagers take over Louise, Gene and Tina's usual sledding territory, inciting an epic turf war. Meanwhile, Bob steps in to help Linda, who's in a time crunch to get three scarves knitted before Christmas.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 161,
@@ -1940,7 +2260,9 @@
    "writer": "Jon Schroeder",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1577671
+   "tv": 1577671,
+   "synopsis": "Linda's new friend introduces her to essential oils and Aunt Gayle is convinced she must be rescued. Meanwhile, Bob and Teddy are bamboozled into performing a series of annoying favors for Mr. Huggins.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 162,
@@ -1952,7 +2274,9 @@
    "writer": "Dan Fybel",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1577742
+   "tv": 1577742,
+   "synopsis": "The Belchers make it their mission to help Teddy get his dream girl, but Tina is convinced she's found a better match for him.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 163,
@@ -1964,7 +2288,9 @@
    "writer": "Kelvin Yu",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1587856
+   "tv": 1587856,
+   "synopsis": "A Valentine's Day fight between Bob and Linda has the kids feeling confused. After a failed attempt to see a movie, it's up to Tina, Louise and Gene to tell their own story as a distraction from the awkward tension.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 164,
@@ -1976,7 +2302,9 @@
    "writer": "Holly Schlesinger",
    "director": "Kev Wotton",
    "runtime": 30,
-   "tv": 1587857
+   "tv": 1587857,
+   "synopsis": "Tina, discouraged by not being asked to prom by Jimmy Jr., forms an unhealthy attachment to a goose from the nearby park. Meanwhile, Linda joins a dating app to help Gretchen find a match.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 165,
@@ -1988,7 +2316,9 @@
    "writer": "Greg Thompson",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1610364
+   "tv": 1610364,
+   "synopsis": "Things get out of hand when Louise wins a contest to be Principal for a Day. Back at the restaurant, Teddy has a unique suggestion to help Bob when he suddenly finds himself unable to flip burgers.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 166,
@@ -2000,7 +2330,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1610371
+   "tv": 1610371,
+   "synopsis": "The family forces workaholic Bob to take a much-needed day off, only for him to wind up working at a local sandwich shop. Meanwhile, Linda and the kids throw a last minute baby shower at the restaurant for a female biker group.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 167,
@@ -2012,7 +2344,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1613238
+   "tv": 1613238,
+   "synopsis": "Gene convinces Tina and Louise to help him save a misunderstood plankton blob from being destroyed by a yacht club.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 168,
@@ -2024,7 +2358,9 @@
    "writer": "Katie Crown",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1616524
+   "tv": 1616524,
+   "synopsis": "The kids visit a marionette theater for a school field trip and Louise gets on the theater owner's bad side. Meanwhile, Bob takes pity on a flyer guy who's handing out flyers in front of the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 169,
@@ -2036,7 +2372,9 @@
    "writer": "Scott Jacobson",
    "director": "Ian Hamilton & Kev Wotton",
    "runtime": 30,
-   "tv": 1623418
+   "tv": 1623418,
+   "synopsis": "Bob meets his personal hero – a renegade radio DJ who refuses to compromise. However, the Belchers get in over their heads when they try to help him stage a comeback.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 170,
@@ -2048,7 +2386,9 @@
    "writer": "Steven Davis",
    "director": "Tyree Dillihay",
    "runtime": 30,
-   "tv": 1634957
+   "tv": 1634957,
+   "synopsis": "When the kids have to run a mandatory mile for school on free-ice-cream-day, they hatch an elaborate plot to sneak away. Meanwhile, Bob and Linda frantically try to secure discount tickets to a show at the Wharf Arts Center.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 171,
@@ -2060,7 +2400,9 @@
    "writer": "Kelvin Yu",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 1638395
+   "tv": 1638395,
+   "synopsis": "Linda attempts to become more involved with the P.T.A., inspired by its seemingly perfect president, Joanne. Meanwhile, Bob tries to cheer up a hardware store owner after unknowingly making a joke about his pet parrot that recently flew away.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 172,
@@ -2072,7 +2414,9 @@
    "writer": "Jon Schroeder",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1638764
+   "tv": 1638764,
+   "synopsis": "When Zeke gets in trouble, the Belcher kids and Jimmy Jr. pitch in to help prevent him being sent to a disciplinary school. However, Tina tries to thwart their mission, so she can have Jimmy Jr. and his butt all to herself. Meanwhile, Randy rents out Bob's Burgers to shoot his independent short feature film.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 173,
@@ -2084,7 +2428,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Mario D'Anna",
    "runtime": 30,
-   "tv": 1674644
+   "tv": 1674644,
+   "synopsis": "Bob's plan to surprise Linda for their anniversary gets tricky when the kids become involved.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 174,
@@ -2096,7 +2442,9 @@
    "writer": "Dan Fybel",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1715839
+   "tv": 1715839,
+   "synopsis": "Unable to afford a rare gourmet mushroom for a Burger of the Day, Bob and Gene jump into the cutthroat world of mushroom foraging. Meanwhile, Tina's powerful new prescription glasses lead her to believe she has a superpower.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 175,
@@ -2108,7 +2456,9 @@
    "writer": "Holly Schlesinger",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1718837
+   "tv": 1718837,
+   "synopsis": "Tina and Bob participate in the Thundergirls father-daughter cardboard boat race and Tina tries to hide her feelings about Bob's terrible boat-building skills. Meanwhile, Linda drags Louise and Gene to a fire station open house and overstays her welcome.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 176,
@@ -2120,7 +2470,9 @@
    "writer": "Nora Smith",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1722416
+   "tv": 1722416,
+   "synopsis": "Tina dissects a fetal pig in science class and things get spooky. Also, Bob and Linda do battle with a giant ball of ear wax.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 177,
@@ -2132,7 +2484,9 @@
    "writer": "Greg Thompson",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 1718838
+   "tv": 1718838,
+   "synopsis": "On a Belcher family trip to the mall, Tina is mistaken for a sleeping boy's girlfriend. Meanwhile, Gene and Louise are turned loose on motorized animals, Linda disrupts a book reading and Bob struggles to shop for acceptable pants.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 178,
@@ -2144,7 +2498,9 @@
    "writer": "Rich Rinaldi",
    "director": "Mario D'Anna",
    "runtime": 30,
-   "tv": 1739253
+   "tv": 1739253,
+   "synopsis": "Bob and Louise are riding high, hosting an exclusive screening of a Hawk & Chick movie at the restaurant, until the actor who plays Hawk throws a wrench into the works, for his own mysterious reasons.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 179,
@@ -2156,7 +2512,9 @@
    "writer": "Steven Davis",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1744386
+   "tv": 1744386,
+   "synopsis": "Bob and Linda challenge themselves and attend a loft party on a stormy night, while the kids challenge their babysitter, Jen, and face the storm in an ice cream truck.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 180,
@@ -2168,7 +2526,9 @@
    "writer": "Katie Crown",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1749353
+   "tv": 1749353,
+   "synopsis": "Bob is determined to do whatever it takes to cook a rare, heritage turkey after the gas goes out on Thanksgiving.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 181,
@@ -2180,7 +2540,9 @@
    "writer": "Kelvin Yu",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 1752845
+   "tv": 1752845,
+   "synopsis": "Gene auditions for a small role in a local theater production, but things backfire when he discovers that Linda actually bargained with the director to get Gene the part.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 182,
@@ -2192,7 +2554,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1760188
+   "tv": 1760188,
+   "synopsis": "Linda works a temp job at the post office to make extra money for the holidays. But when an important package goes undelivered, Linda breaks protocol and takes it upon herself to save the day. Meanwhile, Bob and Tina are trapped at home with Linda's fussy family and Gene and Louise scramble last-minute to find the perfect gift for Tina.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 183,
@@ -2204,7 +2568,9 @@
    "writer": "Jon Schroeder",
    "director": "Mario D'Anna",
    "runtime": 30,
-   "tv": 1785171
+   "tv": 1785171,
+   "synopsis": "Gene gets kicked out of the Ocean Avenue Hifi Emporium, but Louise takes matters into her own hands to defend Gene's honor.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 184,
@@ -2216,7 +2582,9 @@
    "writer": "Dan Fybel",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1793712
+   "tv": 1793712,
+   "synopsis": "Tina goes too far trying to be a perfect mentor. Meanwhile, Bob and Linda test out the gym next door.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 185,
@@ -2228,7 +2596,9 @@
    "writer": "Holly Schlesinger",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1796262
+   "tv": 1796262,
+   "synopsis": "Louise skeptically joins Jessica and fifth grader Megan in their search for Wharfy, a mythical sea monster, while Bob takes an online master class by a world-renowned chef.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 186,
@@ -2240,7 +2610,9 @@
    "writer": "Greg Thompson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1798767
+   "tv": 1798767,
+   "synopsis": "Tina competes against Gene and Louise to write a new school song for Wagstaff, but finds herself creatively stalled. Meanwhile, Bob and Linda battle blinding glare from Jimmy Pesto's new shiny steel awning across the street.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 187,
@@ -2252,7 +2624,9 @@
    "writer": "Katie Crown",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1805079
+   "tv": 1805079,
+   "synopsis": "When Gayle decides to host an artists' workshop in a yurt with only one attendee, Linda feels compelled to go to support her sister. Meanwhile, Louise and Gene lead a covert operation to find a lost cat for a cash reward.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 188,
@@ -2264,7 +2638,9 @@
    "writer": "Rich Rinaldi",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1801278
+   "tv": 1801278,
+   "synopsis": "Bob and the kids help a down-on-his-luck restaurant owner, while Linda and Teddy get carried away with St. Patrick's Day festivities.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 189,
@@ -2276,7 +2652,9 @@
    "writer": "Lizzie Molyneux & Wendy Molyneux",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1809362
+   "tv": 1809362,
+   "synopsis": "The family takes an unexpected road trip with Nat the limo driver.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 190,
@@ -2288,7 +2666,9 @@
    "writer": "Jon Schroeder",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1824337
+   "tv": 1824337,
+   "synopsis": "Tina goes to see Josh perform in a tap show, and suspects sabotage when he's injured on stage.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 191,
@@ -2300,7 +2680,9 @@
    "writer": "Kelvin Yu",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1829794
+   "tv": 1829794,
+   "synopsis": "When Teddy finds himself doubting his abilities as a handyman, the kids build up his confidence. Burger Of The Day: The Chili-Delphia Story Burger.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 192,
@@ -2312,7 +2694,9 @@
    "writer": "Steven Davis",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1836548
+   "tv": 1836548,
+   "synopsis": "Louise must face her fear of public pooping when her class goes on an overnight trip to the aquarium. Meanwhile, Linda enlists the family to make a video for her parents' anniversary.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 193,
@@ -2324,7 +2708,9 @@
    "writer": "Scott Jacobson",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1836549
+   "tv": 1836549,
+   "synopsis": "While trying to show Tina what's great about their town, Linda ends up on the trail of a legendary local singer. Meanwhile, Teddy turns to Bob for help in arguing with a sports radio host.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 194,
@@ -2336,7 +2722,9 @@
    "writer": "Katie Crown",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1836552
+   "tv": 1836552,
+   "synopsis": "A classmate comes to Louise for lessons in how to get in trouble. Meanwhile, Bob reluctantly agrees to bring Jimmy Pesto his hernia medication.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 195,
@@ -2348,7 +2736,9 @@
    "writer": "Dan Fybel",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 1905831
+   "tv": 1905831,
+   "synopsis": "Bob goes on an epic quest to find a misplaced lock box key. Tina attempts to learn a hand-slapping song that everyone can do - but her -.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 196,
@@ -2360,7 +2750,9 @@
    "writer": "Nora Smith",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1928611
+   "tv": 1928611,
+   "synopsis": "Linda tries to take her family to the symphony on free admission night, but her efforts are thwarted by a pinworm epidemic.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 197,
@@ -2372,7 +2764,9 @@
    "writer": "Holly Schlesinger",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1931134
+   "tv": 1931134,
+   "synopsis": "Bob agrees to be the temporary chef at the Fischoeders' new nightclub. Meanwhile, the kids get a hold of a stock tank and decide to throw a pool party in the restaurant basement.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 198,
@@ -2384,7 +2778,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1937532
+   "tv": 1937532,
+   "synopsis": "Louise's plan to get revenge on Halloween for a candy transgression hits a snag when the Belcher kids meet a mysterious elderly woman at a hotel. Meanwhile, Linda and a very squeamish Bob donate blood at a vampire-themed blood mobile.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 199,
@@ -2396,7 +2792,9 @@
    "writer": "Greg Thompson",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1945580
+   "tv": 1945580,
+   "synopsis": "Tina is put in charge of the Wagstaff School time capsule project, but she makes an enemy when she rejects Tammy's submission. Meanwhile, Bob teases Linda over her inability to whistle.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 200,
@@ -2408,7 +2806,9 @@
    "writer": "Steven Davis",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 1950705
+   "tv": 1950705,
+   "synopsis": "The family must figure out how to keep the restaurant open after Bob's flattop breaks on the morning of the Ocean Avenue Business Association's: Ocean Fest on Ocean Avenue.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 201,
@@ -2420,7 +2820,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 1961059
+   "tv": 1961059,
+   "synopsis": "When Gene can't eat Thanksgiving dinner because of a stomach flu, the family tries to cheer him up.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 202,
@@ -2432,7 +2834,9 @@
    "writer": "Kelvin Yu",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 1964610
+   "tv": 1964610,
+   "synopsis": "When Linda's parents have a layover at an airport nearby, Bob and Linda attempt to turn it into their annual \"visit\".",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 203,
@@ -2444,7 +2848,9 @@
    "writer": "Jon Schroeder",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 1968976
+   "tv": 1968976,
+   "synopsis": "When Linda joins a women's business group, Gene gets possessive of her time. Meanwhile, Louise and Tina want to learn how to fight.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 204,
@@ -2456,7 +2862,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 1973110
+   "tv": 1973110,
+   "synopsis": "When the Belchers get an unexpected invitation to cater the Glencrest Yacht Club's holiday boat parade, Bob wonders if there's a catch. Meanwhile, Louise has her eye on the present-loaded Santa Schooner.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 205,
@@ -2468,7 +2876,9 @@
    "writer": "Greg Thompson",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2014750
+   "tv": 2014750,
+   "synopsis": "Louise convinces her parents to cash in on the lucrative Valentine's Day dinner business, even though it means putting Bob and Linda's own Valentine's Day plans on hold. Meanwhile, Tina attends Tammy's Anti-Valentine's Day party.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 206,
@@ -2480,7 +2890,9 @@
    "writer": "Katie Crown",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2017772
+   "tv": 2017772,
+   "synopsis": "Linda drags Bob and the kids out into nature, determined to take the best holiday family portrait ever.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 207,
@@ -2492,7 +2904,9 @@
    "writer": "Dan Fybel",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 2028977
+   "tv": 2028977,
+   "synopsis": "While on a family trip to the flea market, Bob and Linda are haunted by a lie they told Tina, Gene and Louise about what really happened to their beloved stuffed animal, Wheelie Mammoth.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 208,
@@ -2504,7 +2918,9 @@
    "writer": "Holly Schlesinger",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2029704
+   "tv": 2029704,
+   "synopsis": "When Linda and Tina go to the shoe store, Gene accidently is left home by himself. Meanwhile, Bob, Louise and Teddy go to buy restaurant equipment from a creepy guy whom Bob found on the internet.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 209,
@@ -2516,7 +2932,9 @@
    "writer": "Jon Schroeder",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2028978
+   "tv": 2028978,
+   "synopsis": "Linda's new routine of diet and exercise gives her gastrointestinal trouble on the day of parent-teacher-student conferences.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 210,
@@ -2528,7 +2946,9 @@
    "writer": "Rich Rinaldi",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2042650
+   "tv": 2042650,
+   "synopsis": "When Tina is forced to listen to Spanish audio lessons in the library to improve her grade, she develops an unexpected crush. Meanwhile, Louise and Gene want to dunk Mr. Frond at the Wagstaff Spring Fair.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 211,
@@ -2540,7 +2960,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 2042651
+   "tv": 2042651,
+   "synopsis": "Tina faces a hall-monitor crisis when she falls in love with a new underground trend at Wagstaff that Mr. Frond is trying to squelch. Meanwhile, Bob and Linda try to come up with a way for Teddy to sneak food into a movie theater.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 212,
@@ -2552,7 +2974,9 @@
    "writer": "Kelvin Yu",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2052936
+   "tv": 2052936,
+   "synopsis": "When Bob gets into a four-car fender bender right outside the restaurant, he realizes finding out who is at fault will not be as simple as he thought.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 213,
@@ -2564,7 +2988,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2067511
+   "tv": 2067511,
+   "synopsis": "When Louise finds out that Rudy has a model bridge that explodes, she decides to set out on a sort-of-kind-of-perilous journey, dragging her siblings along for the ride. Meanwhile, Mort tries to teach Bob, Linda and Teddy how to meditate.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 214,
@@ -2576,7 +3002,9 @@
    "writer": "Katie Crown",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2076451
+   "tv": 2076451,
+   "synopsis": "The Belcher kids get caught up in a game of cat-and-mouse when Dr. Yap comes to the restaurant in search of something that was taken from the waiting room of his dentistry office. Meanwhile, Bob, Linda and Teddy try to clean a huge bird poop off the restaurant's window.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 215,
@@ -2588,7 +3016,9 @@
    "writer": "Dan Fybel",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 2049594
+   "tv": 2049594,
+   "synopsis": "Linda needs the kids' help in fighting for a fun, dumb, local tradition. Meanwhile, Bob is captivated by an online cucumber.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 216,
@@ -2600,7 +3030,9 @@
    "writer": "Steven Davis",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2067512
+   "tv": 2067512,
+   "synopsis": "After Tina and Bob plan a father-daughter date to see Bob's favorite old campy vampire-sing-along movie, Tina decides to invite her group of friends along, as well. Meanwhile, Linda opens a restaurant for the raccoons in their alley.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 217,
@@ -2612,7 +3044,9 @@
    "writer": "Nora Smith",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2136732
+   "tv": 2136732,
+   "synopsis": "Louise must pay a debt to Millie by attending the Pixie Princess Promenade. Meanwhile, a bouquet in the shape of a dog forces Linda to confront her past.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 218,
@@ -2624,7 +3058,9 @@
    "writer": "Holly Schlesinger",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2166444
+   "tv": 2166444,
+   "synopsis": "In order to help with anxiety about an upcoming oral report, Mr. Frond lends Tina a crystal that his new girlfriend alleges has special powers. Meanwhile, Bob and Linda buy a box of imperfect produce and try to use it all before it rots.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 219,
@@ -2636,7 +3072,9 @@
    "writer": "Kelvin Yu",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2172945
+   "tv": 2172945,
+   "synopsis": "When a mysterious note is sent to Linda on Halloween, she and Gayle must travel to their hometown to face a wrong they committed 27 years ago.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 220,
@@ -2648,7 +3086,9 @@
    "writer": "Jon Schroeder",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2180117
+   "tv": 2180117,
+   "synopsis": "Bob gets roped into a road trip with Teddy. Meanwhile, Linda and the kids compete for the title of Employee of the Day.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 221,
@@ -2660,7 +3100,9 @@
    "writer": "Rich Rinaldi",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 2185210
+   "tv": 2185210,
+   "synopsis": "Gene has a freak-out about growing up and desperately tries to relive his youth. Meanwhile, Linda is tempted to try the fancy new hair salon that opened up next to Bob's Burgers, but she's scared of her hairdresser-slash-friend Gretchen's wrath.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 222,
@@ -2672,7 +3114,9 @@
    "writer": "Scott Jacobson",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2196712
+   "tv": 2196712,
+   "synopsis": "When the Belcher kids participate in a beach clean-up for Wagstaff Volunteer Day, Louise gets drawn into a battle of wits with Mr. Fischoeder. Meanwhile, Teddy surprises Bob and Linda with a new look.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 223,
@@ -2684,7 +3128,9 @@
    "writer": "Jameel Saleem",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2198363
+   "tv": 2198363,
+   "synopsis": "Linda and the girls attempt to build a loft bed for Louise in just one day. Meanwhile, Bob and Gene host a group of gamers and their tabletop role-playing game.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 224,
@@ -2696,7 +3142,9 @@
    "writer": "Dan Fybel",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2205193
+   "tv": 2205193,
+   "synopsis": "When Bob volunteers to cook Thanksgiving dinner for a retirement home, Louise gets stuck helping him on his most intense cooking day of the year. Meanwhile, Gene and Tina try to help Zeke entertain the residents.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 225,
@@ -2708,7 +3156,9 @@
    "writer": "Holly Schlesinger",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 2209754
+   "tv": 2209754,
+   "synopsis": "Susmita offers to help Tina with a photography class assignment, but Tina can't stop thinking about all the fun Tammy, Jocelyn, Zeke and Jimmy Jr. are having ditching class. Meanwhile, a woman who used to live in the Belchers' apartment comes for a visit.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 226,
@@ -2720,7 +3170,9 @@
    "writer": "Katie Crown",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2222032
+   "tv": 2222032,
+   "synopsis": "After Gene breaks his favorite, extremely rare '70s era Christmas record, Tina and Louise join him in the search for another copy. Meanwhile, Teddy wants to do a neighborhood Secret Santa with Bob and Linda.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 227,
@@ -2732,7 +3184,9 @@
    "writer": "Greg Thompson",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2238984
+   "tv": 2238984,
+   "synopsis": "Louise realizes that Mr. Frond's new plan of students evaluating their teachers has shifted the balance of power at school from teacher to kid. Meanwhile, Bob and Linda discover that they don't agree on where they want their final resting place to be.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 228,
@@ -2744,7 +3198,9 @@
    "writer": "Scott Jacobson",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2270935
+   "tv": 2270935,
+   "synopsis": "Bob and Linda accept a Valentine's Day dinner invitation from the chef of a fancy restaurant on Kingshead Island. Meanwhile, the kids have a scheme to get cheap Valentine's Day candy, but first they'll have to make it past an unusually strict Jen the babysitter. Burger of the Day: 'Don''t dream it's Okra Burger'. '",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 229,
@@ -2756,7 +3212,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2274805
+   "tv": 2274805,
+   "synopsis": "Linda encourages Teddy to attend a farewell ceremony for the ship on which he served in the Navy, but it means confronting his Navy pals and his past.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 230,
@@ -2768,7 +3226,9 @@
    "writer": "Jon Schroeder",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2279037
+   "tv": 2279037,
+   "synopsis": "Gene begrudgingly agrees to participate in a music video for Courtney. Meanwhile, Teddy and Linda obsess over a mysterious customer at the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 231,
@@ -2780,7 +3240,9 @@
    "writer": "Dan Fybel",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 2285304
+   "tv": 2285304,
+   "synopsis": "After feeling slighted by a teacher during a special Ancient Greece unit, Louise, Millie and Regular Sized Rudy take matters into their own hands to restore justice. Meanwhile, Bob gets a room of his own.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 232,
@@ -2792,7 +3254,9 @@
    "writer": "Katie Crown",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2288690
+   "tv": 2288690,
+   "synopsis": "Big Bob is coming to dinner so that Tina can interview him for a school project. While the family waits for Pop Pop to arrive, they take turns coming up with their own versions of an infamous tree incident that happened to him in his younger years.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 233,
@@ -2804,7 +3268,9 @@
    "writer": "Jameel Saleem",
    "director": "Tom Riggin & Ryan Mattos",
    "runtime": 30,
-   "tv": 2296833
+   "tv": 2296833,
+   "synopsis": "Louise befriends a house spider and hides it in her room after Linda and Bob tell her to remove it from the apartment. Meanwhile, Bob tries to make a friend outside of the people that come to the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 234,
@@ -2816,7 +3282,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2304797
+   "tv": 2304797,
+   "synopsis": "Linda has a big day planned when her friend, Ginger, comes to visit. Meanwhile, Bob and the kids help Nat with her Limo competition.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 235,
@@ -2828,7 +3296,9 @@
    "writer": "Holly Schlesinger",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2308420
+   "tv": 2308420,
+   "synopsis": "When Gene becomes obsessed with an old handheld game, Bob offers to help with a school project, in hopes of steering his son towards more \"interesting\" pursuits. Meanwhile, Louise and Tina take over a grocery store kiddie ride.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 236,
@@ -2840,7 +3310,9 @@
    "writer": "Steven Davis",
    "director": "Simon Chong & Tom Riggin",
    "runtime": 30,
-   "tv": 2308421
+   "tv": 2308421,
+   "synopsis": "When Louise, Gene and Tina try to track down a lost family recipe for a Mother's Day gift for Linda, first they have to navigate an old family feud.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 237,
@@ -2852,7 +3324,9 @@
    "writer": "Loren Bouchard & Nora Smith",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 2308422
+   "tv": 2308422,
+   "synopsis": "When Tina's new shirt is ridiculed by Tammy and Jocelyn in a Wagstaff News segment called \"Wow or Weird,\" she turns to her erotic friend-fiction and writes about a futuristic world in which she is a robot.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 238,
@@ -2864,7 +3338,9 @@
    "writer": "Loren Bouchard & Nora Smith",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2308423
+   "tv": 2308423,
+   "synopsis": "Tina is on a mission that could get her into a lot of trouble. Then, her family reads her erotic friend fiction, finds out what Tina is up to and tries to stop her.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 239,
@@ -2876,7 +3352,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2341174
+   "tv": 2341174,
+   "synopsis": "Bob, Linda and the kids help Mr. Fischoeder put on a play to get his brother Felix to confess to a theft. Louise is jealous of Tina's hands.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 240,
@@ -2888,7 +3366,9 @@
    "writer": "Rich Rinaldi",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2392925
+   "tv": 2392925,
+   "synopsis": "The family's Labor Day lake trip takes a turn when the Belchers find themselves trapped in their cabin, hiding from what lurks outside.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 241,
@@ -2900,7 +3380,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2394250
+   "tv": 2394250,
+   "synopsis": "A school assignment about careers sends Louise spiraling, trying to imagine what her future might hold.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 242,
@@ -2912,7 +3394,9 @@
    "writer": "Dan Fybel",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 2399541
+   "tv": 2399541,
+   "synopsis": "At a comet watch party, Bob tries to keep Teddy from going off the deep end, looking for signs from the universe. Meanwhile, the kids try to make their comet wishes come true.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 243,
@@ -2924,7 +3408,9 @@
    "writer": "Jon Schroeder",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2410511
+   "tv": 2410511,
+   "synopsis": "Tina cheers Jimmy Junior on at a semi-prestigious dancing seminar while Bob and Linda compete to see who can catch the most homerun balls outside of Wonder Wharf Stadium.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 244,
@@ -2936,7 +3422,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2411930
+   "tv": 2411930,
+   "synopsis": "Louise suspects there's something sinister afoot during a Halloween field trip to an apple orchard. Meanwhile, Tina and Gene hope to win the school costume parade.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 245,
@@ -2948,7 +3436,9 @@
    "writer": "Jameel Saleem",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2418661
+   "tv": 2418661,
+   "synopsis": "A VR arcade opens next door and Gene spends all his money. Meanwhile, Louise and Tina try to build a menu tower taller than they ever have before.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 246,
@@ -2960,7 +3450,9 @@
    "writer": "Katie Crown",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2421795
+   "tv": 2421795,
+   "synopsis": "The Belchers go to a mini golf course on Thanksgiving morning.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 247,
@@ -2972,7 +3464,9 @@
    "writer": "Holly Schlesinger",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 2432713
+   "tv": 2432713,
+   "synopsis": "Bob takes Linda and the kids to visit his mother's grave, but finding the headstone is harder than he expected. Meanwhile, Teddy makes a grave mistake while doing repairs in the Belcher's house.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 248,
@@ -2984,7 +3478,9 @@
    "writer": "story: Kelvin Yu; teleplay: Loren Bouchard",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2436429
+   "tv": 2436429,
+   "synopsis": "Bob and Linda try to attend all three kids' holiday performances at the same time.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 249,
@@ -2996,7 +3492,9 @@
    "writer": "Steven Davis",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2453703
+   "tv": 2453703,
+   "synopsis": "After a student accuses her of cheating on a test, Tina needs to get back to school to clear her name, but a snowstorm traps her and her family at home.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 250,
@@ -3008,7 +3506,9 @@
    "writer": "Rich Rinaldi",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2466076
+   "tv": 2466076,
+   "synopsis": "A man trying to row from New Zealand to Nova Scotia visits the restaurant to have a burger and it changes everything.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 251,
@@ -3020,7 +3520,9 @@
    "writer": "Dan Fybel",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2488625
+   "tv": 2488625,
+   "synopsis": "When Louise is accused of a theft at school, Linda uses her position as school office volunteer to try and solve the case from the inside.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 252,
@@ -3032,7 +3534,9 @@
    "writer": "Lindsey Stoddart",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 2493457
+   "tv": 2493457,
+   "synopsis": "When the coolest teens she's ever seen start coming into the restaurant, Tina decides she needs to be just like them. Meanwhile, Gene and Louise get into a battle of wills over stinky socks.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 253,
@@ -3044,7 +3548,9 @@
    "writer": "Jon Schroeder",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2495309
+   "tv": 2495309,
+   "synopsis": "Louise brings Tina along on a mission to find the perfect item for her last-ever Show and Tell. Meanwhile, Teddy goes overboard trying to impress a date at the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 254,
@@ -3056,7 +3562,9 @@
    "writer": "Greg Thompson",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2499047
+   "tv": 2499047,
+   "synopsis": "Mr. Fischoeder challenges Bob to successfully prank him on April Fool's Day, or lose his lease.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 255,
@@ -3068,7 +3576,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2499049
+   "tv": 2499049,
+   "synopsis": "Tina drags Bob along on a desperate quest to earn her bird-watching badge for ThunderGirls. Meanwhile, Louise and Gene try to keep their new restaurant game a secret from Linda.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 256,
@@ -3080,7 +3590,9 @@
    "writer": "Jameel Saleem",
    "director": "Tom Riggin",
    "runtime": 30,
-   "tv": 2508599
+   "tv": 2508599,
+   "synopsis": "When a customer leaves a $100 gift card as a tip, Bob, Linda and the kids go on a $20-each shopping spree, and Gene has an awkward run-in with a former friend.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 257,
@@ -3092,7 +3604,9 @@
    "writer": "Katie Crown",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 2514918
+   "tv": 2514918,
+   "synopsis": "The kids become a part of a crustacean-themed wrestling show. Meanwhile, Linda tries to form a 21-day habit.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 258,
@@ -3104,7 +3618,9 @@
    "writer": "Holly Schlesinger",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2514919
+   "tv": 2514919,
+   "synopsis": "Bob tells Linda and the kids the story behind an old, broken radio that used to belong to his grandmother Alice and the part it played in her discovery that a German spy lived in her building.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 259,
@@ -3116,7 +3632,9 @@
    "writer": "Lindsey Stoddart",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2514920
+   "tv": 2514920,
+   "synopsis": "Linda almost totally accidentally kidnaps a children's book author. Meanwhile, the kids help Mr. Frond try to get his cat out of a tree in front of the school.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 260,
@@ -3128,7 +3646,9 @@
    "writer": "Loren Bouchard",
    "director": "Matthew Long & Brian Loschiavo",
    "runtime": 30,
-   "tv": 2514921
+   "tv": 2514921,
+   "synopsis": "Louise takes a class assignment - and a few unhelpful comments by Wayne - very personally. And Bob hires a masseur-in-training to give Linda a massage for Mother's Day.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 261,
@@ -3140,7 +3660,9 @@
    "writer": "Nora Smith",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 2594028
+   "tv": 2594028,
+   "synopsis": "When Linda and Bob suggest the kids do chores, the family ends up in a showdown.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 262,
@@ -3152,7 +3674,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2652983
+   "tv": 2652983,
+   "synopsis": "Rudy attends an important dinner. The Belchers make an important casserole.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 263,
@@ -3164,7 +3688,9 @@
    "writer": "Steven Davis",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2658789
+   "tv": 2658789,
+   "synopsis": "Bob and Linda help Gretchen throw her sister's bachelorette party. Meanwhile, Tina forces Gene and Louise to play a board game they found on the street.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 264,
@@ -3176,7 +3702,9 @@
    "writer": "Holly Schlesinger",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2658790
+   "tv": 2658790,
+   "synopsis": "Gene tries to learn how to lucid dream in order to recover the world's most perfect song that he wrote while asleep. Meanwhile, Louise and Tina try to trap a cricket whose chirping is keeping Linda up at night.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 265,
@@ -3188,7 +3716,9 @@
    "writer": "Jon Schroeder",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 2667079
+   "tv": 2667079,
+   "synopsis": "The Belcher kids learn a secret about Zeke's past, while Bob rekindles his feud with Jimmy Pesto.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 266,
@@ -3200,7 +3730,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2673365
+   "tv": 2673365,
+   "synopsis": "Mr. Fischoeder enlists Bob to be his personal chef for a glamping trip on his exclusive club's secret island. Meanwhile, Linda gives the kids a crash-course on cocktail party etiquette.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 267,
@@ -3212,7 +3744,9 @@
    "writer": "Scott Jacobson",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2679647
+   "tv": 2679647,
+   "synopsis": "During a neighborhood block party, Linda makes a mistake that could threaten the life of her favorite alley raccoon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 268,
@@ -3224,7 +3758,9 @@
    "writer": "Katie Crown",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2683171
+   "tv": 2683171,
+   "synopsis": "During their special day at the wharf with Big Bob, the kids get into trouble with the Wharf's newest fortune-telling giant clam.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 269,
@@ -3236,7 +3772,9 @@
    "writer": "Jameel Saleem",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 2683343
+   "tv": 2683343,
+   "synopsis": "A documentary film profiling world class archer Louise Belcher is interrupted by unexpected visitors.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 270,
@@ -3248,7 +3786,9 @@
    "writer": "Lindsey Stoddart",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2683344
+   "tv": 2683344,
+   "synopsis": "When the power goes out two days before Christmas, The Belchers must spend the holiday at Mr. Fischoeder's family's old hunting lodge.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 271,
@@ -3260,7 +3800,9 @@
    "writer": "Steven Davis",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2691983
+   "tv": 2691983,
+   "synopsis": "Teddy gets stuck in an underground survival bunker, and he calls on Bob to find him and get him out.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 272,
@@ -3272,7 +3814,9 @@
    "writer": "Jon Schroeder",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2779439
+   "tv": 2779439,
+   "synopsis": "On a tour of the town's bootlegging history, Linda and Louise stumble into a treasure-hunting adventure. Meanwhile, Bob, Tina and Gene play host to a group of street performers looking to settle a beef.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 273,
@@ -3284,7 +3828,9 @@
    "writer": "Holly Schlesinger",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 2848391
+   "tv": 2848391,
+   "synopsis": "Tina is determined to get some upper butt action at Chelsea's party, but in her attempts to dry off her nervous butt sweat, her skirt ends up stuck in the dryer. Meanwhile, Teddy tries to get in on the family's competition of building objects from the basement trash.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 274,
@@ -3296,7 +3842,9 @@
    "writer": "Scott Jacobson",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 2945022
+   "tv": 2945022,
+   "synopsis": "When the family gets invited to Rudy's father's birthday party, they scramble to make him look better than Paul, who's trying to hit on Rudy's mother. Meanwhile, Tina attempts to convince a woman to commit to a relationship with Rudy's father.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 275,
@@ -3308,7 +3856,9 @@
    "writer": "Rich Rinaldi",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 2945029
+   "tv": 2945029,
+   "synopsis": "When Gayle tells the family she's sending in an audition tape to be on Tough Stuff Island, Linda is determined to make her tape boring to save her from being humiliated on a rejection reel. Bob struggles with his new electric grinder while the kids secretly attempt to make Gayle's tape more interesting.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 276,
@@ -3320,7 +3870,9 @@
    "writer": "Jameel Saleem",
    "director": "Matthew Long",
    "runtime": 30,
-   "tv": 2945032
+   "tv": 2945032,
+   "synopsis": "When Bosco goes to Bob needing to learn how to make a burger for an undercover mission to oust criminal and burger joint owner Vincent Balicki, it becomes obvious that the sergeant is severely lacking in cooking knowledge. As Bob's family constantly halts any progress in Bob's lessons, Bosco, still unseasoned, goes to his interview, only to meet with his potential criminal employer again back at Bob's Burgers for a spontaneous burger-making test.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 277,
@@ -3332,7 +3884,9 @@
    "writer": "Greg Thompson",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 2944674
+   "tv": 2944674,
+   "synopsis": "Tina attempts to save her school news segment by interviewing Mr. Frond about his revolutionary new computer game. Meanwhile, Bob and Linda entertain Teddy by making up the plots to popular horror movies they haven't seen.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 278,
@@ -3344,7 +3898,9 @@
    "writer": "Katie Crown",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3013007
+   "tv": 3013007,
+   "synopsis": "When the Belchers visit the local drive-in, Bob comes up with a plan to save the theater from closing. Meanwhile, Linda accidentally insults another mom while on a group text chain, and Louise and Gene hide from Tina after stealing some of her favorite candy.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 279,
@@ -3356,7 +3912,9 @@
    "writer": "Lindsey Stoddart",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3013835
+   "tv": 3013835,
+   "synopsis": "Linda agrees to drive Teddy to pick up Kathleen from her colonoscopy after he accidentally injures himself. Meanwhile, the kids concoct a scheme to prank an overhead drone which is set to film the school from above.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 280,
@@ -3368,7 +3926,9 @@
    "writer": "Loren Bouchard",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 3027382
+   "tv": 3027382,
+   "synopsis": "It's a mystery within a mystery as Louise stages a murder mystery in a creepy old dollhouse store for reasons that she has trouble explaining.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 281,
@@ -3380,7 +3940,9 @@
    "writer": "Dan Fybel",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3034364
+   "tv": 3034364,
+   "synopsis": "Louise trains Tina to be the last student standing during an all-out cheese throwing battle against the other eighth graders. Meanwhile, Bob and Teddy teach Linda how to successfully eavesdrop on customers' conversations without getting caught.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 282,
@@ -3392,7 +3954,9 @@
    "writer": "Loren Bouchard",
    "director": "Simon Chong",
    "runtime": 30,
-   "tv": 3038199
+   "tv": 3038199,
+   "synopsis": "The kids want to host an open mic night at the restaurant, but the hidden costs keep mounting and Bob worries that this night will ruin them.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 283,
@@ -3404,7 +3968,9 @@
    "writer": "Jon Schroeder",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3047394
+   "tv": 3047394,
+   "synopsis": "When Louise signs up for a father-daughter boogie board contest, Bob's past comes back to haunt him.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 284,
@@ -3416,7 +3982,9 @@
    "writer": "Nora Smith",
    "director": "Bernard Derriman",
    "runtime": 30,
-   "tv": 3065440
+   "tv": 3065440,
+   "synopsis": "Tina and Louise get into an argument that escalates across several graphic \"apology\" cards.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 285,
@@ -3428,7 +3996,9 @@
    "writer": "Steven Davis",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3069052
+   "tv": 3069052,
+   "synopsis": "A family trip to go see Christmas lights turns into a rescue mission, in more ways than one.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 286,
@@ -3440,7 +4010,9 @@
    "writer": "Holly Schlesinger",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3083113
+   "tv": 3083113,
+   "synopsis": "Tina becomes the new advice columnist for the school newspaper. Teddy takes on more than he can handle when he volunteers to build a float for the Bounty of the Bay Parade.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 287,
@@ -3452,7 +4024,9 @@
    "writer": "Scott Jacobson",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3225908
+   "tv": 3225908,
+   "synopsis": "When the Belchers' landlord, Mr. Fischoeder, offers them two months free rent in exchange for catering an important reception at his house, the family must do everything they can to ensure the event goes perfectly.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 288,
@@ -3464,7 +4038,9 @@
    "writer": "Lindsey Stoddart",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3219496
+   "tv": 3219496,
+   "synopsis": "Linda forces everyone to go on a family walk and the kids stumble onto a bizarre conspiracy theory.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 289,
@@ -3476,7 +4052,9 @@
    "writer": "Rich Rinaldi",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3248828
+   "tv": 3248828,
+   "synopsis": "Tina, Gene, and Louise strike it rich in the illegal snack business at school but the addition of a new member to their \"cartel\" threatens to destroy it all.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 290,
@@ -3488,7 +4066,9 @@
    "writer": "Katie Crown",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3268506
+   "tv": 3268506,
+   "synopsis": "Tina and the Thundergirls spend the night in the woods, and Tina faces something even scarier than her nemesis, Troop 257.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 291,
@@ -3500,7 +4080,9 @@
    "writer": "Dan Fybel",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3273486
+   "tv": 3273486,
+   "synopsis": "The Belchers have a wild night at a casino and Linda learns more about her late grandfather than she wanted to know.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 292,
@@ -3512,7 +4094,9 @@
    "writer": "Greg Thompson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3279438
+   "tv": 3279438,
+   "synopsis": "Bob competes in a Bachelor-style competition to inherit Mr. Fischoeder's 100-year-old giant tortoise.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 293,
@@ -3524,7 +4108,9 @@
    "writer": "Brian Wylie",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 3287986
+   "tv": 3287986,
+   "synopsis": "Tina's lost book of semi-erotic Horse-torical Fiction lands in the hands of a mysterious stranger with nefarious intentions.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 294,
@@ -3536,7 +4122,9 @@
    "writer": "Lindsey Stoddart",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3289201
+   "tv": 3289201,
+   "synopsis": "Tina must confront her fear and her past when she advances to the County Finals of a national free throw competition.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 295,
@@ -3548,7 +4136,9 @@
    "writer": "Jameel Saleem",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3300612
+   "tv": 3300612,
+   "synopsis": "The kids explore a marine scrapyard in search of adventure, but the trip takes a dangerous turn.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 296,
@@ -3560,7 +4150,9 @@
    "writer": "Scott Jacobson",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3300613
+   "tv": 3300613,
+   "synopsis": "When Big Bob brings over a kite from Bob's childhood, Bob is determined to fly it with his kids. Meanwhile, Teddy seeks Linda's help in rehearsing for a play.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 297,
@@ -3572,7 +4164,9 @@
    "writer": "Steven Davis",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3304889
+   "tv": 3304889,
+   "synopsis": "Louise's schoolmate Arnold enlists her to direct a promotional video for his new bodyguarding business. Meanwhile, a stolen car blasting 90's alternative rock is abandoned outside of the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 298,
@@ -3584,7 +4178,9 @@
    "writer": "Jon Schroeder",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3304890
+   "tv": 3304890,
+   "synopsis": "Insomnia sends Bob on a creative spree in the kitchen, but at what cost?.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 299,
@@ -3596,7 +4192,9 @@
    "writer": "Loren Bouchard & Nora Smith",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3316825
+   "tv": 3316825,
+   "synopsis": "Bob and Linda are on the verge of a big decision which brings up memories of when the restaurant first opened. Meanwhile, the kids embark on a new musical project.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 300,
@@ -3608,7 +4206,9 @@
    "writer": "Katie Crown",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3367721
+   "tv": 3367721,
+   "synopsis": "Linda becomes concerned when Gayle turns her love life into a performance art piece.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 301,
@@ -3620,7 +4220,9 @@
    "writer": "Kelvin Yu",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3378085
+   "tv": 3378085,
+   "synopsis": "Teddy takes a handyman job next door to the restaurant and finds himself trapped inside a store full of spooky antiques.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 302,
@@ -3632,7 +4234,9 @@
    "writer": "Rich Rinaldi",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3390062
+   "tv": 3390062,
+   "synopsis": "Louise and Gene try to help Tina clear her name after she is fired as a Hall Monitor.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 303,
@@ -3644,7 +4248,9 @@
    "writer": "Dan Fybel",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3394761
+   "tv": 3394761,
+   "synopsis": "Tina, Gene, and Louise have a secret to keep from Linda, but their plan is jeopardized when Louise gets loopy from dental surgery.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 304,
@@ -3656,7 +4262,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3400732
+   "tv": 3400732,
+   "synopsis": "Tina tries to set up Zeke on a date while the rest of the Belchers contend with a Super Rat.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 305,
@@ -3668,7 +4276,9 @@
    "writer": "Nora Smith & Holly Schlesinger",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3427595
+   "tv": 3427595,
+   "synopsis": "Linda has a strong reaction when Tina buys a tiny tube top. Meanwhile, Bob, Teddy, Louise and Gene deal with the consequences of a rare bird flying into the window of the restaurant.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 306,
@@ -3680,7 +4290,9 @@
    "writer": "Steven Davis",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3441547
+   "tv": 3441547,
+   "synopsis": "Gene and Courtney become embroiled in a complex custody battle over an injured lizard.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 307,
@@ -3692,7 +4304,9 @@
    "writer": "Lindsey Stoddart",
    "director": "Brian Loschiavo",
    "runtime": 30,
-   "tv": 3448489
+   "tv": 3448489,
+   "synopsis": "The kids get caught up in a stunt competition at a Christmas tree farm, while Bob decorates cookies for Santa and Linda tries to find every tree a home.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 308,
@@ -3704,7 +4318,9 @@
    "writer": "Scott Jacobson",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3468864
+   "tv": 3468864,
+   "synopsis": "After winning a prestigious award, Bob faces a setback at the ceremony, and the kids team up with possible former jewel thief Vincent to put things right.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 309,
@@ -3716,7 +4332,9 @@
    "writer": "Rich Rinaldi",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 3591122
+   "tv": 3591122,
+   "synopsis": "Tina hopes her fast-but-weird typing style gets her an A in typing class so she can attend an upcoming field trip. Her typing teacher has other ideas.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 310,
@@ -3728,7 +4346,9 @@
    "writer": "Katie Crown",
    "director": "Chris Song",
    "runtime": 30,
-   "tv": 3602397
+   "tv": 3602397,
+   "synopsis": "The kids return to Carniapolis to help an ex-carnie restart what they think is an innocent prank-war. Teddy sees his therapist at Bob's.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 311,
@@ -3740,7 +4360,9 @@
    "writer": "Lizzie Molyneux-Logelin & Wendy Molyneux",
    "director": "Brian Loschavio",
    "runtime": 30,
-   "tv": 3603207
+   "tv": 3603207,
+   "synopsis": "Nat the limo driver helps Linda with her road rage. Meanwhile, the kids and Bob discover both the joys and the risk involved in riding a mattress down the stairs.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 312,
@@ -3752,7 +4374,9 @@
    "writer": "Jon Schroeder",
    "director": "Ian Hamilton",
    "runtime": 30,
-   "tv": 3606541
+   "tv": 3606541,
+   "synopsis": "Bob is forced to spend time with one of his least favorite people, while Tina is entrusted with something very close to Jimmy Junior's heart.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 313,
@@ -3764,7 +4388,9 @@
    "writer": "Dan Fybel",
    "director": "Ryan Mattos",
    "runtime": 30,
-   "tv": 3606542
+   "tv": 3606542,
+   "synopsis": "When a horrible smell threatens to cancel one of the kids' favorite town traditions, Tina, Gene, and Louise decide to try and get rid of the smell themselves.",
+   "synopsisSource": "tvmaze"
   }
  ]
 }

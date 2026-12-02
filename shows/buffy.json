@@ -7,7 +7,7 @@
  "color": "#5b1a2e",
  "count": 144,
  "seasons": 7,
- "source": "TVmaze, cross-checked with Wikipedia",
+ "source": "TVmaze, cross-checked with Wikipedia. Synopses: TVmaze and Wikipedia (CC BY-SA 4.0)",
  "updated": "2026-12-01",
  "episodes": [
   {
@@ -20,7 +20,9 @@
    "writer": "Joss Whedon",
    "director": "Charles Martin Smith",
    "runtime": 60,
-   "tv": 40033
+   "tv": 40033,
+   "synopsis": "Buffy Summers, a high school sophomore, faces her destiny as a slayer of the undead.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 2,
@@ -32,7 +34,9 @@
    "writer": "Joss Whedon",
    "director": "John T. Kretchmer",
    "runtime": 60,
-   "tv": 40034
+   "tv": 40034,
+   "synopsis": "Buffy and her friends encounter a powerful vampire bent on opening a portal to a dimension inhabited by demons.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 3,
@@ -44,7 +48,9 @@
    "writer": "Dana Reston",
    "director": "Stephen Cragg",
    "runtime": 60,
-   "tv": 40035
+   "tv": 40035,
+   "synopsis": "A witch attempts to eliminate Buffy from a cheerleading competition.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 4,
@@ -56,7 +62,9 @@
    "writer": "David Greenwalt",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40036
+   "tv": 40036,
+   "synopsis": "Buffy's biology teacher is killed by a giant praying mantis that assumes the form of a beautiful substitute teacher.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 5,
@@ -68,7 +76,9 @@
    "writer": "Rob Des Hotel & Dean Batali",
    "director": "David Semel",
    "runtime": 60,
-   "tv": 40037
+   "tv": 40037,
+   "synopsis": "While Buffy awaits the arrival of a warrior vampire, she dates a boy who is attracted to her exciting lifestyle.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 6,
@@ -80,7 +90,9 @@
    "writer": "Matt Kiene & Joe Reinkemeyer",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40038
+   "tv": 40038,
+   "synopsis": "Xander and several other students are possessed by the spirit of a demonic breed of hyenas that wreak havoc at the high school.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 7,
@@ -92,7 +104,9 @@
    "writer": "David Greenwalt",
    "director": "Scott Brazil",
    "runtime": 60,
-   "tv": 40039
+   "tv": 40039,
+   "synopsis": "Buffy discovers Angel's horrifying secret.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 8,
@@ -104,7 +118,9 @@
    "writer": "Ashley Gable & Thomas A. Swyden",
    "director": "Stephen Posey",
    "runtime": 60,
-   "tv": 40040
+   "tv": 40040,
+   "synopsis": "Willow unwittingly unleashes a powerful demon that takes refuge on the Internet.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 9,
@@ -116,7 +132,9 @@
    "writer": "Rob Des Hotel & Dean Batali",
    "director": "Ellen S. Pressman",
    "runtime": 60,
-   "tv": 40041
+   "tv": 40041,
+   "synopsis": "Buffy suspects that a ventriloquist's dummy may be harvesting organs from classmates performing in a talent show.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 10,
@@ -128,7 +146,9 @@
    "writer": "story: Joss Whedon; teleplay: David Greenwalt",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40042
+   "tv": 40042,
+   "synopsis": "Buffy and her friends discover that their worst nightmares have become reality.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 11,
@@ -140,7 +160,9 @@
    "writer": "story: Joss Whedon; teleplay: Ashley Gable & Thomas A. Swyden",
    "director": "Reza Badiyi",
    "runtime": 60,
-   "tv": 40043
+   "tv": 40043,
+   "synopsis": "As the queen election approaches, an invisible force attacks Cordelia's closest friends.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 12,
@@ -152,7 +174,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40044
+   "tv": 40044,
+   "synopsis": "Giles discovers an ancient book foretelling Buffy's death at the hands of the Master.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 13,
@@ -164,7 +188,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40045
+   "tv": 40045,
+   "synopsis": "Buffy returns from summer vacation sporting an attitude and suffers from recurring nightmares involving the Master. Meanwhile, the Anointed One and his followers plot their revenge.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 14,
@@ -176,7 +202,9 @@
    "writer": "Ty King",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40046
+   "tv": 40046,
+   "synopsis": "Two science club nerds use body parts to create the \"perfect girlfriend\" for a teenager who has been brought back from the dead.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 15,
@@ -188,7 +216,9 @@
    "writer": "story: Joss Whedon & David Greenwalt; teleplay: David Greenwalt",
    "director": "John T. Kretchmer",
    "runtime": 60,
-   "tv": 40047
+   "tv": 40047,
+   "synopsis": "Buffy's mother and friends becomes trapped inside Sunnydale High School when a vampire named Spike launches an attack against the Slayer.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 16,
@@ -200,7 +230,9 @@
    "writer": "Matt Kiene & Joe Reinkemeyer",
    "director": "Ellen S. Pressman",
    "runtime": 60,
-   "tv": 40048
+   "tv": 40048,
+   "synopsis": "A beautiful Inca princess who was buried alive in a tomb 500 years ago is brought back to life.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 17,
@@ -212,7 +244,9 @@
    "writer": "David Greenwalt",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40049
+   "tv": 40049,
+   "synopsis": "Buffy and Cordelia attend a frat party where they are offered as human sacrifices to a reptile-like creature.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 18,
@@ -224,7 +258,9 @@
    "writer": "Carl Ellsworth",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40050
+   "tv": 40050,
+   "synopsis": "On Halloween, Buffy and her friends patronize an unusual costume shop where customers turn into whatever costume they are wearing.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 19,
@@ -236,7 +272,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40051
+   "tv": 40051,
+   "synopsis": "Buffy is lured into a trap by a group of undead wannabes who hope that Spike will make them vampires in exchange for giving him the Slayer.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 20,
@@ -248,7 +286,9 @@
    "writer": "Dean Batali & Rob Des Hotel",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40052
+   "tv": 40052,
+   "synopsis": "Giles's past comes back to haunt him as a demon he and Ethan Rayne summoned in their wild youth seeks them out in Sunnydale.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 21,
@@ -260,7 +300,9 @@
    "writer": "Howard Gordon & Marti Noxon",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40053
+   "tv": 40053,
+   "synopsis": "Spike brings in three professional bounty hunters to eliminate Buffy while she ponders on what her profession might be if her fate wasn't already sealed.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 22,
@@ -272,7 +314,9 @@
    "writer": "Marti Noxon",
    "director": "David Semel",
    "runtime": 60,
-   "tv": 40054
+   "tv": 40054,
+   "synopsis": "Buffy joins forces with another Slayer in hopes of saving Angel from the clutches of Spike and Drusilla.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 23,
@@ -284,7 +328,9 @@
    "writer": "David Greenwalt & Joss Whedon",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40055
+   "tv": 40055,
+   "synopsis": "Buffy's mother brings home Ted, her new boyfriend, who is not what he seems.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 24,
@@ -296,7 +342,9 @@
    "writer": "Marti Noxon",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40056
+   "tv": 40056,
+   "synopsis": "Buffy and her friends encounter even more trouble than expected when the eggs they are given in health class turn out to be prehistoric parasites that take over their lives.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 25,
@@ -308,7 +356,9 @@
    "writer": "Marti Noxon",
    "director": "Michael Lange",
    "runtime": 60,
-   "tv": 40057
+   "tv": 40057,
+   "synopsis": "To give Buffy a surprise on her 17th birthday, Drusilla and Spike bring together the body parts of a dismembered demon who cannot be killed.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 26,
@@ -320,7 +370,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40058
+   "tv": 40058,
+   "synopsis": "Buffy and her friends battle the judge and face unexpected danger from Angel, who has lost his soul after experiencing a moment of true happiness.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 27,
@@ -332,7 +384,9 @@
    "writer": "Rob Des Hotel & Dean Batali",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40059
+   "tv": 40059,
+   "synopsis": "Buffy and her friends discover secrets about themselves as they battle a werewolf, its hunter, and their own emotions.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 28,
@@ -344,7 +398,9 @@
    "writer": "Marti Noxon",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40060
+   "tv": 40060,
+   "synopsis": "As Valentine's Day approaches, Xander tries to improve his love life through witchcraft and finds himself with too much of a good thing.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 29,
@@ -356,7 +412,9 @@
    "writer": "Ty King",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40061
+   "tv": 40061,
+   "synopsis": "Angel steps up his torment of Buffy and her friends as Jenny searches for a way to restore his soul.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 30,
@@ -368,7 +426,9 @@
    "writer": "Rob Des Hotel & Dean Batali",
    "director": "Deran Sarafian",
    "runtime": 60,
-   "tv": 40062
+   "tv": 40062,
+   "synopsis": "While hospitalized with a severe case of the flu, Buffy battles a demon that sucks the life out of sick children.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 31,
@@ -380,7 +440,9 @@
    "writer": "Marti Noxon",
    "director": "James Whitmore, Jr.",
    "runtime": 60,
-   "tv": 40063
+   "tv": 40063,
+   "synopsis": "Sunnydale High School is haunted by the ghosts of a former student and teacher who reenact their tragic romance through the bodies of the school's current inhabitants.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 32,
@@ -392,7 +454,9 @@
    "writer": "David Fury & Elin Hampton",
    "director": "David Semel",
    "runtime": 60,
-   "tv": 40064
+   "tv": 40064,
+   "synopsis": "When several members of the Sunnydale High swim team are mysteriously skinned alive, Buffy and the gang take it upon themselves to protect the remaining members, which results in Xander revealing a side of himself rarely seen.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 33,
@@ -404,7 +468,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40065
+   "tv": 40065,
+   "synopsis": "Angel plots to revive an ancient demon bent of sweeping everything on earth into hell itself.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 34,
@@ -416,7 +482,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40066
+   "tv": 40066,
+   "synopsis": "Spike strikes an unlikely alliance with Buffy to keep Angel from destroying the world.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 35,
@@ -428,7 +496,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40067
+   "tv": 40067,
+   "synopsis": "Buffy -- living on her own in a big city -- assists a girl whose boyfriend has mysteriously vanished. Back in Sunnydale, Buffy's friends do their best to battle the forces of evil.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 36,
@@ -440,7 +510,9 @@
    "writer": "Marti Noxon",
    "director": "James Whitmore, Jr.",
    "runtime": 60,
-   "tv": 40068
+   "tv": 40068,
+   "synopsis": "A Nigerian mask reanimates the dead, forcing Buffy to battle a horde of zombies.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 37,
@@ -452,7 +524,9 @@
    "writer": "David Greenwalt",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40069
+   "tv": 40069,
+   "synopsis": "A charismatic Slayer visits Sunnydale and wins over many of Buffy's friends. Meanwhile, two powerful vampires plot an attack.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 38,
@@ -464,7 +538,9 @@
    "writer": "Marti Noxon",
    "director": "James Whitmore, Jr.",
    "runtime": 60,
-   "tv": 40070
+   "tv": 40070,
+   "synopsis": "Oz becomes the prime suspect when a series of animal-like attacks occurs in Sunnydale.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 39,
@@ -476,7 +552,9 @@
    "writer": "David Greenwalt",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40071
+   "tv": 40071,
+   "synopsis": "As Buffy and Cordelia vie for Homecoming Queen, a group of killers gathers to participate in SlayerFest '98.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 40,
@@ -488,7 +566,9 @@
    "writer": "Jane Espenson",
    "director": "Michael Lange",
    "runtime": 60,
-   "tv": 40072
+   "tv": 40072,
+   "synopsis": "Adults throughout Sunnydale behave like immature teenagers after they eat cursed candy.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 41,
@@ -500,7 +580,9 @@
    "writer": "Douglas Petrie",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40073
+   "tv": 40073,
+   "synopsis": "With some help from Faith's new watcher, Buffy seeks to destroy a weapon-like glove before it falls into the hands of a demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 42,
@@ -512,7 +594,9 @@
    "writer": "Dan Vebber",
    "director": "David Semel",
    "runtime": 60,
-   "tv": 40074
+   "tv": 40074,
+   "synopsis": "Spike returns to Sunnydale and kidnaps Willow in hopes of creating a magic spell that will make Drusilla love him again.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 43,
@@ -524,7 +608,9 @@
    "writer": "Marti Noxon",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40075
+   "tv": 40075,
+   "synopsis": "Cordelia's wish for a Buffy-free Sunnydale comes true, plunging her into a world where vampires have control of the town.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 44,
@@ -536,7 +622,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40076
+   "tv": 40076,
+   "synopsis": "As the Christmas holiday approaches, Angel is tormented by evil apparitions who want him to eliminate Buffy.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 45,
@@ -548,7 +636,9 @@
    "writer": "story: Thania St. John & Jane Espenson; teleplay: Jane Espenson",
    "director": "James Whitmore, Jr.",
    "runtime": 60,
-   "tv": 40077
+   "tv": 40077,
+   "synopsis": "After discovering the corpses of two young children bearing a symbol linked to the occult, Joyce spearheads a campaign to rid Sunnydale of witches.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 46,
@@ -560,7 +650,9 @@
    "writer": "David Fury",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40078
+   "tv": 40078,
+   "synopsis": "As her birthday approaches, Buffy loses her slayer powers and must do battle with a vampire who is not only extremely powerful but also quite mad.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 47,
@@ -572,7 +664,9 @@
    "writer": "Dan Vebber",
    "director": "James Whitmore, Jr.",
    "runtime": 60,
-   "tv": 40079
+   "tv": 40079,
+   "synopsis": "Xander experiences an adventure of his own when he encounters a group of reanimated corpses out to construct a bomb. Meanwhile, Buffy and her friends battle the forces of evil when the Hellmouth reopens.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 48,
@@ -584,7 +678,9 @@
    "writer": "Douglas Petrie",
    "director": "Michael Lange",
    "runtime": 60,
-   "tv": 40080
+   "tv": 40080,
+   "synopsis": "Faith convinces Buffy to live on the wild side, with fatal consequences.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 49,
@@ -596,7 +692,9 @@
    "writer": "Marti Noxon",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40081
+   "tv": 40081,
+   "synopsis": "A homicide detective closes in on Buffy and Faith as he investigates the deputy mayor's death.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 50,
@@ -608,7 +706,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40082
+   "tv": 40082,
+   "synopsis": "While casting a magic spell, Anya and Willow accidentally summon Willow's evil double from an alternate universe.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 51,
@@ -620,7 +720,9 @@
    "writer": "Douglas Petrie",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40083
+   "tv": 40083,
+   "synopsis": "Faith uses a shaman's powers to take away Angel's soul.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 52,
@@ -632,7 +734,9 @@
    "writer": "Jane Espenson",
    "director": "Regis Kimble",
    "runtime": 60,
-   "tv": 40084
+   "tv": 40084,
+   "synopsis": "Buffy fears she will descend into madness after she acquires the ability to read minds.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 53,
@@ -644,7 +748,9 @@
    "writer": "David Fury",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40085
+   "tv": 40085,
+   "synopsis": "The Mayor takes Willow prisoner after Buffy and her friends steal away a box containing demonic energy needed for Ascension Day.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 54,
@@ -656,7 +762,9 @@
    "writer": "Marti Noxon",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40086
+   "tv": 40086,
+   "synopsis": "After Angel breaks off their relationship, Buffy single-handedly battles three fearsome hell hounds so that her classmates can enjoy their senior prom.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 55,
@@ -668,7 +776,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40087
+   "tv": 40087,
+   "synopsis": "In an effort to distract Buffy from the Ascension, the mayor instructs Faith to poison Angel.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 56,
@@ -680,7 +790,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40088
+   "tv": 40088,
+   "synopsis": "On Ascension Day, Buffy and her friends prepare for the ultimate battle as they face off against the mayor and a hoard of vampires.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 57,
@@ -692,7 +804,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40089
+   "tv": 40089,
+   "synopsis": "As Buffy adjusts to college life, she notices that classmates are mysteriously disappearing.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 58,
@@ -704,7 +818,9 @@
    "writer": "Marti Noxon",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40090
+   "tv": 40090,
+   "synopsis": "Buffy finds herself at odds with her new roommate and is troubled by a series of disturbing dreams involving a soul-sucking demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 59,
@@ -716,7 +832,9 @@
    "writer": "Jane Espenson",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40091
+   "tv": 40091,
+   "synopsis": "As Buffy gets to know a charming student named Parker, Spike searches for a ring that, according to legend, makes the wearer invincible.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 60,
@@ -728,7 +846,9 @@
    "writer": "David Fury",
    "director": "Tucker Gates",
    "runtime": 60,
-   "tv": 40092
+   "tv": 40092,
+   "synopsis": "On Halloween, Buffy and her friends find themselves trapped inside a haunted frat house complete with real bats, zombies, and a terrifying demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 61,
@@ -740,7 +860,9 @@
    "writer": "Tracey Forbes",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40093
+   "tv": 40093,
+   "synopsis": "Xander finds employment as a bartender at a pub where some of Buffy's friends turn into terrifying Cro-Magnon creatures.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 62,
@@ -752,7 +874,9 @@
    "writer": "Marti Noxon",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40094
+   "tv": 40094,
+   "synopsis": "Oz finds himself unable to control his attraction to Veruca, a sexy singer who just happens to be a werewolf.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 63,
@@ -764,7 +888,9 @@
    "writer": "Douglas Petrie",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40095
+   "tv": 40095,
+   "synopsis": "Spike finds himself targeted by a group of commandos after he escapes from a military lab underneath the Sunnydale campus.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 64,
@@ -776,7 +902,9 @@
    "writer": "Jane Espenson",
    "director": "Michael Lange",
    "runtime": 60,
-   "tv": 40096
+   "tv": 40096,
+   "synopsis": "On Thanksgiving, Buffy encounters the spirit of a Native American warrior whose people were wiped out by settlers. Meanwhile Angel silently returns to Sunnydale after Doyle's vision of Buffy in danger.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 65,
@@ -788,7 +916,9 @@
    "writer": "Tracey Forbes",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40097
+   "tv": 40097,
+   "synopsis": "One of Willow's spells causes her statements to become reality, with consequences both entertaining and life-threatening.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 66,
@@ -800,7 +930,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40098
+   "tv": 40098,
+   "synopsis": "A group of murderous creatures called 'The Gentlemen' straight out of a fairytale steal the voices of Sunnydale.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 67,
@@ -812,7 +944,9 @@
    "writer": "Marti Noxon & David Fury & Jane Espenson",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40099
+   "tv": 40099,
+   "synopsis": "As Riley comes to terms with Buffy's revelation, a trio of demons attempts to reopen the Hellmouth.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 68,
@@ -824,7 +958,9 @@
    "writer": "Jane Espenson",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40100
+   "tv": 40100,
+   "synopsis": "Ethan Rayne returns to town and transforms Giles into a demon. Spike is the only one who can help.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 69,
@@ -836,7 +972,9 @@
    "writer": "David Fury",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40101
+   "tv": 40101,
+   "synopsis": "Buffy joins the Initiative, but her self-reliant and curious attitude doesn't mesh well with the military's chain of command.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 70,
@@ -848,7 +986,9 @@
    "writer": "Marti Noxon",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40102
+   "tv": 40102,
+   "synopsis": "Tension erupts between Buffy and an ailing Riley as they pursue Professor Maggie Walsh's killer.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 71,
@@ -860,7 +1000,9 @@
    "writer": "Douglas Petrie",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40103
+   "tv": 40103,
+   "synopsis": "Faith awakens from her coma and seeks revenge against Buffy.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 72,
@@ -872,7 +1014,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40104
+   "tv": 40104,
+   "synopsis": "Having switched bodies with Buffy, Faith enjoys freedom. Meanwhile, Buffy finds herself at the mercy of the Watcher's Council.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 73,
@@ -884,7 +1028,9 @@
    "writer": "Jane Espenson",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40105
+   "tv": 40105,
+   "synopsis": "Buffy senses that something is amiss when Jonathan becomes a hero to everyone in Sunnydale.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 74,
@@ -896,7 +1042,9 @@
    "writer": "Tracey Forbes",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40106
+   "tv": 40106,
+   "synopsis": "Buffy and Riley's passionate lovemaking energizes supernatural elements inside a frat house.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 75,
@@ -908,7 +1056,9 @@
    "writer": "Marti Noxon",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40107
+   "tv": 40107,
+   "synopsis": "Oz's return to Sunnydale leads to his incarceration by the Initiative and complicates the relationship between Willow and Tara.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 76,
@@ -920,7 +1070,9 @@
    "writer": "Douglas Petrie",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40108
+   "tv": 40108,
+   "synopsis": "After joining forces with Adam, Spike drives a wedge between Buffy and her friends. Meanwhile, Angel's return to Sunnydale leads to a violent confrontation with Riley.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 77,
@@ -932,7 +1084,9 @@
    "writer": "David Fury",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40109
+   "tv": 40109,
+   "synopsis": "Having gained control of Riley's mind, Adam sets in motion his plot to create an army of unstoppable soldiers and destroy the Initiative.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 78,
@@ -944,7 +1098,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40110
+   "tv": 40110,
+   "synopsis": "Buffy, Willow, Xander, and Giles experience dreams in which they are pursued by a mysterious figure.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 79,
@@ -956,7 +1112,9 @@
    "writer": "Marti Noxon",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40111
+   "tv": 40111,
+   "synopsis": "Buffy finds herself pitted against the legendary Prince of Darkness, Count Dracula.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 80,
@@ -968,7 +1126,9 @@
    "writer": "David Fury",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40112
+   "tv": 40112,
+   "synopsis": "As Harmony and her vampire gang plot Buffy's demise, Dawn adjusts to life with a Slayer.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 81,
@@ -980,7 +1140,9 @@
    "writer": "Jane Espenson",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40113
+   "tv": 40113,
+   "synopsis": "When a demon creates a Xander double, the real Xander must convince his friends of his true identity.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 82,
@@ -992,7 +1154,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40114
+   "tv": 40114,
+   "synopsis": "While Riley's health begins to deteriorate, Spike and Harmony force a surgeon to remove the behavior modification chip embedded in Spike's brain.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 83,
@@ -1004,7 +1168,9 @@
    "writer": "Douglas Petrie",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40115
+   "tv": 40115,
+   "synopsis": "Buffy learns more about Dawn after she discovers a mysterious orb linked to a group of monks being pursued by an incredibly powerful force.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 84,
@@ -1016,7 +1182,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40116
+   "tv": 40116,
+   "synopsis": "When relatives arrive in Sunnydale, to celebrate her birthday, Tara uses a magic spell on her friends to keep them from learning her \"secret.\" Meanwhile, Glory unleashes a hoard of demons to hunt down Buffy.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 85,
@@ -1028,7 +1196,9 @@
    "writer": "Douglas Petrie",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40117
+   "tv": 40117,
+   "synopsis": "After being bested in a fight by an ordinary vampire, Buffy asks Spike to explain how he killed two Slayers many years earlier.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 86,
@@ -1040,7 +1210,9 @@
    "writer": "David Fury",
    "director": "Dan Attias",
    "runtime": 60,
-   "tv": 40118
+   "tv": 40118,
+   "synopsis": "Glory transforms a snake into a terrifying monster in her quest to find the Key; Joyce is hospitalized after being diagnosed with an illness.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 87,
@@ -1052,7 +1224,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40119
+   "tv": 40119,
+   "synopsis": "Buffy and her friends investigate when a meteorite transports a deadly creature to earth.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 88,
@@ -1064,7 +1238,9 @@
    "writer": "Marti Noxon",
    "director": "Marti Noxon",
    "runtime": 60,
-   "tv": 40120
+   "tv": 40120,
+   "synopsis": "After Buffy catches Riley in the clutches of a vampire-junkie, Riley makes an important decision regarding their relationship.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 89,
@@ -1076,7 +1252,9 @@
    "writer": "Jane Espenson",
    "director": "Christopher Hibler",
    "runtime": 60,
-   "tv": 40121
+   "tv": 40121,
+   "synopsis": "While Giles is in England meeting with the Watcher Council, a bickering Anya and Willow mind the magic store and inadvertently conjure up a fearsome troll.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 90,
@@ -1088,7 +1266,9 @@
    "writer": "Douglas Petrie & Jane Espenson",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40122
+   "tv": 40122,
+   "synopsis": "The Watcher Council travels to Sunnydale to review Buffy's skills as a Slayer; meanwhile, Glory puts her search for the Key into high gear.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 91,
@@ -1100,7 +1280,9 @@
    "writer": "Steven S. DeKnight",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40123
+   "tv": 40123,
+   "synopsis": "When Dawn learns her true identity, she runs away - only to encounter Glory.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 92,
@@ -1112,7 +1294,9 @@
    "writer": "David Fury",
    "director": "Dan Attias",
    "runtime": 60,
-   "tv": 40124
+   "tv": 40124,
+   "synopsis": "Buffy learns that Spike has a crush on her - a situation made all the more dangerous by Drusilla's return to Sunnydale.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 93,
@@ -1124,7 +1308,9 @@
    "writer": "Jane Espenson",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40125
+   "tv": 40125,
+   "synopsis": "Buffy and her friends encounter an incredibly strong female robot with only one thing on its mind - love.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 94,
@@ -1136,7 +1322,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40126
+   "tv": 40126,
+   "synopsis": "Buffy, Dawn, and their friends deal with the aftermath of Joyce's death.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 95,
@@ -1148,7 +1336,9 @@
    "writer": "Marti Noxon",
    "director": "Marti Noxon",
    "runtime": 60,
-   "tv": 40127
+   "tv": 40127,
+   "synopsis": "With some help from Spike, Dawn attempts to bring Joyce back from the dead.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 96,
@@ -1160,7 +1350,9 @@
    "writer": "Jane Espenson",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40128
+   "tv": 40128,
+   "synopsis": "A weary Buffy seeks to regain her focus by embarking on a quest with the Primitive; Spike cavorts with his very own \"Buffybot\"; and Glory instructs her minions to spy on Buffy's friends in the hopes of ascertaining the Key's true identity.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 97,
@@ -1172,7 +1364,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40129
+   "tv": 40129,
+   "synopsis": "When Tara falls victim to Glory's incredible power, Willow embraces dark magic and launches a counterattack.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 98,
@@ -1184,7 +1378,9 @@
    "writer": "Steven S. DeKnight",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40130
+   "tv": 40130,
+   "synopsis": "Buffy and her friends flee Sunnydale when Glory closes in on Dawn.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 99,
@@ -1196,7 +1392,9 @@
    "writer": "Douglas Petrie",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40131
+   "tv": 40131,
+   "synopsis": "When Buffy lapses into a catatonic state, Willow uses magic to find out why; a tug-of-war erupts between Glory and Ben over Dawn's ultimate fate.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 100,
@@ -1208,7 +1406,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40132
+   "tv": 40132,
+   "synopsis": "As Glory prepares Dawn for a bloodletting ritual that will open a portal to another dimension, Buffy and her friends prepare for battle.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 101,
@@ -1220,7 +1420,9 @@
    "writer": "Marti Noxon",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 2085180
+   "tv": 2085180,
+   "synopsis": "Buffy is dead, and the Scooby Gang must do the best they can without her. But concern about the way she died leads Willow to believe that she may have been pulled into a hell dimension. Unable to bear the thought of their friend enduring eternal torment, Willow, Xander, Anya, and Tara decide to perform a resurrection spell that will bring Buffy back from the dead.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 102,
@@ -1232,7 +1434,9 @@
    "writer": "David Fury",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40133
+   "tv": 40133,
+   "synopsis": "As a gang demon bikers attack, the Scooby Gang is chased away from Buffy's grave thinking that the resurrection was a failure. They do not realize that the Slayer is alive... right where they left her. Buffy is awake but disoriented and afraid as she must claw her way out of her own grave. Buffy may be alive again, but the trauma she suffers is far from over.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 103,
@@ -1244,7 +1448,9 @@
    "writer": "Jane Espenson",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40134
+   "tv": 40134,
+   "synopsis": "As Buffy and the Scoobies adjust to her resurrection, they find themselves dealing with a mysterious spirit-demon brought back with her.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 104,
@@ -1256,7 +1462,9 @@
    "writer": "Jane Espenson & Douglas Petrie",
    "director": "Douglas Petrie",
    "runtime": 60,
-   "tv": 40135
+   "tv": 40135,
+   "synopsis": "Buffy's life is further complicated by mounting financial problems, a flooded basement, and a warrior demon out for her blood.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 105,
@@ -1268,7 +1476,9 @@
    "writer": "David Fury & Jane Espenson",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40136
+   "tv": 40136,
+   "synopsis": "The Geek Trio begin their plans by testing Buffy's abilities and subsequently ruining her attempts at employment.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 106,
@@ -1280,7 +1490,9 @@
    "writer": "Steven S. DeKnight",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40137
+   "tv": 40137,
+   "synopsis": "Dawn lies to Buffy and goes out with a boy on Halloween, but when the boy turns out to be a vampire ignoring the Halloween-no-killing rule, Buffy and the guys must save her...again.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 107,
@@ -1292,7 +1504,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40138
+   "tv": 40138,
+   "synopsis": "Sunnydale is alive with the sound of music as a mysterious force causes everyone in town to burst into full musical numbers, revealing their innermost secrets as they do. But some townsfolk are dancing so much that they simply burst into flames, and it becomes clear that maybe living in a musical isn't so great after all.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 108,
@@ -1304,7 +1518,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40139
+   "tv": 40139,
+   "synopsis": "Willow tries to solve too many problems with magic, accidentally making herself and the others forget who they are just as a demon loan shark and his boys come looking to collect a debt from Spike.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 109,
@@ -1316,7 +1532,9 @@
    "writer": "Drew Z. Greenberg",
    "director": "Turi Meyer",
    "runtime": 60,
-   "tv": 40140
+   "tv": 40140,
+   "synopsis": "Both Buffy and Willow are following their own paths to demon behavior: the Slayer finds a new way to slay a vampire, the Witch finds that omnipotence is cool. Rat-witch Amy is finally restored.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 110,
@@ -1328,7 +1546,9 @@
    "writer": "Marti Noxon",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40141
+   "tv": 40141,
+   "synopsis": "When they return home from their nights out, Buffy is ashamed of having slept with Spike and Willow is exhausted from casting spells all night. Amy takes Willow to a sorcerer named Rack whose particular brand of magic quickly has Willow hooked. Later, Willow and Dawn decide to go out for a movie, but Willow's recklessness with magic puts Dawn's life in danger.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 111,
@@ -1340,7 +1560,9 @@
    "writer": "David Fury",
    "director": "David Fury",
    "runtime": 60,
-   "tv": 40142
+   "tv": 40142,
+   "synopsis": "The Three Geeks mistakenly turn Buffy invisible. The Slayer takes some advantage from going unseen. Willow has to do the detective without using magic, while Xander finds Spike doing some weird physical training.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 112,
@@ -1352,7 +1574,9 @@
    "writer": "Jane Espenson",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40143
+   "tv": 40143,
+   "synopsis": "When Buffy gets a job at the Doublemeat Palace, a local fast-food restaurant, she begins to believe that disappearing co-workers and the secret ingredient to the restaurant's hamburger may be connected.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 113,
@@ -1364,7 +1588,9 @@
    "writer": "Steven S. DeKnight",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40144
+   "tv": 40144,
+   "synopsis": "After Jonathan, Andrew, and Warren accidentally kill Warren's ex-girlfriend Katrina, they set Buffy up to make her believe it was she who killed the girl.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 114,
@@ -1376,7 +1602,9 @@
    "writer": "Drew Z. Greenberg",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40145
+   "tv": 40145,
+   "synopsis": "After Dawn talks to a guidance counselor about her feeling lonely, she accidentally puts a spell on Buffy and her friends, trapping them inside the Summer's house with a sword-wielding demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 115,
@@ -1388,7 +1616,9 @@
    "writer": "Douglas Petrie",
    "director": "Douglas Petrie",
    "runtime": 60,
-   "tv": 40146
+   "tv": 40146,
+   "synopsis": "Buffy's ex-boyfriend, Riley Finn, returns to Sunnydale with his new wife Sam to track down a nest of demons which threaten the future of the town.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 116,
@@ -1400,7 +1630,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40147
+   "tv": 40147,
+   "synopsis": "It's the day of Xander and Anya's wedding. Emotions are running high with Xander's disfunctional family clashing with Anya's demon friends. The ceremony is disrupted when an old man claiming to be the future Xander shows up.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 117,
@@ -1412,7 +1644,9 @@
    "writer": "Diego Gutierrez",
    "director": "Rick Rosenthal",
    "runtime": 60,
-   "tv": 40148
+   "tv": 40148,
+   "synopsis": "After Buffy is stung by a demon, she begins to have vivid day-dreams about a mental asylum. She gradually begins to believe that she is a crazy girl back in L.A and that Sunnydale and all her friends are just a figment of her imagination.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 118,
@@ -1424,7 +1658,9 @@
    "writer": "Drew Z. Greenberg",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40149
+   "tv": 40149,
+   "synopsis": "Anya returns to Sunnydale, bent on revenge for Xander leaving her at the altar. She has since become a Vengence demon again, but ends up hurting Xander in a way she never expected.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 119,
@@ -1436,7 +1672,9 @@
    "writer": "Steven S. DeKnight",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40150
+   "tv": 40150,
+   "synopsis": "Willow and Tara wallow in their togetherness, but things aren't as happy everywhere else. Buffy has to face both Xander and Spike, whilst tracking Warren and Company to foil their next move.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 120,
@@ -1448,7 +1686,9 @@
    "writer": "Marti Noxon",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40151
+   "tv": 40151,
+   "synopsis": "Enraged after Tara's death at the hands of Warren, Willow turns to the Black Magics to exact her revenge.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 121,
@@ -1460,7 +1700,9 @@
    "writer": "Douglas Petrie",
    "director": "Bill L. Norton",
    "runtime": 60,
-   "tv": 40152
+   "tv": 40152,
+   "synopsis": "After killing Warren, Dark Willow tries to track-down Andrew and Jonathan. Meanwhile, in Africa, Spike battles against a numerous amount of foes to try to get his chip removed.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 122,
@@ -1472,7 +1714,9 @@
    "writer": "David Fury",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40153
+   "tv": 40153,
+   "synopsis": "The Scoobies continue to try and stop Dark Willow, who is now intent on destroying the world. After Dark Willow neutralizes Buffy, though, Xander is the only one left who can save the day. Meanwhile, in Africa, Spike completes the demon trials and gets his reward.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 123,
@@ -1484,7 +1728,9 @@
    "writer": "Joss Whedon",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40154
+   "tv": 40154,
+   "synopsis": "Sunnydale High is re-opened, with a new designed campus and a new principal, Robin Wood. It is Dawn's first day at school there and Buffy accompanies her to class, only to discover evil spirits lurking in the basement.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 124,
@@ -1496,7 +1742,9 @@
    "writer": "Douglas Petrie",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40155
+   "tv": 40155,
+   "synopsis": "A giant worm-like creature begins stalking a young girl. As the gang begin to investigate, they realise it's appearance in Sunnydale may be linked to Anya.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 125,
@@ -1508,7 +1756,9 @@
    "writer": "Jane Espenson",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40156
+   "tv": 40156,
+   "synopsis": "Though they seem to be in the same places at the same time, Buffy, Xander and Dawn are unable to find Willow when she returns from England. Shortly after returning to Sunnydale, people start turning up skinned alive. As Buffy and Xander worry that this could be Willow's work, Willow sets out to find the creature that did it.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 126,
@@ -1520,7 +1770,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "Rick Rosenthal",
    "runtime": 60,
-   "tv": 40157
+   "tv": 40157,
+   "synopsis": "Buffy begins a new job as school counsellor at Sunnydale High. On her first day she encounters a troubled young girl who is convinced she is about to die.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 127,
@@ -1532,7 +1784,9 @@
    "writer": "Drew Goddard",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40158
+   "tv": 40158,
+   "synopsis": "Anya grants a young woman's wish, and the violent and deadly act of vengeance leaves everyone stunned. Buffy must put aside her feelings for her friend and take action before more people die. Meanwhile, flashbacks depict how Anya became a vengeance demon, and Willow returns to college.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 128,
@@ -1544,7 +1798,9 @@
    "writer": "Drew Z. Greenberg",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40159
+   "tv": 40159,
+   "synopsis": "Dawn's simple crush on Sunnydale High's star quarterback RJ starts to become obsessive, leading Buffy to investigate the boy herself. When Buffy, along with all the other women who see RJ, also fall in love with him, Spike and Xander must team up to discover the source of this attraction. But first they have to keep the women from doing anything crazy in their competition for RJ's affection.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 129,
@@ -1556,7 +1812,9 @@
    "writer": "Jane Espenson & Drew Goddard",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40160
+   "tv": 40160,
+   "synopsis": "Buffy has a conversation with a vampire who once went to Sunnydale High, and learns something interesting about Spike. Joyce materialises to Dawn in the living room. The ghost of Cassie brings a message to Willow from beyond the grave. Meanwhile, Andrew and Jonathan have returned to Sunnydale on a mission to save the town",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 130,
@@ -1568,7 +1826,9 @@
    "writer": "David Fury & Jane Espenson",
    "director": "Alan J. Levi",
    "runtime": 60,
-   "tv": 40161
+   "tv": 40161,
+   "synopsis": "The Scooby Gang fear Spike may have turned evil again when people begin mysteriously disappearing around town. Giles makes a cataclysmic discovery.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 131,
@@ -1580,7 +1840,9 @@
    "writer": "Drew Goddard",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40162
+   "tv": 40162,
+   "synopsis": "Spike is held captive in the Summers home while the Scoobies ponder their options in the aftermath of his murder spree. Willow finds Andrew buying blood and decides to take him prisoner also. While they try to decide what to do next, the gang are interrupted by the mysterious hooded figures called \"Harbingers\"... the minions of the First Evil.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 132,
@@ -1592,7 +1854,9 @@
    "writer": "Marti Noxon & Douglas Petrie",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40163
+   "tv": 40163,
+   "synopsis": "Giles returns to Sunnydale with three potential slayers, whom Buffy must protect from The First. Meanwhile, a ferocious Uber-vampire is released from the Hellmouth and Buffy must kill it before it kills one of the potentials.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 133,
@@ -1604,7 +1868,9 @@
    "writer": "David Fury",
    "director": "Michael Grossman",
    "runtime": 60,
-   "tv": 40164
+   "tv": 40164,
+   "synopsis": "Buffy teaches the Potential Slayers a valuable lesson as she faces a final fight with the Uber-vampire. Meanwhile, Giles and Anya enter another dimension to find a demon which holds the answer the defeating The First. What they find out is very disturbing.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 134,
@@ -1616,7 +1882,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40165
+   "tv": 40165,
+   "synopsis": "Buffy takes the Potentials to a demon bar and then to Spike's crypt, in order to teach them the art of slaying. When Willow casts a spell to seek out the next Potential, the spell leads them to believe that Dawn may be a future slayer.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 135,
@@ -1628,7 +1896,9 @@
    "writer": "Drew Z. Greenberg",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40166
+   "tv": 40166,
+   "synopsis": "After Willow and Kennedy share their first kiss, Willow is transformed into Warren, the man she killed last year. When she sets out to find help, she bumps into an old friend. Meanwhile, Buffy searches for answers when Spike's chip causes him great pain, and the gang suspect that Giles may really be The First.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 136,
@@ -1640,7 +1910,9 @@
    "writer": "Jane Espenson",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40167
+   "tv": 40167,
+   "synopsis": "Buffy accepts an invitation to dinner from Principal Wood, and the secrets of his past are revealed. Xander impresses a beautiful girl with his knowledge of knots, and she seems to be interested in tying him up. Meanwhile the First contacts Andrew in another attempt to destroy the Potentials, and Giles finds himself tongue-tied with the new Potential, Chao-Ahn.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 137,
@@ -1652,7 +1924,9 @@
    "writer": "Douglas Petrie",
    "director": "Douglas Petrie",
    "runtime": 60,
-   "tv": 40168
+   "tv": 40168,
+   "synopsis": "The Scoobies use a spell to transport Buffy into a shadow world, where she meets the men who created the first slayer. However, in order for her to return home, the gang must find and slay a ferocious demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 138,
@@ -1664,7 +1938,9 @@
    "writer": "Jane Espenson",
    "director": "Marita Grabiak",
    "runtime": 60,
-   "tv": 40169
+   "tv": 40169,
+   "synopsis": "Andrew creates a documentary called \"Buffy, Slayer of the Vampyres\", a record of the current situation in Sunnydale to show to future generations. He manages to capture many important moments, and to annoy almost everyone in the house. But Buffy needs to tear him away from his filmmaking because the Seal of Danzalthar is active and Andrew may hold the key to closing it before it destroys the town.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 139,
@@ -1676,7 +1952,9 @@
    "writer": "David Fury & Drew Goddard",
    "director": "David Fury",
    "runtime": 60,
-   "tv": 40170
+   "tv": 40170,
+   "synopsis": "Robin Wood seeks revenge on Spike for killing his mother nearly 30 years ago, whilst everyone else tries to find out how The First has control over him.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 140,
@@ -1688,7 +1966,9 @@
    "writer": "Drew Goddard",
    "director": "Michael Gershman",
    "runtime": 60,
-   "tv": 40171
+   "tv": 40171,
+   "synopsis": "Faith returns to Sunnydale just as a new villain, Caleb, arrives and sends Buffy a message in the form of a badly beaten Potential. Buffy leads the rest of the girls to Caleb and The First's lair, with devastating consequences.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 141,
@@ -1700,7 +1980,9 @@
    "writer": "Drew Z. Greenberg",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40172
+   "tv": 40172,
+   "synopsis": "After their horrifying loss at the vineyard, the gang turn against Buffy and begin to follow Faith instead. Meanwhile, Spike and Andrew travel to an old church to question a priest about Caleb.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 142,
@@ -1712,7 +1994,9 @@
    "writer": "Rebecca Rand Kirshner",
    "director": "David Solomon",
    "runtime": 60,
-   "tv": 40173
+   "tv": 40173,
+   "synopsis": "Faith and the Potentials search underground for a weapon, whilst Buffy confronts Caleb at the vineyard.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 143,
@@ -1724,7 +2008,9 @@
    "writer": "Douglas Petrie & Jane Espenson",
    "director": "Marita Grabiak",
    "runtime": 60,
-   "tv": 40174
+   "tv": 40174,
+   "synopsis": "Buffy has a powerful new weapon, but the gang cannot find any information about the origins of the mysterious scythe. Eventually the Slayer goes herself in search of knowledge, and finds a new ally, an old friend, and great danger.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 144,
@@ -1736,7 +2022,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40175
+   "tv": 40175,
+   "synopsis": "After killing Caleb, Buffy conceives a plan to defeat the First once and for all. Willow invokes a magic spell that alters the ancient Slayer spell and gives Buffy the allies she needs to fight the Uber-Vamp army. An epic battle ensues and several good friends are lost. At the end, Buffy faces a completely new problem - one she's glad to have.",
+   "synopsisSource": "tvmaze"
   }
  ]
 }

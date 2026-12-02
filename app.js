@@ -163,6 +163,10 @@
       <span class="code" data-code>${esc(idle.code)}</span>
       <div class="title" data-title>${esc(idle.title)}</div>
       <div class="meta" data-meta>${esc(idle.meta)}</div>
+      <div class="about" data-about hidden>
+        <button type="button" class="about-btn" aria-expanded="false" aria-controls="synopsis">What’s it about?</button>
+        <div class="synopsis" id="synopsis" hidden><p data-syn></p><p class="credit" data-credit></p></div>
+      </div>
       <div class="links" data-links></div>
     </div>`;
   }
@@ -182,13 +186,34 @@
       ? `${credits}<br>${e.tag === 'TV film' ? 'First aired' : 'Released in Japan'} ${esc(fmtDate(e.airdate))}`
       : `${e.via ? `Released on ${esc(e.via)}` : aired(e) ? 'Aired' : 'Airs'} ${esc(fmtDate(e.airdate))}${credits ? '<br>' + credits : ''}`;
     const links = [];
-    if (e.link) links.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">What's it about?</a>`);
-    else if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
+    if (!fillAbout(t, e)) { // no synopsis: link out instead
+      if (e.link) links.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">What's it about?</a>`);
+      else if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
+    }
     if (withShow) links.push(`<a href="#/show/${encodeURIComponent(show.slug)}">Open ${esc(show.name)}</a>`);
     $('[data-links]', t).innerHTML = links.join('') + xoverHTML(show.slug, e);
     fillRefTitles(t);
     void t.offsetWidth;
     t.classList.add('landed');
+  }
+  // "What's it about?": the synopsis sits collapsed under the credits, with a credit line for its source
+  // (TVmaze and Wikipedia text is CC BY-SA 4.0). Returns false when the item has no synopsis.
+  function fillAbout(t, e) {
+    const box = $('[data-about]', t), btn = $('.about-btn', box), panel = $('.synopsis', box);
+    btn.setAttribute('aria-expanded', 'false');
+    panel.hidden = true;
+    box.hidden = !e.synopsis;
+    if (!e.synopsis) return false;
+    $('[data-syn]', box).textContent = e.synopsis;
+    const tvm = e.synopsisSource !== 'wikipedia';
+    const url = tvm ? (e.tv ? `https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}` : 'https://www.tvmaze.com/') : (e.synopsisUrl || e.link || 'https://en.wikipedia.org/');
+    $('[data-credit]', box).innerHTML = `Summary from <a href="${esc(url)}" target="_blank" rel="noopener">${tvm ? 'TVmaze' : 'Wikipedia'}</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>`;
+    btn.onclick = () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+    };
+    return true;
   }
   let spinTimer = null;
   function spin(root, faces, onDone) {
@@ -198,6 +223,7 @@
     t.classList.remove('empty', 'landed');
     t.classList.add('spinning');
     $('[data-links]', t).innerHTML = '';
+    $('[data-about]', t).hidden = true;
     $('[data-meta]', t).textContent = 'Shuffling the deck...';
     let i = 0;
     const steps = 16;
@@ -450,6 +476,7 @@
         $('[data-title]', tk).textContent = 'You’ve finished both shows';
         $('[data-meta]', tk).textContent = 'Untick an episode below to watch it again.';
         $('[data-links]', tk).innerHTML = '';
+        $('[data-about]', tk).hidden = true;
         $('#doneBtn').hidden = true;
         return;
       }
@@ -855,7 +882,11 @@
     const s = info || {};
     const episodes = eps.filter(e => e.number && (e.type || 'regular') === 'regular')
       .sort((a, b) => a.season - b.season || a.number - b.number)
-      .map((e, i) => ({ n: i + 1, s: e.season, e: e.number, title: e.name || `Episode ${e.number}`, alt: '', airdate: e.airdate || '', writer: '', director: '', runtime: e.runtime, tv: e.id }));
+      .map((e, i) => {
+        const synopsis = e.summary ? new DOMParser().parseFromString(e.summary, 'text/html').body.textContent.replace(/\s+/g, ' ').trim() : '';
+        return { n: i + 1, s: e.season, e: e.number, title: e.name || `Episode ${e.number}`, alt: '', airdate: e.airdate || '', writer: '', director: '', runtime: e.runtime, tv: e.id,
+          ...(synopsis && { synopsis, synopsisSource: 'tvmaze' }) };
+      });
     const years = base ? base.years : yearsLabel(s.premiered, s.ended);
     return {
       slug: base ? base.slug : `tvm-${id}`,

@@ -7,7 +7,7 @@
  "color": "#1f3a5f",
  "count": 110,
  "seasons": 5,
- "source": "TVmaze, cross-checked with Wikipedia",
+ "source": "TVmaze, cross-checked with Wikipedia. Synopses: TVmaze and Wikipedia (CC BY-SA 4.0)",
  "updated": "2026-12-01",
  "episodes": [
   {
@@ -20,7 +20,9 @@
    "writer": "Joss Whedon & David Greenwalt",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40176
+   "tv": 40176,
+   "synopsis": "After Angel has left Sunnydale he comes to LA. He finds out that LA is not only about stars and money. When he meets Doyle and Cordelia they decide to start a service to \"protect the helpless\".",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 2,
@@ -32,7 +34,9 @@
    "writer": "David Fury",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40177
+   "tv": 40177,
+   "synopsis": "Angel, with the aid of new ally Detective Kate Lockley, tracks a serial killer whose hunting ground is LA's single bars.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 3,
@@ -44,7 +48,9 @@
    "writer": "Douglas Petrie",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40178
+   "tv": 40178,
+   "synopsis": "Oz comes to LA with a gift from Buffy. She has sent Angel the Ring of Amara, which makes any vampire wearing it \"unkill-able.\" Unfortunately for Angel, Spike has also arrived in town and he's determined to get the ring for himself. Angel soon finds himself in deep trouble and it's up to Doyle, Oz and Cordy to save him.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 4,
@@ -56,7 +62,9 @@
    "writer": "story: Joss Whedon & David Greenwalt; teleplay: David Greenwalt",
    "director": "Vern Gillum",
    "runtime": 60,
-   "tv": 40179
+   "tv": 40179,
+   "synopsis": "The gang at Angel Inc. helps a stalking victim. A creepy doctor is obsessed with a former patient, somehow, he knows everything that she does. Angel begins to suspect that something supernatural is going on and investigates the doctor's past. Soon Angel, Doyle and Cordy are all in danger as they realize that the doctor is more than he seems.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 5,
@@ -68,7 +76,9 @@
    "writer": "story: David Greenwalt & Jane Espenson; teleplay: Jane Espenson",
    "director": "Scott McGinnis",
    "runtime": 60,
-   "tv": 40180
+   "tv": 40180,
+   "synopsis": "Fed up with her horrible apartment, Cordy packs her bags and moves in with Angel. He's soon overwhelmed by her bossy, destructive presence and tells Doyle to find her a new place to live. Doyle's being chased by loan sharks, so he has problems of his own. Still, he locates the perfect place for Cordy and she happily signs the lease. But, there's still a slight problem... Cordelia's new apartment is haunted. And her ghostly roommate wants Cordy gone.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 6,
@@ -80,7 +90,9 @@
    "writer": "Tim Minear",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40181
+   "tv": 40181,
+   "synopsis": "Kate lands in some hot water after she roughs up a prisoner named Little Tony. She and the entire police department are forced to go to sensitivity training. Unfortunatly, Little Tony's lawyers are Wolfram and Hart. They have a plan to set their client free by casting a spell on the whole police force. Soon, all the officers are expressing their true feelings and being so sensitive that lives are in danger. The gang at Angel Inc. tries to stop the chaos, but Angel quickly winds up in trouble of his own.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 7,
@@ -92,7 +104,9 @@
    "writer": "Tracey Stern",
    "director": "David Straiton",
    "runtime": 60,
-   "tv": 40182
+   "tv": 40182,
+   "synopsis": "After saving Cordy from a vampire attack, Doyle is optimistic about his chances with her. When his estranged wife shows up at the Angel Inc. offices, though, Doyle suddenly has some explaining to do. It seems that Harry, his wife, has met someone new and she wants to finalize her divorce from Doyle. Doyle's suspicious of Harry's new fiancée. He and Angel investigate the guy and are surprised by what they find.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 8,
@@ -104,7 +118,9 @@
    "writer": "David Greenwalt & Jeannine Renshaw",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40183
+   "tv": 40183,
+   "synopsis": "After Angel's secretive visit to Sunnydale, Buffy appears in Los Angeles to find out why he came to protect her. During her visit, she and Angel are both attacked by a strange demon and Angel, after being infected with the demon's blood, becomes human once again. He and Buffy spend a blissful day together, but when the demon becomes more and more persistent in its attacks, Angel comes to realize that he must sacrifice his humanity in order to protect the citizens of Los Angeles.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 9,
@@ -116,7 +132,9 @@
    "writer": "Howard Gordon & Tim Minear",
    "director": "Tucker Gates",
    "runtime": 60,
-   "tv": 40184
+   "tv": 40184,
+   "synopsis": "The gang at Angel Inc. works to save a group of demon refugees and soon find themselves in the middle of a war. An evil band of demons, called the Scourge, is in LA. They're determined to wipe out all the \"impure\" demons and humans that they can find. When the Scourge unleashes a deadly weapon Angel, Cordy and Doyle are faced with an impossible decision and the ramifications from it will change them forever.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 10,
@@ -128,7 +146,9 @@
    "writer": "David Fury & Jeannine Renshaw",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40185
+   "tv": 40185,
+   "synopsis": "Wesley arrives in town as a \"rogue demon hunter\" and he's soon working with Angel on his newest case. Meanwhile, Cordy has inherited Doyle's link to the Powers That Be and she is being plagued with visions. An empath demon comes to Angel Inc. looking for help and Angel promises to investigate, but it quickly becomes clear that something strange is going on. Angel and Wes have to save Cordy before it's too late.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 11,
@@ -140,7 +160,9 @@
    "writer": "Tim Minear",
    "director": "Winrich Kolbe",
    "runtime": 60,
-   "tv": 40186
+   "tv": 40186,
+   "synopsis": "After learning about a new serial killer's M.O., Wesley believes that Angelus has returned.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 12,
@@ -152,7 +174,9 @@
    "writer": "Howard Gordon",
    "director": "David Semel",
    "runtime": 60,
-   "tv": 40187
+   "tv": 40187,
+   "synopsis": "Cordelia has a date, wakes up at home and is very pregnant. She has been impregnated by a demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 13,
@@ -164,7 +188,9 @@
    "writer": "David Greenwalt & Marti Noxon",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40188
+   "tv": 40188,
+   "synopsis": "After Cordy gets a vision from the Powers That Be, Angel finds himself fighting demons from an alternate dimension. Desperate to escape their own cruel world, where the females are used as virtual slaves, demon women are smuggling themselves to earth. Unfortunately, the men from that dimension are out to stop them and it's up to the gang at Angel Inc. to help the refugees find safety.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 14,
@@ -176,7 +202,9 @@
    "writer": "story: David Greenwalt & Jeannine Renshaw; teleplay: Jeannine Renshaw",
    "director": "R.D. Price",
    "runtime": 60,
-   "tv": 40189
+   "tv": 40189,
+   "synopsis": "One of Cordy's visions sends Angel and Wes out to help a family in trouble. A dangerous Ethros demon is possessing someone in the household. Ethros demons force their victims to commit horrible acts and the gang at Angel Inc. has to perform an exorcism. Things quickly go wrong, though, and soon everyone is in even bigger danger. Meanwhile, Wes deals with memories of his own traumatic childhood and Angel continues to miss Doyle.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 15,
@@ -188,7 +216,9 @@
    "writer": "Tim Minear",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40190
+   "tv": 40190,
+   "synopsis": "Kate's father, Trevor Lockley, gets involved in a demon drug smuggling operation and he's soon in over his head. When a demon high on drugs attacks the subway, Angel begins investigating and quickly discovers Trevor's shady dealings. He tries to warn Trevor, but it's too late. When Trevor is attacked, Kate blames Angel for not doing more. Meanwhile, through flash backs, Angel's own father is introduced, Angel's past as a human is shown and Angelus is born.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 16,
@@ -200,7 +230,9 @@
    "writer": "Howard Gordon",
    "director": "Nick Marck",
    "runtime": 60,
-   "tv": 40191
+   "tv": 40191,
+   "synopsis": "When an investigation goes wrong, Angel finds himself kidnapped by a demon fight club. He's trapped there, forced to fight other demons as part of a gladiator show. Cordy and Wes search for him, desperate to rescue Angel before it's too late. Meanwhile, Angel meets another Wolfram and Hart lawyer, Lilah Morgan. She promises to get Angel out of the club if he agrees to come over to Wolfram and Hart's side.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 17,
@@ -212,7 +244,9 @@
    "writer": "Tracey Stern",
    "director": "Regis B. Kimble",
    "runtime": 60,
-   "tv": 40192
+   "tv": 40192,
+   "synopsis": "When Rebecca, a Hollywood star, is stalked by an obsessed fan, Angel steps in to protect her. Cordy is thrilled to meet a famous actress and even Angel likes Rebecca. She accepts that he's a vampire and really seems interested in getting to know him better. But, it soon becomes clear that the case is more complicated than it seems and Rebecca has a dangerous plan of her own.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 18,
@@ -224,7 +258,9 @@
    "writer": "Jim Kouf",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40193
+   "tv": 40193,
+   "synopsis": "This episode brings Faith to LA. She's still struggling with her darkness and fleeing her life in Sunnydale. After Angel ruins another Wolfram and Hart case, they set out to get rid of him once and for all. And who better to do the job than Faith, a rouge Vampire Slayer? They hire her to kill Angel, unaware that Angel identifies with Faith's pain. Meanwhile, Faith is driven by self-hatred and is careening out of control as she goes after Angel and his friends.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 19,
@@ -236,7 +272,9 @@
    "writer": "Tim Minear & Joss Whedon",
    "director": "Michael Lange",
    "runtime": 60,
-   "tv": 40194
+   "tv": 40194,
+   "synopsis": "The second half of Faith's appearance in LA has her bonding with Angel. She's utterly drained and has no more fight left in her. Angel takes her in and becomes her redemption \"sponsor.\" He promises to help her find a way to forgive herself and start over. But, there are still a lot of problems to overcome. Wes and Cordy aren't too happy that Angel's forgiven Faith. The Watcher's Council goons are still after Faith. Lila, Lindsey and Lee are hiring another assassin. Kate wants to arrest Angel. And, oh yeah, Buffy's on her way to LA looking for payback on Faith.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 20,
@@ -248,7 +286,9 @@
    "writer": "Garry Campbell",
    "director": "David Straiton",
    "runtime": 60,
-   "tv": 40195
+   "tv": 40195,
+   "synopsis": "A case sends Angel into a rough part of town. While he's there he meets up with a young group of vampire hunters, headed by a guy name Gunn. Angel is concerned that the kids are in over their heads as they battle vamps. He tries to help them, but they aren't willing to believe that he's one of the White Hats. Gunn and his friends are soon in big trouble and it's up to the gang from Angel Inc. to lend a hand before it's too late.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 21,
@@ -260,7 +300,9 @@
    "writer": "Jeannine Renshaw",
    "director": "Thomas J. Wright",
    "runtime": 60,
-   "tv": 40196
+   "tv": 40196,
+   "synopsis": "When Wolfram and Hart plots to kill three mystical children, Lindsey begins to question his loyalties. He's willing to be evil, but he's not willing to murder kids. He goes to Angel for help. Along with Gunn, they devise a plan to break into Wolfram and Hart and steal the discs they'll need to save the children. While Angel is in Wolfram and Hart's vault, though, he finds a mysterious scroll that holds some interesting information about his destiny. Meanwhile, Lindsey had to choose a side once and for all.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 22,
@@ -272,7 +314,9 @@
    "writer": "David Greenwalt",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40197
+   "tv": 40197,
+   "synopsis": "In the season one finale, Angel Inc. is facing its biggest challenges ever. A demon attacks Cordy and Wes, leaving Angel worried and desperate to protect them. Plus, Angel's home is targeted, Kate's threatening to arrest him, and the Shanshu Prophesy might have some bad news about his future. To make matters worse, Wolfram and Hart is conducting a mystical ritual to \"raise\" something that might destroy Angel once and for all. He'll have to work hard if he's going to save Cordy and stop Wolfram and Hart's newest plot.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 23,
@@ -284,7 +328,9 @@
    "writer": "story: Joss Whedon & David Greenwalt; teleplay: David Greenwalt",
    "director": "Michael Lange",
    "runtime": 60,
-   "tv": 40198
+   "tv": 40198,
+   "synopsis": "Misinterpreting one of Cordy's visions, Angel tries to help a pregnant woman and accidentally kills her demon protector. Now, Angel must fulfill the dead warrior's mission and fight a battle to save the woman's unborn baby. When the woman runs off though, Angel is forced to make an incredible sacrifice to find her again... He has to sing at a karaoke bar.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 24,
@@ -296,7 +342,9 @@
    "writer": "Tim Minear",
    "director": "David Semel",
    "runtime": 60,
-   "tv": 40199
+   "tv": 40199,
+   "synopsis": "After running across it, Angel is vaguely familiar with an abandoned building, the Hyperion hotel. At his request, Wesley and Cordelia discover that Angel used to be a tenant in the hotel in the 1950s. At that time, Angel was pulled into a sticky situation with a woman hiding her past which lead to an unfortunate end. In the present day, Angel and the team attempt to rid the hotel of its demons.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 25,
@@ -308,7 +356,9 @@
    "writer": "Shawn Ryan",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40200
+   "tv": 40200,
+   "synopsis": "Darla is back from the dead and determined to drive Angel crazy. She's invading his dreams and disrupting his sleep, knocking him off his game. Meanwhile, Cordy gets a vision that Gunn may be in danger and goes off to help him. Gunn is annoyed with her interference. When they're confronted with vampires and a demon, though, Cordy and Gunn need to work together.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 26,
@@ -320,7 +370,9 @@
    "writer": "Mere Smith",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40201
+   "tv": 40201,
+   "synopsis": "After Cordelia receives a vision, Angel befriends a young girl from out of town at the risk of his safety. Bethany, running to L.A. to escape a tragic family life, has telekinetic abilities out of her control which she desperately wants to shed. Unfortunately, Lilah and Wolfram & Hart have insidious plans for Bethany's powers. As Angel works to help her reign in her powers, he receives nocturnal visits from the newly resurrected Darla which affect his abilities.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 27,
@@ -332,7 +384,9 @@
    "writer": "David Greenwalt",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40202
+   "tv": 40202,
+   "synopsis": "After spotting Darla walking around LA, Angel becomes convinced that his sire is alive. Wes and Cordy think that he's imagining things, but Angel is determined to find Darla and discover what she's up to. Little does he know that Darla is working with Wolfram and Hart. Angel tracks her down, and quickly falls into their trap.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 28,
@@ -344,7 +398,9 @@
    "writer": "Jane Espenson",
    "director": "Krishna Rao",
    "runtime": 60,
-   "tv": 40203
+   "tv": 40203,
+   "synopsis": "Realizing his obsessions have climaxed, Angel embarks on a journey of enlightenment with the help of a swami. Cordelia is threatened by an assailant looking for Angel until Wesley steps in and assumes his boss' role. Wesley, as Angel, is tasked to protect a prominent businessman's daughter whose life is threatened. Everyone is shocked when Wesley makes a very personal connection to the client.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 29,
@@ -356,7 +412,9 @@
    "writer": "Tim Minear",
    "director": "Tim Minear",
    "runtime": 60,
-   "tv": 40204
+   "tv": 40204,
+   "synopsis": "Angel continues to search for Darla. A series of flashbacks shows Darla life and unlife; from her first death in 1609, to her relationship with Angelus, to their breakup during the Boxer Rebellion. Her newly restored humanity weighing on her, Darla finally reaches an important decision that horrifies Angel.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 30,
@@ -368,7 +426,9 @@
    "writer": "Jim Kouf",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40205
+   "tv": 40205,
+   "synopsis": "When Gunn's cousin becomes involved in a plan to rob a museum, it's up to the gang at Angel Inc. to help him get out of it. The robbers are after the Shroud of Rahmon. Going undercover with the demon thieves, Angel and Gunn are soon in over their heads. The Shroud has magical powers that turn people crazy. Soon it's infecting all of them, even Angel. Angel's relationship with Detective Kate Lockley is both bettered and worsened when she intrudes on the heist.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 31,
@@ -380,7 +440,9 @@
    "writer": "story: David Greenwalt; teleplay: Douglas Petrie & Tim Minear",
    "director": "Bruce Seth Green",
    "runtime": 60,
-   "tv": 40206
+   "tv": 40206,
+   "synopsis": "Darla is informed from Lindsey and Holland that there was an unfortunate side effect to her rebirth. Angel, learning of Darla's terminal condition, embarks on a mission to save her. Lorne directs Angel to a challenge which might restore Darla's health but at the cost of his life. Angel completes the challenge but Darla cannot be saved again because of her previous resurrection. Feeling broken, Angel tries to comfort Darla in her final stage until Lindsey shows up with an unexpected visitor.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 32,
@@ -392,7 +454,9 @@
    "writer": "Tim Minear & Shawn Ryan",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40207
+   "tv": 40207,
+   "synopsis": "Angel is desperate to find Darla before she rises as a vampire. Unfortunately, Drusilla is working with Wolfram and Hart to make sure that Angel can't stop Darla's \"rebirth.\" The gang at Angel Inc. becomes more and more concerned about Angel's growing darkness. Especially, when he makes a drastic and controversial decision regarding some Wolfram and Hart lawyers.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 33,
@@ -404,7 +468,9 @@
    "writer": "Mere Smith",
    "director": "Michael Grossman",
    "runtime": 60,
-   "tv": 40208
+   "tv": 40208,
+   "synopsis": "After firing his friends, Angel sets off on a mission to stop Dru and Darla. Wes, Cordy and Gunn are feeling lost and hurt. They end up at Caritas and eventually discover that they just might be able to make it on their own. Meanwhile, Lila and Lindsey deal with the aftermath of being the only two survivors of the wine cellar massacre.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 34,
@@ -416,7 +482,9 @@
    "writer": "Shawn Ryan & Mere Smith",
    "director": "R.D. Price",
    "runtime": 60,
-   "tv": 40209
+   "tv": 40209,
+   "synopsis": "Wolfram and Hart are sponsoring a fund raising benefit for a local teen shelter. Angel is suspicious of their motives and starts investigating. Meanwhile, Wes, Gunn and Cordy work to establish their own detective business.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 35,
@@ -428,7 +496,9 @@
    "writer": "story: Joss Whedon & David Greenwalt; teleplay: David Greenwalt",
    "director": "Bill L. Norton",
    "runtime": 60,
-   "tv": 40210
+   "tv": 40210,
+   "synopsis": "Gene is a brilliant physicist, smitten with love, who is on the verge on discovering a method of manipulating the time and space relationship. One night at karaoke, Lorne discovers that Gene has no future past the next day as well as the rest of the world. Lorne and Angel set out to prevent Gene from freezing time around the world to preserve his fractured relationship. Meanwhile, Cordelia, Wesley, and Gunn establish their own private investigation firm and stumble upon an intricate case involving a wealthy family and a demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 36,
@@ -440,7 +510,9 @@
    "writer": "Jim Kouf & Shawn Ryan",
    "director": "Scott McGinnis",
    "runtime": 60,
-   "tv": 40211
+   "tv": 40211,
+   "synopsis": "Anne, head of the teen shelter, seeks assistance from Gunn, Wesley, and Cordelia when she learns of kids in the area being harassed by police officers. It seems a frustrated police chief in a bad part of town initiates a new program to combat rising violence on the streets: resurrecting officers killed in the line of duty. Unbeknownst to the others, Angel and Detective Lockley attempt to track down the zombie officers' puppet master. In the process, Wesley is shot and badly wounded by one of the officers. Angel however cannot bring himself to visit his former employee.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 37,
@@ -452,7 +524,9 @@
    "writer": "Tim Minear",
    "director": "James Whitmore, Jr.",
    "runtime": 60,
-   "tv": 40212
+   "tv": 40212,
+   "synopsis": "As the Wolfram and Hart 75 year review draws near, Angel sees an opportunity to bring the whole company down. He is determined to get to the law firm's home office and destroy the senior partners. But, what he discovers has him hitting rock bottom. Meanwhile, Kate is fired from the police force, driving her to do something drastic.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 38,
@@ -464,7 +538,9 @@
    "writer": "Tim Minear",
    "director": "Thomas J. Wright",
    "runtime": 60,
-   "tv": 40213
+   "tv": 40213,
+   "synopsis": "Angel has an epiphany which has him questioning his actions over the past few months. Meanwhile, the three eyed demon clan is after Gunn, Wes and Cordy. It's up to Angel to save them... If they can all start trusting him again.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 39,
@@ -476,7 +552,9 @@
    "writer": "David Fury",
    "director": "Fred Keller",
    "runtime": 60,
-   "tv": 40214
+   "tv": 40214,
+   "synopsis": "Cordelia is shocked when old friend Harmony unexpectedly shows up in Los Angeles. Cordelia invites her to stay at her apartment and catch up on old times. After a strange midnight encounter, Cordelia contacts Willow and is surprised to learn that Harmony is a vampire, not a lesbian as she initially thought. Wesley is not as accepting of Harmony's condition as the others and fears the worst. After a brief encounter with Lorne in which he tells her to stick with Cordelia, Harmony tags along with the gang as they investigate the kidnapping of humans.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 40,
@@ -488,7 +566,9 @@
    "writer": "David Greenwalt",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40215
+   "tv": 40215,
+   "synopsis": "With a reevaluation upcoming for his department, Lindsey is referred to a clinic where he is able to receive a donor hand. Lindsey is shocked to discover that his hand has a mind of its own, jotting nefarious notes on its own accord. Meanwhile, the Angel Investigations crew follows up on a vision Cordelia has in which a man, who recently received a transplant eye from the same clinic, stabs himself. Lindsey and Angel's paths cross as they realize they are investigating the same matter.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 41,
@@ -500,7 +580,9 @@
    "writer": "Shawn Ryan",
    "director": "Turi Meyer",
    "runtime": 60,
-   "tv": 40216
+   "tv": 40216,
+   "synopsis": "When a demon from Lorne's home dimension of Pylea arrives in LA, Lorne goes to Angel for help. The demon came through a portal and, as Team Angel investigates, they find evidence of more portal activity around the city. When Lorne's cousin arrives from Pylea, he joins in their hunt for the demon.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 42,
@@ -512,7 +594,9 @@
    "writer": "Mere Smith",
    "director": "Fred Keller",
    "runtime": 60,
-   "tv": 40217
+   "tv": 40217,
+   "synopsis": "After Cordy is swept through a portal, Angel and Wes are desperate to get her back. They come up with a plan to go to Pylea after her. Since it's Lorne's home dimension, they insist that he come along. Gunn is hesitant to go when Wes says that they might never be able to get back to earth. Meanwhile on Pylea, Cordy is sold as a \"cow\" and meets up with another portal refugee, Fred. Then Cordy has a vision and things become even more complicated for her.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 43,
@@ -524,7 +608,9 @@
    "writer": "Tim Minear",
    "director": "Tim Minear",
    "runtime": 60,
-   "tv": 40218
+   "tv": 40218,
+   "synopsis": "Wes, Gunn, Angel and Lorne find Cordy in Pylea. She's being hailed as a princess because of her visions. Now, she's the ruler of the kingdom. While, Wes and Gunn try to find a way to open another portal and return home, Lorne visits his family. Angel is becoming incredibly popular with the locals, telling them tales of his battles back on earth. He even rescues Fred from certain death. But things quickly start to go wrong for everyone. Cordy realizes some disturbing things about her new responsibilities.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 44,
@@ -536,7 +622,9 @@
    "writer": "David Greenwalt",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40219
+   "tv": 40219,
+   "synopsis": "The season two finale has Team Angel desperate to escape Pylea. Wes and Gunn join up with the rebel forces, Cordy tries to save Lorne, and Angel has to overcome the demon inside of him. If they're ever going to get back to LA, they're going to have to overcome their individual problems and work together as a team.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 45,
@@ -548,7 +636,9 @@
    "writer": "David Greenwalt",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40220
+   "tv": 40220,
+   "synopsis": "Even as Angel mourns Buffy's death, he must do battle against a vampire he was friends with back in 18'th century Marseilles - and whose girlfriend he has just killed.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 46,
@@ -560,7 +650,9 @@
    "writer": "Jeffrey Bell",
    "director": "Bill L. Norton",
    "runtime": 60,
-   "tv": 40221
+   "tv": 40221,
+   "synopsis": "Angel is forced to help Wolfram and Hart free a man being held by the Powers That Be after the law firm hires a demon who can cause Cordelia to experience terrifying visions and pain.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 47,
@@ -572,7 +664,9 @@
    "writer": "Tim Minear",
    "director": "Fred Keller",
    "runtime": 60,
-   "tv": 40222
+   "tv": 40222,
+   "synopsis": "Someone is murdering all the demons in LA, even the harmless ones. While Angel and Wes investigate the killings, Gunn begins to suspect that his old vampire hunting friends are behind the attacks. He feels torn between his old gang and his job with Angel Inc. But when the gang attacks Caritas, everyone is in danger.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 48,
@@ -584,7 +678,9 @@
    "writer": "Scott Murphy",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40223
+   "tv": 40223,
+   "synopsis": "While investigating some mysterious deaths, Angel switches bodies with a old guy named Marcus. Marcus immediately takes over Angel's life, while Angel is stuck in a retirement home. When Marcus realizes that Angel's body gives him vampire powers, he decides that they only way to keep it is to get rid of Angel once and for all.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 49,
@@ -596,7 +692,9 @@
    "writer": "Mere Smith",
    "director": "Marita Grabiak",
    "runtime": 60,
-   "tv": 40224
+   "tv": 40224,
+   "synopsis": "Fred's parents show up in LA and Team Angel is instantly suspicious of them. They seem a little too... Normal. Fred hiding from her family and has run off. In order to find her again, Team Angel and the Burkles will have to work together. They'll also have to battle some demons and pay a visit to Lorne. And Fred will have to decide where she really belongs now.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 50,
@@ -608,7 +706,9 @@
    "writer": "Tim Minear & Jeffrey Bell",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40225
+   "tv": 40225,
+   "synopsis": "A guy named Billy is infecting men with primal misogynistic impulses. When he touches men, they attack any women that they come across. Lilah is beaten and several other women wind up dead. Cordy and Angel try to track Billy down. But, when Billy's blood infects Wes and Gunn, it might be too late for Fred. And when Billy touches Angel, Cordelia could be in trouble, too.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 51,
@@ -620,7 +720,9 @@
    "writer": "David Greenwalt",
    "director": "Turi Meyer",
    "runtime": 60,
-   "tv": 40226
+   "tv": 40226,
+   "synopsis": "Darla comes back to LA, bringing Angel news of their baby. As Team Angel tries to find out how a vampire pregnancy is even possible, Angel must deal with his growing feelings for Cordy and his new fears about what sort of \"child\" Darla might be carrying. Meanwhile, one of Angel's old enemies arrives in LA looking for vengeance.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 52,
@@ -632,7 +734,9 @@
    "writer": "Jeffrey Bell",
    "director": "Skip Schoolnik",
    "runtime": 60,
-   "tv": 40227
+   "tv": 40227,
+   "synopsis": "Team Angel continues to try and deal with Darla's pregnancy. When Wolfram and Hart finds out about the baby, the law firm decides to steal it for themselves. Meanwhile, Holtz is determined to kill Angel and arrives at the Hyperion looking for revenge.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 53,
@@ -644,7 +748,9 @@
    "writer": "Tim Minear",
    "director": "Tim Minear",
    "runtime": 60,
-   "tv": 40228
+   "tv": 40228,
+   "synopsis": "As Darla goes into labor, Team Angel tries to help her deliver the baby. Unfortunately, there are some unforeseen problems. Angel is captured by Holtz, who learns that Angel now has a soul. In the end, it's up to Darla to bring Angel's son into the world, no matter what the cost.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 54,
@@ -656,7 +762,9 @@
    "writer": "David H. Goodman",
    "director": "Fred Keller",
    "runtime": 60,
-   "tv": 40229
+   "tv": 40229,
+   "synopsis": "With the birth of Angel's son, the gang returns to the Hyperion to regroup. There are countless demons, humans and lawyers after the baby now, and Angel is scared to let the kid out of his sight. Team Angel will have to help him keep Connor safe and defeat the baby's enemies. Meanwhile, Holtz finds an ally, a vengeful woman named Justine.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 55,
@@ -668,7 +776,9 @@
    "writer": "Mere Smith",
    "director": "Michael Grossman",
    "runtime": 60,
-   "tv": 40230
+   "tv": 40230,
+   "synopsis": "It's Cordy's birthday and a particularly intense vision knocks her out of her body. As Team Angel tries to help her, Cordy is stuck in an astral plane unable to communicate. When a guide shows up and offers Cordy a deal, she has to choose between getting everything she thought she wanted and her life with Angel.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 56,
@@ -680,7 +790,9 @@
    "writer": "Scott Murphy",
    "director": "Bill L. Norton",
    "runtime": 60,
-   "tv": 40231
+   "tv": 40231,
+   "synopsis": "With his new son to consider, Angel begins worrying about paying the bills. His pursuit of money worries Cordelia, who is concerned that Angel will forget his mission to help the helpless. As Team Angel is spread thin, covering as many paying cases as possible, several members are put in harms way.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 57,
@@ -692,7 +804,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40232
+   "tv": 40232,
+   "synopsis": "When a famous dance troupe comes to LA, Angel is thrilled. He drags Gunn, Fred, Cordy and Wes along for a night of ballet. Unfortunately, supernatural forces are afoot at the theater. Meanwhile, Angel is scared to admit his real feelings for Cordy. Wes & Gunn both continue to fall for Fred and she finally kisses one of them.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 58,
@@ -704,7 +818,9 @@
    "writer": "Tim Minear & Jeffrey Bell",
    "director": "Tim Minear",
    "runtime": 60,
-   "tv": 40233
+   "tv": 40233,
+   "synopsis": "Wesley is depressed as Fred and Gunn grow closer, and the Groosalugg's arrival irritates Angel. Angel is jealous when Cordelia and the Groosalugg search for a way to be together without endangering her visions. Meanwhile, Wesley focuses on translating a scroll about Connor and he's soon horrified by what it suggests.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 59,
@@ -716,7 +832,9 @@
    "writer": "Mere Smith",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40234
+   "tv": 40234,
+   "synopsis": "After translating the prophecy, Wesley is terrified. It says, \"The father will kill the son,\" meaning Angel will kill Connor. Meanwhile, Gunn and Fred investigate a vampire nest, while Holtz amps up his plans for vengeance. Wes tries to disprove the prophecy, but all signs seem to point to disaster.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 60,
@@ -728,7 +846,9 @@
    "writer": "David Greenwalt",
    "director": "Terrence O'Hara",
    "runtime": 60,
-   "tv": 40235
+   "tv": 40235,
+   "synopsis": "As Wesley struggles to come to terms with the prophecy, Angel's behavior grows more and more erratic. The crew at Angel Inc. is concerned as Angel's moods swing from giddy to furious with no provocation. While Holtz, Lilah and Shajhan continue to plot vengeance against Angel, Wes takes drastic steps to keep Connor safe.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 61,
@@ -740,7 +860,9 @@
    "writer": "Jeffrey Bell",
    "director": "Turi Meyer",
    "runtime": 60,
-   "tv": 40236
+   "tv": 40236,
+   "synopsis": "With Connor trapped in a hell dimension, Angel is willing to do anything to rescue him... Even make a deal with Wolfram and Hart. Meanwhile, Fred and Gunn search for Wes, who is gravely wounded. As Angel tries to save Connor, he learns some terrible new information about the prophecy.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 62,
@@ -752,7 +874,9 @@
    "writer": "David H. Goodman",
    "director": "David Grossman",
    "runtime": 60,
-   "tv": 40237
+   "tv": 40237,
+   "synopsis": "As Angel grieves for Connor, Cordelia returns to LA and tries to comfort him. Meanwhile, Gunn is falling in love with Fred. But, he has to deal with a mistake that he made back when he was a vampire street fighter and it could ruin their happy future. Wes, abandoned by his friends and banned from the Hyperion, leaves the hospital by himself.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 63,
@@ -764,7 +888,9 @@
    "writer": "David Fury",
    "director": "Marita Grabiak",
    "runtime": 60,
-   "tv": 40238
+   "tv": 40238,
+   "synopsis": "After performing dark magics back in \"Forgiving,\" Angel knew there'd be a price and this is it. The Hyperion is being invaded by little slugs that dehydrate anyone they infect. As Team Angel tries to fight them off and save one of their own, they learn that something called the \"Destroyer\" is on its way.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 64,
@@ -776,7 +902,9 @@
    "writer": "Jeffrey Bell",
    "director": "Tim Minear",
    "runtime": 60,
-   "tv": 40239
+   "tv": 40239,
+   "synopsis": "Angel is stunned as Connor falls through the portal from the hell dimension. His son is now a teenager and, thanks to Holtz, he hates Angel. While Angel tries to get through to Connor, Lilah shows up at Wesley's apartment with an interesting proposition...",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 65,
@@ -788,7 +916,9 @@
    "writer": "Tim Minear",
    "director": "Tim Minear",
    "runtime": 60,
-   "tv": 40240
+   "tv": 40240,
+   "synopsis": "With Holtz back in LA, Angel Inc. is in for some problems. As Angel tries to bond with his son, Holtz reconnects with Justine. The two vampire hunters cook up a plan to turn Connor against Angel forever. Meanwhile, Wesley and Lilah spend more time together and Cordelia and the Groosalugg grow further apart.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 66,
@@ -800,7 +930,9 @@
    "writer": "David Greenwalt",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40241
+   "tv": 40241,
+   "synopsis": "In the season finale, Connor plots revenge against Angel. He blames Angel for Holtz's death and comes up with a plan to make his father pay. Meanwhile, Cordy realizes that she has feelings for Angel and Wes & Lilah make love for the first time.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 67,
@@ -812,7 +944,9 @@
    "writer": "Steven S. DeKnight",
    "director": "Terrence O'Hara",
    "runtime": 60,
-   "tv": 40242
+   "tv": 40242,
+   "synopsis": "Season four begins with Angel stuck at the bottom of the sea. Fred and Gunn search for him, unaware that Connor is the one behind his disappearance. Cordy is now a Higher Power and no one is sure where she went either. It's Wes who begins to piece together what happened to his estranged friends and comes up with a plan to save Angel.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 68,
@@ -824,7 +958,9 @@
    "writer": "Mere Smith",
    "director": "Michael Grossman",
    "runtime": 60,
-   "tv": 40243
+   "tv": 40243,
+   "synopsis": "Angel is desperate to find Cordy, unaware that she's become a Higher Power. Angel also wants to mend fences with Wes, who remains bitter. Still, Wesley points Angel on the track of magical arch thing that can help locate Cordelia. Unfortunately, someone else is about to steal it right out from under them.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 69,
@@ -836,7 +972,9 @@
    "writer": "David Fury",
    "director": "Marita Grabiak",
    "runtime": 60,
-   "tv": 40244
+   "tv": 40244,
+   "synopsis": "Angel, Gunn and Fred head to Las Vegas to see Lorne only to find that he is being forced to steal people's destinies. Once Angel's is stolen, only Cordelia can help. Meanwhile a friend unexpectedly shows up at the hotel.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 70,
@@ -848,7 +986,9 @@
    "writer": "Jeffrey Bell",
    "director": "Skip Schoolnik",
    "runtime": 60,
-   "tv": 40245
+   "tv": 40245,
+   "synopsis": "Cordy returns from being a Higher Power and Team Angel is thrilled to see her. Unfortunately, she has amnesia and can't remember anything about her life or the monsters that she deals with on a daily basis. Meanwhile, Wolfram & Hart learns that she's back among the corporeal and decides to see what she might know about life on the Higher Plane.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 71,
@@ -860,7 +1000,9 @@
    "writer": "Elizabeth Craft & Sarah Fain",
    "director": "Bill L. Norton",
    "runtime": 60,
-   "tv": 40246
+   "tv": 40246,
+   "synopsis": "When Fred writes a physics paper, she's invited to her old college as a guest lecturer. Angel, Gunn and Wes show up to support her as she speaks in front of all her former professors. But when a portal opens up over Fred's head, it becomes clear that something supernatural is happening to her... Again.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 72,
@@ -872,7 +1014,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40247
+   "tv": 40247,
+   "synopsis": "In an attempt to restore Cordelia's memory, Lorne accidentally reverses everyone's memory to making them think they are 17 and on a vampire chase. When they find out Angel is a vampire, everyone sets out to get him. As Cordelia's memory is revived, a demon inside her is awakened.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 73,
@@ -884,7 +1028,9 @@
    "writer": "Steven S. DeKnight",
    "director": "Vern Gillum",
    "runtime": 60,
-   "tv": 40248
+   "tv": 40248,
+   "synopsis": "Plagues of rats, earthquakes and a string of strange events lead Angel and the gang to one realization: the apocalypse has come at last. Meanwhile, Connor and Cordelia encounter The Beast, who has come to Los Angeles on the verge of Armageddon to help bring about the end of the world.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 74,
@@ -896,7 +1042,9 @@
    "writer": "Jeffrey Bell",
    "director": "Skip Schoolnik",
    "runtime": 60,
-   "tv": 40249
+   "tv": 40249,
+   "synopsis": "After The Beast arrives at Wolfram & Hart, Angel and the gang must break in to rescue Connor from another, creepier force. Meanwhile, Wesley comes to an important decision regarding his relationship with Lilah, Cordelia and Connor try to resolve what they've done together, and Fred is torn between trusting Wesley and reconnecting with Gunn.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 75,
@@ -908,7 +1056,9 @@
    "writer": "Mere Smith",
    "director": "Terrence O'Hara",
    "runtime": 60,
-   "tv": 40250
+   "tv": 40250,
+   "synopsis": "The Beast continues its rampage through LA. While Team Angel tries to figure out what its next move might be, Gwen arrives at the Hyperion looking for help. One of her clients has been killed by the Beast and she doesn't know why. As they investigate, Team Angel realizes that the Beast's plan could mean disaster for everyone.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 76,
@@ -920,7 +1070,9 @@
    "writer": "David Fury & Steven S. DeKnight",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40251
+   "tv": 40251,
+   "synopsis": "After realizing that Angelus might have some information on the Beast, Team Angel reluctantly decides to remove Angel's soul. Wes brings in a mystic who can extract Angel's soul and then return it safely to his body after Angelus gives them the information they need. But, as the mystic starts the soul-removing ceremony, it seems like there might be some surprises.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 77,
@@ -932,7 +1084,9 @@
    "writer": "Elizabeth Craft & Sarah Fain",
    "director": "Sean Astin",
    "runtime": 60,
-   "tv": 40252
+   "tv": 40252,
+   "synopsis": "After Team Angel succeeds in removing Angel's soul, they have two new problems to confront. First of all, they have to get Angelus to tell them everything he knows about the Beast. And secondly, they have to keep him from turning Team Angel against each other. As Angelus starts exploiting all of Angel's memories about his friends, though, it becomes clear that he's has a lot more power than it seems.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 78,
@@ -944,7 +1098,9 @@
    "writer": "Jeffrey Bell & Steven S. DeKnight & Mere Smith",
    "director": "Bill L. Norton",
    "runtime": 60,
-   "tv": 40253
+   "tv": 40253,
+   "synopsis": "With Angel's soul stolen from the hotel safe, Team Angel is worried. They have no idea how to get Angel back again before it's too late. When Cordy comes up with a spell that might work, the others agree that it's their best hope. Meanwhile, Lilah shows up at the hotel, looking for some allies in her quest to destroy the Beast.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 79,
@@ -956,7 +1112,9 @@
    "writer": "David Fury",
    "director": "Jefferson Kibbee",
    "runtime": 60,
-   "tv": 40254
+   "tv": 40254,
+   "synopsis": "After releasing Faith from prison, Wesley takes her to Los Angeles hoping she will be able to trap Angelus. Faith finds Angelus and The Beast.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 80,
@@ -968,7 +1126,9 @@
    "writer": "Steven S. DeKnight & Elizabeth Craft & Sarah Fain",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40255
+   "tv": 40255,
+   "synopsis": "Faith & Wesley continue to try and find Angelus. They want to capture him so they return Angel's soul. Meanwhile, Evil Cordy wants to bring Angelus over to her side of the apocalypse. Unfortunately for all of them, Angelus has some plans of his own.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 81,
@@ -980,7 +1140,9 @@
    "writer": "Mere Smith",
    "director": "Terrence O'Hara",
    "runtime": 60,
-   "tv": 40256
+   "tv": 40256,
+   "synopsis": "Fred calls Willow to re-en soul Angel. She encounters unexpected resistance from a mysterious source. Faith's strategy to capture Angelus has an unexpected side affect. She enters Angel's mind and witnesses some of his past.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 82,
@@ -992,7 +1154,9 @@
    "writer": "Jeffrey Bell & Elizabeth Craft & Sarah Fain",
    "director": "Michael Grossman",
    "runtime": 60,
-   "tv": 40257
+   "tv": 40257,
+   "synopsis": "Team Angel is stunned to discover that Cordy is pregnant. She insists that her baby will be a blessing, but its rapid growth is worrying the others and they come up with a plan. Meanwhile, Gwen comes to the Hyperion for help on a case and teams up with Gunn.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 83,
@@ -1004,7 +1168,9 @@
    "writer": "Steven S. DeKnight",
    "director": "Steven S. DeKnight",
    "runtime": 60,
-   "tv": 40258
+   "tv": 40258,
+   "synopsis": "Team Angel finally realizes that Cordelia's body has been taken over by some sort of demon. Before they can get any answers though, Conner arrives and drags Evil Cordy to safety. Frustrated and angry, Angel goes to question Skip, the demon who took Cordy to the Higher Plane. Meanwhile, Evil Cordy tells Conner that the baby must be born... NOW.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 84,
@@ -1016,7 +1182,9 @@
    "writer": "Elizabeth Craft & Sarah Fain",
    "director": "Marita Grabiak",
    "runtime": 60,
-   "tv": 40259
+   "tv": 40259,
+   "synopsis": "When the demon Cordelia gives birth to turns out to be a saintly, beautiful woman, all who lay eyes on her become entranced by her spell. With Cordelia in a coma, Angel and the gang help the new, unnamed prophet create the perfect Utopian L.A. But as every spell is a deception, even the most peaceful and reasonable ideals may conceal the darkest of secrets.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 85,
@@ -1028,7 +1196,9 @@
    "writer": "Jeffrey Bell",
    "director": "Jeffrey Bell",
    "runtime": 60,
-   "tv": 40260
+   "tv": 40260,
+   "synopsis": "Mysteriously free of Jasmine's spell, Fred must take refuge with dubious allies as Angel and the gang hunt her down. Jasmine's powers expand as the citizens of L.A. begin to develop a psychic connection which could potentially pave the way for collective consciousness. Using this new power to find Fred, she hides outside the city, desperately trying to find the cure for Jasmine's \"love\".",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 86,
@@ -1040,7 +1210,9 @@
    "writer": "Ben Edlund",
    "director": "David Straiton",
    "runtime": 60,
-   "tv": 40261
+   "tv": 40261,
+   "synopsis": "Team Angel continues to fight against Jasmine's growing power. After escaping the Hyperion, they find themselves hiding in the sewers and trying to come up with a plan. Meanwhile, Conner continues to serve Jasmine, even after she has Cordy moved to an undisclosed location. When Wes finds out a few of Jasmine's secrets and she closes in on them, Team Angel has to split up so at least one of them will survive.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 87,
@@ -1052,7 +1224,9 @@
    "writer": "David Fury",
    "director": "Jefferson Kibbee",
    "runtime": 60,
-   "tv": 40262
+   "tv": 40262,
+   "synopsis": "Angel arrives in Jasmine's old dimension, looking for a way to break her spell. Back on Earth, Team Angel is locked up in the Hyperion as Jasmine prepares to brainwash the world through a global media event. Conner goes searching for Cordelia.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 88,
@@ -1064,7 +1238,9 @@
    "writer": "Tim Minear",
    "director": "Tim Minear",
    "runtime": 60,
-   "tv": 40263
+   "tv": 40263,
+   "synopsis": "Lilah returns from Hell to offer Angel Inc. the L.A. branch of Wolfram and Hart. They are given the option of going to see what it has to offer, which all of them decide to take. When on their tours, Fred is offered the Science Department. Gunn is taken to the White Room to see who replaced the Girl. Wesley is offered books with infinite knowledge, and Lorne is offered the Entertainment Department. If they accept, Angel would be the head honcho. In the end, Angel will accept, but only under one condition.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 89,
@@ -1076,7 +1252,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40264
+   "tv": 40264,
+   "synopsis": "Angel and the gang adjust to life at Wolfram & Hart, while Angel lets loose the shocking contents of a package from Sunnydale.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 90,
@@ -1088,7 +1266,9 @@
    "writer": "story: David Fury; teleplay: David Fury & Ben Edlund",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40265
+   "tv": 40265,
+   "synopsis": "Team Angel is shocked when Spike appears out of an amulet that someone sent to Angel. Spike was supposed to have died back in Sunnydale, but now he's returned as a ghost. And he's really unhappy about it. Angel has to deal with an evil necromancer and with Spike, who might just be willing to turn on Team Angel if it'll make him corporeal again.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 91,
@@ -1100,7 +1280,9 @@
    "writer": "Sarah Fain & Elizabeth Craft",
    "director": "Marita Grabiak",
    "runtime": 60,
-   "tv": 40266
+   "tv": 40266,
+   "synopsis": "Angel saves a woman from a werewolf attack, but not before the woman was bitten. Now she will become a werewolf. As Team Angel tries to help her cope with her new situation, someone else would like to have Werewolf for dinner.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 92,
@@ -1112,7 +1294,9 @@
    "writer": "Steven S. DeKnight",
    "director": "Steven S. DeKnight",
    "runtime": 60,
-   "tv": 40267
+   "tv": 40267,
+   "synopsis": "Fred faces technical and budgetary setbacks in her project to make Spike corporeal. Meanwhile, Spike is beset by grisly apparitions that only he can see.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 93,
@@ -1124,7 +1308,9 @@
    "writer": "Ben Edlund",
    "director": "Bill L. Norton",
    "runtime": 60,
-   "tv": 40268
+   "tv": 40268,
+   "synopsis": "When Lorne gets his sleep removed to prepare for the firm's Halloween Party, he doesn't realize the consequences. At the party, everyone has to do what he tells them to do, but mystically. In the end, Spike is thinking positively, Gunn is \"marking his territory\", Angel and Eve get a room, and Wes and Fred are drunk. They all have to get Lorne to sleep before...well, watch the episode.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 94,
@@ -1136,7 +1322,9 @@
    "writer": "Jeffrey Bell",
    "director": "Jeffrey Bell",
    "runtime": 60,
-   "tv": 40269
+   "tv": 40269,
+   "synopsis": "It turns out that the Wolfram & Hart mail guy is more than he seems. He and his brothers were once demon fighters. But, when he lost his family in battle, he gave up on being a Champion. When one of his old foes comes to town, though, he has to help Team Angel defeat it.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 95,
@@ -1148,7 +1336,9 @@
    "writer": "Drew Goddard",
    "director": "Jefferson Kibbee",
    "runtime": 60,
-   "tv": 40270
+   "tv": 40270,
+   "synopsis": "Wesley's father comes for a visit. With his father overseeing and critiquing everything he does, his old feelings of insecurity arise. Also, Wolfram and Hart is besieged by robot ninjas.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 96,
@@ -1160,7 +1350,9 @@
    "writer": "David Fury & Steven S. DeKnight",
    "director": "Skip Schoolnik",
    "runtime": 60,
-   "tv": 40271
+   "tv": 40271,
+   "synopsis": "Spike receives a mysterious box of \"flashy\" in the mail and is shocked when it somehow recorporealizes him. He's thrilled to be solid again, but when odd things start happening at Wolfram & Hart, Eve says that they now have a problem. With Spike an un-ghosted Vampire Champion, the Shanshu Prophesy could also apply to him. Spike & Angel have to try and figure out which one of them is destined to become human again.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 97,
@@ -1172,7 +1364,9 @@
    "writer": "Elizabeth Craft & Sarah Fain",
    "director": "Vern Gillum",
    "runtime": 60,
-   "tv": 40272
+   "tv": 40272,
+   "synopsis": "Harmony is having trouble adjusting to working for Angel. The other employees of Wolfram & Hart ignore her and she's feeling depressed about her life. After a night out with Fred, though, Harm's troubles are about to get a lot more serious.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 98,
@@ -1184,7 +1378,9 @@
    "writer": "Brent Fletcher",
    "director": "David Boreanaz",
    "runtime": 60,
-   "tv": 40273
+   "tv": 40273,
+   "synopsis": "Lindsey and Eve continue to plot against Team Angel. Lindsey approaches Spike, telling him that the Powers That Be have selected Spike to be the new Champion now that Angel is working for Wolfram & Hart. Meanwhile, Angel is caught in a series of hallucinations and can't wake up.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 99,
@@ -1196,7 +1392,9 @@
    "writer": "Steven S. DeKnight & Drew Goddard",
    "director": "Jefferson Kibbee",
    "runtime": 60,
-   "tv": 40274
+   "tv": 40274,
+   "synopsis": "A psychotic vampire slayer has escaped from her asylum, and is now on the loose in Los Angeles. Angel and Spike are on the hunt for her, before she does more damage. Once she is found, looking for pieces of her past, she believes that Spike was the man who drove her towards insanity, and wants to seek revenge.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 100,
@@ -1208,7 +1406,9 @@
    "writer": "David Fury",
    "director": "David Fury",
    "runtime": 60,
-   "tv": 40275
+   "tv": 40275,
+   "synopsis": "Cordelia awakens from her magically induced coma and returns to help Angel fight an old enemy who has reappeared even more powerful than ever.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 101,
@@ -1220,7 +1420,9 @@
    "writer": "Drew Goddard & Steven S. DeKnight",
    "director": "Terrence O'Hara",
    "runtime": 60,
-   "tv": 40276
+   "tv": 40276,
+   "synopsis": "Angel's past comes to haunt him. An ally from World War II takes Fred, Gunn, and Wes hostage while seeking Angel. This is the only vampire Angel sired after he got his soul back. Angel relives the past and must determine his future.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 102,
@@ -1232,7 +1434,9 @@
    "writer": "story: Joss Whedon & Ben Edlund; teleplay: Ben Edlund",
    "director": "Ben Edlund",
    "runtime": 60,
-   "tv": 40277
+   "tv": 40277,
+   "synopsis": "Angel and the gang set out to foil an evil puppet show that is sucking the brain power of all the children who watch. During their fight, Angel is turned into a puppet himself and must rely upon his friends in order to reverse the spell which holds him at one foot tall.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 103,
@@ -1244,7 +1448,9 @@
    "writer": "Joss Whedon",
    "director": "Joss Whedon",
    "runtime": 60,
-   "tv": 40278
+   "tv": 40278,
+   "synopsis": "When an ancient sarcophagus arrives in the laboratory at Wolfram & Hart, Fred opens a small compartment and is infected by an ancient disease that slowly begins to kill her. As Angel and Spike travel across the world in order to help her, Wesley slowly begins to realize that there may be no stopping this disease.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 104,
@@ -1256,7 +1462,9 @@
    "writer": "Steven S. DeKnight",
    "director": "Steven S. DeKnight",
    "runtime": 60,
-   "tv": 40279
+   "tv": 40279,
+   "synopsis": "As Angel and the gang try desperately to bring Fred back, Wesley begins to understand that the ancient demon Illyria, now fused with Fred's body, is here to stay. Exhausting all options for saving Fred, the gang switches gears to stop Illyria and her plan for global domination.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 105,
@@ -1268,7 +1476,9 @@
    "writer": "Elizabeth Craft & Sarah Fain",
    "director": "Skip Schoolnik",
    "runtime": 60,
-   "tv": 40280
+   "tv": 40280,
+   "synopsis": "Angel, Spike and Gunn travel to a surprisingly unusual hell dimension to free Lindsey and find out what he knows of the Senior Partners' ultimate plans. With Illyria's army defunct and her plans averted, the gang accepts her as a dubious ally. Wesley, volunteering to be her guide and mentor, falls slowly into depression and self-destruction. Meanwhile, the Senior Partners send a new, unstoppable force, a new liaison and businessman, named Marcus Hamilton, to find Eve, and Gunn makes an important decision in an attempt to protect his friends... and save his soul.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 106,
@@ -1280,7 +1490,9 @@
    "writer": "Drew Goddard",
    "director": "Terrence O'Hara",
    "runtime": 60,
-   "tv": 40281
+   "tv": 40281,
+   "synopsis": "Parents bring their son to Wolfram and Hart to try to make sense of their son's superhuman abilities. Team Angel wants their assistance, but Angel refuses, because it's his son Connor. A demon is after Connor, but without his memories of his old life, he doesn't have much of a chance against the demon. True memories are revealed for Connor and a member of Team Angel.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 107,
@@ -1292,7 +1504,9 @@
    "writer": "Ben Edlund",
    "director": "Vern Gillum",
    "runtime": 60,
-   "tv": 40282
+   "tv": 40282,
+   "synopsis": "Illyria begins acting more strangely than usual. After she rescues Gunn from the suburban hell dimension, she begins displaying more power. After a hint from Hamilton, Wesley discovers that Fred's body is insufficient to contain Illyria's power, and she is about to explode. Meanwhile, Angel discovers that she is unintentionally leapfrogging through time, and uses it as possibly the only way to stop her.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 108,
@@ -1304,7 +1518,9 @@
    "writer": "Steven S. DeKnight & Drew Goddard",
    "director": "David Greenwalt",
    "runtime": 60,
-   "tv": 40283
+   "tv": 40283,
+   "synopsis": "Angel and Spike's mission to help resurrect a demon gang leader in Italy is made more complicated when they learn that their former love, Buffy, might be in danger. Meanwhile, when the Burkles make a surprise visit to Wolfram & Hart, Illyria solves the problem by showing Wesley a frightening talent- a talent that challenges his own moral standing.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 109,
@@ -1316,7 +1532,9 @@
    "writer": "David Fury",
    "director": "James A. Contner",
    "runtime": 60,
-   "tv": 40284
+   "tv": 40284,
+   "synopsis": "The Team have reason to believe that Angel has been utterly corrupted with power when they find evidence that he has joined the Circle of the Black Thorn, the most evil of secret societies. Wesley, Gunn, Spike, and even Illyria discover some surprises when they urge Angel to side with the forces of Good again.",
+   "synopsisSource": "tvmaze"
   },
   {
    "n": 110,
@@ -1328,7 +1546,9 @@
    "writer": "Jeffrey Bell & Joss Whedon",
    "director": "Jeffrey Bell",
    "runtime": 60,
-   "tv": 40285
+   "tv": 40285,
+   "synopsis": "In the series finale, Angel reveals that his questionable moral behavior has been part of a bigger plan: to destroy The Circle of the Black Thorn and show the Senior Partners that the power of good can still make a difference. Wesley struggles with helping Illyria adapt to the world, scolding her for her attempts to take on Fred's form. As Gunn continues his quest of self-discovery, Lorne becomes more aware of the lack of happiness in the world. Harmony attempts to seduce Marcus Hamilton for information, Lindsey makes an important decision regarding his alliance, and Eve continues to deal with being mortal. As Spike comes closer to understanding the nature of heroism, Angel pays a visit to the one person he truly loves. On Angel's bidding, the gang goes out and spends each day as if it were their last...",
+   "synopsisSource": "tvmaze"
   }
  ]
 }
