@@ -40,7 +40,7 @@ Run only some suites by name, for example `node tests/run.mjs ghibli simpsons`, 
 | `scroll.test.mjs` | Deep links and "Show in list" land centred on long lists (off-screen seasons skip layout) |
 | `season-button.test.mjs` | Per-season "Mark all watched" / "Unmark all", including inside a holiday filter |
 | `ghibli.test.mjs` | Film collection: Director chips, film wording, decade groups, tags, home counts |
-| `simpsons.test.cjs` | 820 episodes, holiday chips (Treehouse of Horror), season filter, offline cache |
+| `simpsons.test.cjs` | 824 episodes, holiday chips (Treehouse of Horror), season filter, offline cache |
 | `synopses.test.mjs` | "What's it about?" collapsed by default, credits, Disney+ and film synopses, offline |
 | `backup.test.cjs` | Backup file, sync link and QR round trips, merge and replace, bad input, size limits |
 | `halloweenies.test.cjs` | Sheet-backed list with a stubbed sheet (`fixtures/halloweenies.csv`): live, down, renamed, cut, blank, edited |
@@ -51,7 +51,7 @@ Run only some suites by name, for example `node tests/run.mjs ghibli simpsons`, 
 ## Keeping them current
 
 - The cache name is read from `sw.js`, so bumping `CACHE` needs no test change.
-- Some checks assert real totals: 6 shows, 1,387 episodes, 102 films, 820 Simpsons episodes, holiday
+- Some checks assert real totals: 6 shows, 1,391 episodes, 102 films, 824 Simpsons episodes, holiday
   counts. Adding a show or episodes means updating those numbers, mostly in `main.test.mjs` and
   `ghibli.test.mjs`.
 - Long lists skip layout for off-screen sections, so Playwright can't jump to a far-down row by itself in

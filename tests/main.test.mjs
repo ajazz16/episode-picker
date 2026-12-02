@@ -23,7 +23,7 @@ for (const bt of [chromium, webkit]) {
 
   // home
   ok(await p.locator('.show-card').count() === 6, 'home shows 6 built-in shows');
-  ok((await p.textContent('#barTitle')) === 'Episode Picker' && (await p.textContent('#barSub')).includes('1387'), 'top bar title and 1387 episodes');
+  ok((await p.textContent('#barTitle')) === 'Episode Picker' && (await p.textContent('#barSub')).includes('1391'), 'top bar title and 1391 episodes');
   ok(await p.locator('#showChips [role=radio]').count() === 7, 'pick-from options: All shows + 6 shows');
   ok(await p.getAttribute('#showChips [data-slug=all]', 'aria-checked') === 'true', 'All shows is the default');
   ok((await p.textContent('.show-card >> nth=0')).includes('3 watched'), 'old watched marks migrated (3)');
