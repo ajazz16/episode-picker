@@ -7,7 +7,7 @@
  "color": "#b4501c",
  "count": 77,
  "source": "the Halloweenies master list (Google Sheet)",
- "sheet": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSUjL9015owEOpJLRfa9H5RmxA2ImLMcmiTFg_Un0oaw_kYaPAjjf4De7fCEa36vOuVgRLvIGEkJm3p/pub?gid=0&single=true&output=csv",
+ "sheet": "https://docs.google.com/spreadsheets/d/e/2PACX-1vSDtuTnBK8vQozH5DMkpX_GEJ1FGtobP9SQxWinq22qOg6eX0oRdasNPvTrTnsss8XxivxMbcF4ve8K/pub?gid=0&single=true&output=csv",
  "filters": [
   "night",
   "rating",
