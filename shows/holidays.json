@@ -1,5 +1,5 @@
 {
- "_about": "Holiday episodes. Each one is confirmed by at least two independent sources. Bob's Burgers: the Bob's Burgers Wiki holiday categories, TVmaze episode summaries, Wikipedia (episode summaries and its list of Halloween television specials), and published Halloween episode rankings (BuzzFeed, Popheist). The Simpsons: the Simpsons Wiki (simpsons.fandom.com) and Wikisimpsons (simpsonswiki.com) holiday categories and pages, TVmaze episode summaries, and Wikipedia (episode articles and its Simpsons Christmas episodes navbox). A holiday seen only in a couch gag, billboard or blackboard joke doesn't count. The Simpsons uses 'treehouse' (Treehouse of Horror) in place of 'halloween'; it also holds the Halloween of Horror episode and the 'Treehouse of Horror Presents' specials.",
+ "_about": "Holiday episodes. Each one is confirmed by at least two independent sources. Bob's Burgers: the Bob's Burgers Wiki holiday categories, TVmaze episode summaries, Wikipedia (episode summaries and its list of Halloween television specials), and published Halloween episode rankings (BuzzFeed, Popheist). The Simpsons: the Simpsons Wiki (simpsons.fandom.com) and Wikisimpsons (simpsonswiki.com) holiday categories and pages, TVmaze episode summaries, and Wikipedia (episode articles and its Simpsons Christmas episodes navbox). Disney+ exclusives are checked the same way. A holiday seen only in a couch gag, billboard or blackboard joke doesn't count. The Simpsons uses 'treehouse' (Treehouse of Horror) in place of 'halloween'; it also holds the Halloween of Horror episode and the 'Treehouse of Horror Presents' specials.",
  "bobs-burgers": [
   {
    "id": "valentines",
@@ -144,6 +144,13 @@
    ]
   },
   {
+   "id": "earth-day",
+   "name": "Earth Day",
+   "eps": [
+    "36x22"
+   ]
+  },
+  {
    "id": "whacking-day",
    "name": "Whacking Day",
    "eps": [
@@ -248,7 +255,9 @@
     "31x10",
     "31x22",
     "32x10",
-    "32x16"
+    "32x16",
+    "36x19",
+    "36x20"
    ]
   }
  ]

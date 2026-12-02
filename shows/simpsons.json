@@ -5,7 +5,7 @@
  "network": "FOX",
  "tvmaze": 83,
  "color": "#1e6fb8",
- "count": 812,
+ "count": 820,
  "seasons": 38,
  "source": "TVmaze, cross-checked with Wikipedia",
  "updated": "2026-12-02",
@@ -9335,7 +9335,7 @@
    "tv": 3069051
   },
   {
-   "n": 778,
+   "n": 780,
    "s": 36,
    "e": 10,
    "title": "The Man Who Flew Too Much",
@@ -9347,7 +9347,7 @@
    "tv": 3081324
   },
   {
-   "n": 779,
+   "n": 781,
    "s": 36,
    "e": 11,
    "title": "Bottle Episode",
@@ -9359,7 +9359,7 @@
    "tv": 3083112
   },
   {
-   "n": 780,
+   "n": 783,
    "s": 36,
    "e": 12,
    "title": "The Flandshees of Innersimpson",
@@ -9371,7 +9371,7 @@
    "tv": 3117923
   },
   {
-   "n": 781,
+   "n": 784,
    "s": 36,
    "e": 13,
    "title": "The Last Man Expanding",
@@ -9383,7 +9383,7 @@
    "tv": 3185196
   },
   {
-   "n": 782,
+   "n": 785,
    "s": 36,
    "e": 14,
    "title": "P.S. I Hate You",
@@ -9395,7 +9395,7 @@
    "tv": 3190923
   },
   {
-   "n": 783,
+   "n": 787,
    "s": 36,
    "e": 15,
    "title": "Abe League of Their Moe",
@@ -9407,7 +9407,7 @@
    "tv": 3205839
   },
   {
-   "n": 784,
+   "n": 788,
    "s": 36,
    "e": 16,
    "title": "Stew Lies",
@@ -9419,7 +9419,7 @@
    "tv": 3213481
   },
   {
-   "n": 785,
+   "n": 789,
    "s": 36,
    "e": 17,
    "title": "Full Heart, Empty Pool",
@@ -9431,7 +9431,7 @@
    "tv": 3216181
   },
   {
-   "n": 786,
+   "n": 790,
    "s": 36,
    "e": 18,
    "title": "Estranger Things",
@@ -9443,7 +9443,59 @@
    "tv": 3216182
   },
   {
-   "n": 787,
+   "n": 778,
+   "s": 36,
+   "e": 19,
+   "title": "O C'mon All Ye Faithful, Part 1",
+   "alt": "",
+   "airdate": "2024-12-17",
+   "writer": "Carolyn Omine",
+   "director": "Debbie Bruce Mahan",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 779,
+   "s": 36,
+   "e": 20,
+   "title": "O C'mon All Ye Faithful, Part 2",
+   "alt": "",
+   "airdate": "2024-12-17",
+   "writer": "Carolyn Omine",
+   "director": "Matthew Faughnan",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 782,
+   "s": 36,
+   "e": 21,
+   "title": "The Past and the Furious",
+   "alt": "",
+   "airdate": "2025-02-12",
+   "writer": "Rob LaZebnik",
+   "director": "Mike Frank Polcino",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 786,
+   "s": 36,
+   "e": 22,
+   "title": "Yellow Planet",
+   "alt": "",
+   "airdate": "2025-04-22",
+   "writer": "J. Stewart Burns",
+   "director": "Timothy Bailey",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 791,
    "s": 37,
    "e": 1,
    "title": "Thrifty Ways to Thieve Your Mother",
@@ -9455,7 +9507,7 @@
    "tv": 3316822
   },
   {
-   "n": 788,
+   "n": 792,
    "s": 37,
    "e": 2,
    "title": "Keep Chalm and Gary On",
@@ -9467,7 +9519,7 @@
    "tv": 3367720
   },
   {
-   "n": 789,
+   "n": 793,
    "s": 37,
    "e": 3,
    "title": "Treehouse of Horror XXXVI",
@@ -9479,7 +9531,7 @@
    "tv": 3378086
   },
   {
-   "n": 790,
+   "n": 794,
    "s": 37,
    "e": 4,
    "title": "Men Behaving Manly",
@@ -9491,7 +9543,7 @@
    "tv": 3390063
   },
   {
-   "n": 791,
+   "n": 795,
    "s": 37,
    "e": 5,
    "title": "Bad Boys... for Life?",
@@ -9503,7 +9555,7 @@
    "tv": 3394757
   },
   {
-   "n": 792,
+   "n": 796,
    "s": 37,
    "e": 6,
    "title": "Bart 'N' Frink",
@@ -9515,7 +9567,7 @@
    "tv": 3400731
   },
   {
-   "n": 793,
+   "n": 797,
    "s": 37,
    "e": 7,
    "title": "Sashes to Sashes",
@@ -9527,7 +9579,7 @@
    "tv": 3402062
   },
   {
-   "n": 794,
+   "n": 798,
    "s": 37,
    "e": 8,
    "title": "The Day of the Jack-up",
@@ -9539,7 +9591,7 @@
    "tv": 3427594
   },
   {
-   "n": 795,
+   "n": 799,
    "s": 37,
    "e": 9,
    "title": "Aunt Misbehavin'",
@@ -9551,7 +9603,7 @@
    "tv": 3435129
   },
   {
-   "n": 796,
+   "n": 800,
    "s": 37,
    "e": 10,
    "title": "Guess Who's Coming to Skinner",
@@ -9563,7 +9615,7 @@
    "tv": 3441548
   },
   {
-   "n": 797,
+   "n": 801,
    "s": 37,
    "e": 11,
    "title": "Parahormonal Activity",
@@ -9575,7 +9627,7 @@
    "tv": 3448498
   },
   {
-   "n": 798,
+   "n": 802,
    "s": 37,
    "e": 12,
    "title": "¡The Fall Guy-Yi-Yi!",
@@ -9587,7 +9639,7 @@
    "tv": 3468863
   },
   {
-   "n": 799,
+   "n": 803,
    "s": 37,
    "e": 13,
    "title": "Seperance",
@@ -9599,7 +9651,7 @@
    "tv": 3470042
   },
   {
-   "n": 800,
+   "n": 804,
    "s": 37,
    "e": 14,
    "title": "Irrational Treasure",
@@ -9611,7 +9663,7 @@
    "tv": 3513517
   },
   {
-   "n": 801,
+   "n": 805,
    "s": 37,
    "e": 15,
    "title": "Homer? A Cracker Bro?",
@@ -9623,7 +9675,59 @@
    "tv": 3534559
   },
   {
-   "n": 802,
+   "n": 806,
+   "s": 37,
+   "e": 16,
+   "title": "Extreme Makeover: Homer Edition, Part 1",
+   "alt": "",
+   "airdate": "2026-06-17",
+   "writer": "Michael Price",
+   "director": "Matthew Nastuk",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 807,
+   "s": 37,
+   "e": 17,
+   "title": "Extreme Makeover: Homer Edition, Part 2",
+   "alt": "",
+   "airdate": "2026-06-17",
+   "writer": "Nick Dahan",
+   "director": "Timothy Bailey",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 808,
+   "s": 37,
+   "e": 18,
+   "title": "Simpsley",
+   "alt": "",
+   "airdate": "2026-07-03",
+   "writer": "Cesar Mazariegos",
+   "director": "Debbie Bruce Mahan",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 809,
+   "s": 37,
+   "e": 19,
+   "title": "Yellow Mirror",
+   "alt": "",
+   "airdate": "2026-08-26",
+   "writer": "Carolyn Omine & Kai Omine",
+   "director": "Matthew Faughnan",
+   "runtime": null,
+   "tv": null,
+   "via": "Disney+"
+  },
+  {
+   "n": 810,
    "s": 38,
    "e": 1,
    "title": "The Children's Book Job",
@@ -9635,7 +9739,7 @@
    "tv": 3673808
   },
   {
-   "n": 803,
+   "n": 811,
    "s": 38,
    "e": 2,
    "title": "Diary of a Chimpy Kid",
@@ -9647,7 +9751,7 @@
    "tv": 3765220
   },
   {
-   "n": 804,
+   "n": 812,
    "s": 38,
    "e": 3,
    "title": "Treehouse of Horror Presents: The Revengening",
@@ -9659,7 +9763,7 @@
    "tv": 3773294
   },
   {
-   "n": 805,
+   "n": 813,
    "s": 38,
    "e": 4,
    "title": "Treehouse of Horror XXXVII",
@@ -9671,7 +9775,7 @@
    "tv": 3773293
   },
   {
-   "n": 806,
+   "n": 814,
    "s": 38,
    "e": 5,
    "title": "Testing 1-2-3",
@@ -9683,7 +9787,7 @@
    "tv": 3773295
   },
   {
-   "n": 807,
+   "n": 815,
    "s": 38,
    "e": 6,
    "title": "The Kosmic Kruiser",
@@ -9695,7 +9799,7 @@
    "tv": 3792161
   },
   {
-   "n": 808,
+   "n": 816,
    "s": 38,
    "e": 7,
    "title": "Dream Scenari-Moe",
@@ -9707,7 +9811,7 @@
    "tv": 3792162
   },
   {
-   "n": 809,
+   "n": 817,
    "s": 38,
    "e": 8,
    "title": "Curb Your Expectations",
@@ -9719,7 +9823,7 @@
    "tv": 3803533
   },
   {
-   "n": 810,
+   "n": 818,
    "s": 38,
    "e": 9,
    "title": "Jersey Score",
@@ -9731,7 +9835,7 @@
    "tv": 3809543
   },
   {
-   "n": 811,
+   "n": 819,
    "s": 38,
    "e": 10,
    "title": "Don't Marge with Texas",
@@ -9743,7 +9847,7 @@
    "tv": 3809544
   },
   {
-   "n": 812,
+   "n": 820,
    "s": 38,
    "e": 11,
    "title": "Bog",

@@ -3,11 +3,17 @@
 
 Usage:
   python3 tools/build_show.py "Buffy the Vampire Slayer" [--wiki "Buffy the Vampire Slayer season {n}"] [--slug buffy]
+  python3 tools/build_show.py "The Simpsons" --wiki "The Simpsons season {n}" --slug simpsons --extras "Disney+"
 
 Episode list, numbering and air dates come from TVmaze. When --wiki is given, each
 season page on Wikipedia is read for writer/director credits and its titles and air
 dates are cross-checked against TVmaze. Wikipedia's title wins when the two differ,
 and TVmaze's spelling is kept as "alt" so search finds both.
+
+--extras LABEL also takes the episodes Wikipedia lists in a season without an episode
+number (The Simpsons' Disney+ exclusives, which TVmaze doesn't have). They go after that
+season's broadcast episodes in release order, carry "via": LABEL, and every episode's
+overall number ("n") follows Wikipedia's, which counts them.
 
 Writes shows/<slug>.json and adds or updates the entry in shows/index.json.
 Plot summaries are never copied from either source.
@@ -73,8 +79,9 @@ def wiki_season(title):
     return data['parse']['wikitext']
 
 
-def parse_wiki(text, season):
-    """Return {(season, episode): {title, writer, director, airdate}} from Episode list templates."""
+def parse_wiki(text, season, extras=None):
+    """Return {(season, episode): {title, writer, director, airdate, overall}} from Episode list
+    templates. Rows without an episode number in the season are appended to `extras` if given."""
     out = {}
     starts = [m.start() for m in re.finditer(r'\{\{(?:#invoke:)?Episode list', text)]
     starts.append(len(text))
@@ -87,6 +94,18 @@ def parse_wiki(text, season):
         date = '%s-%02d-%02d' % (dates[0][0], int(dates[0][1]), int(dates[0][2])) if dates else ''
         parts = int(clean(f.get('NumParts', '1')) or 1)
         title = clean(f.get('Title', ''))
+        num = lambda k: int(v) if (v := clean(f.get(k, ''))).isdigit() else None
+        if not clean(f.get('EpisodeNumber2', '')).isdigit() and not clean(f.get('EpisodeNumber2_1', '')).isdigit():
+            if extras is not None and title:
+                for p in range(1, parts + 1):
+                    sfx = '' if parts == 1 else f'_{p}'
+                    extras.append({
+                        'season': season, 'title': title if parts == 1 else f'{title}, Part {p}',
+                        'writer': clean(f.get('WrittenBy' + sfx, f.get('WrittenBy', ''))),
+                        'director': clean(f.get('DirectedBy' + sfx, f.get('DirectedBy', ''))),
+                        'airdate': date, 'overall': num('EpisodeNumber' + sfx),
+                    })
+            continue
         if parts > 1 and 'EpisodeNumber2_1' not in f:
             # Anthology episode (Treehouse of Horror): one episode whose parts are segments,
             # each with its own writer and director. Join the segment credits.
@@ -95,7 +114,8 @@ def parse_wiki(text, season):
                 joined = lambda k: ', '.join(dict.fromkeys(
                     x for x in (clean(f.get(f'{k}_{p}', '')) for p in range(1, parts + 1)) if x)) or clean(f.get(k, ''))
                 out[(season, int(ep))] = {'title': title, 'writer': joined('WrittenBy'),
-                                          'director': joined('DirectedBy'), 'airdate': date}
+                                          'director': joined('DirectedBy'), 'airdate': date,
+                                          'overall': num('EpisodeNumber')}
             continue
         for p in range(1, parts + 1):
             sfx = '' if parts == 1 else f'_{p}'
@@ -107,7 +127,7 @@ def parse_wiki(text, season):
                 'title': t,
                 'writer': clean(f.get('WrittenBy' + sfx, f.get('WrittenBy', ''))),
                 'director': clean(f.get('DirectedBy' + sfx, f.get('DirectedBy', ''))),
-                'airdate': date,
+                'airdate': date, 'overall': num('EpisodeNumber' + sfx),
             }
     return out
 
@@ -118,6 +138,7 @@ def main():
     ap.add_argument('--wiki', help='Wikipedia season page pattern with {n}')
     ap.add_argument('--slug')
     ap.add_argument('--color', help='accent color for the show card, e.g. #7a1f3d')
+    ap.add_argument('--extras', metavar='LABEL', help='also add Wikipedia-only episodes without a season number, e.g. "Disney+"')
     a = ap.parse_args()
 
     show = get_json('https://api.tvmaze.com/singlesearch/shows?embed=episodes&q=' + urllib.parse.quote(a.query))
@@ -125,7 +146,7 @@ def main():
     seasons = sorted({e['season'] for e in tv})
     print(f"TVmaze: {show['name']} ({show.get('premiered')} to {show.get('ended')}), {len(tv)} episodes, seasons {seasons}")
 
-    wiki = {}
+    wiki, extras = {}, []
     if a.wiki:
         for n in seasons:
             time.sleep(3)
@@ -133,8 +154,10 @@ def main():
             if text is None:
                 print(f'  Wikipedia: no page for season {n}')
                 continue
-            got = parse_wiki(text, n)
-            print(f'  Wikipedia season {n}: {len(got)} episodes')
+            before = len(extras)
+            got = parse_wiki(text, n, extras if a.extras else None)
+            print(f'  Wikipedia season {n}: {len(got)} episodes'
+                  + (f' + {len(extras) - before} {a.extras}' if len(extras) > before else ''))
             wiki.update(got)
 
     eps, issues = [], []
@@ -158,6 +181,30 @@ def main():
             'writer': (w or {}).get('writer', ''), 'director': (w or {}).get('director', ''),
             'runtime': e.get('runtime'), 'tv': e['id'],
         })
+    for s in sorted({x['season'] for x in extras}):
+        last = max(e['e'] for e in eps if e['s'] == s)
+        for j, x in enumerate(sorted((x for x in extras if x['season'] == s), key=lambda x: (x['airdate'], x['overall'] or 0)), 1):
+            eps.append({
+                'n': 0, 's': s, 'e': last + j, 'title': x['title'], 'alt': '', 'airdate': x['airdate'],
+                'writer': x['writer'], 'director': x['director'], 'runtime': None, 'tv': None,
+                'via': a.extras, '_overall': x['overall'],
+            })
+            print(f'  added {a.extras}: S{s}E{last + j} {x["title"]} ({x["airdate"]}, #{x["overall"]})')
+    if extras:
+        eps.sort(key=lambda e: (e['s'], e['e']))
+        prev = 0
+        for e in eps:  # Wikipedia's overall number when it has one, else the next number up
+            if e.get('via'):
+                o = e.pop('_overall', None)
+            else:
+                o = (wiki.get((e['s'], e['e'])) or {}).get('overall')
+                if o and o != e['n']:
+                    issues.append(f'overall number S{e["s"]}E{e["e"]}: wiki #{o} / running count #{e["n"]}')
+            e['n'] = o or prev + 1
+            prev = max(prev, e['n'])
+        dupes = sorted({e['n'] for e in eps if sum(1 for x in eps if x['n'] == e['n']) > 1})
+        if dupes:
+            issues.append(f'overall numbers used twice: {dupes}')
     extra = sorted(set(wiki) - {(e['season'], e['number']) for e in tv})
     for k in extra:
         issues.append(f'only on Wikipedia: S{k[0]}E{k[1]} {wiki[k]["title"]}')

@@ -27,7 +27,7 @@ It pulls the episode list from TVmaze, reads writer and director credits from Wi
 | Bob's Burgers | 313 (S1 to S16) | |
 | Buffy the Vampire Slayer | 144 (S1 to S7) | Air dates follow Wikipedia where TVmaze differs ("Earshot", "Teacher's Pet") |
 | Angel | 110 (S1 to S5) | |
-| The Simpsons | 812 (S1 to S38) | Holiday chips, with "Treehouse of Horror" standing in for Halloween. Disney+ exclusive episodes aren't on TVmaze, so they aren't listed |
+| The Simpsons | 820 (S1 to S38) | Holiday chips, with "Treehouse of Horror" standing in for Halloween. Includes the 8 Disney+ exclusives (built with `--extras "Disney+"`, since TVmaze doesn't have them): they sit after each season's broadcast episodes (S36E19 to E22, S37E16 to E19) with a Disney+ label, and the # numbers follow Wikipedia |
 
 ## Films
 

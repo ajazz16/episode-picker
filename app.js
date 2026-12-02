@@ -180,7 +180,7 @@
     ].filter(Boolean).join('<br>');
     $('[data-meta]', t).innerHTML = e.id
       ? `${credits}<br>${e.tag === 'TV film' ? 'First aired' : 'Released in Japan'} ${esc(fmtDate(e.airdate))}`
-      : `${aired(e) ? 'Aired' : 'Airs'} ${esc(fmtDate(e.airdate))}${credits ? '<br>' + credits : ''}`;
+      : `${e.via ? `Released on ${esc(e.via)}` : aired(e) ? 'Aired' : 'Airs'} ${esc(fmtDate(e.airdate))}${credits ? '<br>' + credits : ''}`;
     const links = [];
     if (e.link) links.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">What's it about?</a>`);
     else if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
@@ -687,7 +687,7 @@
     // search + list
     const xoText = e => xoversFor(slug, e).map(x => x.group.tier === 'crossover' ? 'crossover ' + x.group.title : 'guest ' + x.group.note).join(' ');
     const holText = e => holidayOf(slug, e).map(h => 'holiday ' + h.name).join(' ');
-    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), e.tag, xoText(e), holText(e)].join(' | ')) }));
+    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), e.tag, xoText(e), holText(e), e.via].join(' | ')) }));
     const matches = q => {
       const hol = activeHoliday(slug);
       const res = matchQuery(q);
@@ -732,7 +732,8 @@
     }).join('');
     const holLine = e => {
       const hs = holidayOf(slug, e);
-      return hs.length ? `<span class="sub">${hs.map(h => `<span class="badge hol" data-hol="${esc(h.id)}">${esc(h.name)}</span>`).join(' ')}</span>` : '';
+      const tags = (e.via ? [`<span class="badge via">${esc(e.via)}</span>`] : []).concat(hs.map(h => `<span class="badge hol" data-hol="${esc(h.id)}">${esc(h.name)}</span>`));
+      return tags.length ? `<span class="sub">${tags.join(' ')}</span>` : '';
     };
     const renderList = () => {
       const q = $('#search').value;
