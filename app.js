@@ -5,8 +5,11 @@
   // ---------- small helpers ----------
   const $ = (sel, root = document) => root.querySelector(sel);
   const pad = n => String(n).padStart(2, '0');
-  const code = e => `S${pad(e.s)}E${pad(e.e)}`;
-  const epKey = e => `${e.s}x${e.e}`;
+  // Films (shows with kind "films") have no seasons: they show their year and are keyed by a stable id.
+  const code = e => e.id ? String(e.year) : `S${pad(e.s)}E${pad(e.e)}`;
+  const epKey = e => e.id || `${e.s}x${e.e}`;
+  const isFilms = s => !!s && s.kind === 'films';
+  const unit = (s, n) => isFilms(s) ? (n === 1 ? 'film' : 'films') : (n === 1 ? 'episode' : 'episodes');
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const norm = s => String(s ?? '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   const localToday = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -168,15 +171,19 @@
     t.classList.remove('empty', 'spinning', 'landed');
     const sn = $('[data-show]', t);
     sn.hidden = !withShow; sn.textContent = withShow ? show.name : '';
-    $('[data-code]', t).textContent = `Season ${e.s} · Episode ${e.e}${e.n ? ' · #' + e.n : ''}`;
+    $('[data-code]', t).textContent = e.id ? `${e.year}${e.runtime ? ' · ' + e.runtime + ' min' : ''}${e.tag ? ' · ' + e.tag : ''}`
+      : `Season ${e.s} · Episode ${e.e}${e.n ? ' · #' + e.n : ''}`;
     $('[data-title]', t).textContent = e.title;
     const credits = [
       e.writer ? `Written by <b>${esc(e.writer)}</b>` : '',
       e.director ? `Directed by <b>${esc(e.director)}</b>` : '',
     ].filter(Boolean).join('<br>');
-    $('[data-meta]', t).innerHTML = `${aired(e) ? 'Aired' : 'Airs'} ${esc(fmtDate(e.airdate))}${credits ? '<br>' + credits : ''}`;
+    $('[data-meta]', t).innerHTML = e.id
+      ? `${credits}<br>${e.tag === 'TV film' ? 'First aired' : 'Released in Japan'} ${esc(fmtDate(e.airdate))}`
+      : `${aired(e) ? 'Aired' : 'Airs'} ${esc(fmtDate(e.airdate))}${credits ? '<br>' + credits : ''}`;
     const links = [];
-    if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
+    if (e.link) links.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">What's it about?</a>`);
+    else if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
     if (withShow) links.push(`<a href="#/show/${encodeURIComponent(show.slug)}">Open ${esc(show.name)}</a>`);
     $('[data-links]', t).innerHTML = links.join('') + xoverHTML(show.slug, e);
     fillRefTitles(t);
@@ -213,8 +220,9 @@
     const hol = activeHoliday(show.slug);
     const only = hol ? new Set(hol.eps) : null;
     const seasons = !hol && st.seasons ? new Set(st.seasons) : null;
+    const dir = isFilms(show) ? st.director : null; // films narrow by director instead of season
     const watched = new Set(st.watched);
-    return show.episodes.filter(e => aired(e) && (!only || only.has(epKey(e))) && (!seasons || seasons.has(e.s)) && !(st.skipWatched && watched.has(epKey(e))));
+    return show.episodes.filter(e => aired(e) && (!only || only.has(epKey(e))) && (!seasons || seasons.has(e.s)) && (!dir || e.director === dir) && !(st.skipWatched && watched.has(epKey(e))));
   }
 
   // ---------- views ----------
@@ -225,7 +233,7 @@
     cleanup(); cleanup = () => {};
     clearTimeout(spinTimer); spinTimer = null;
     const h = location.hash.replace(/^#/, '') || '/';
-    const m = h.match(/^\/show\/([^/?]+)(?:\/(\d+x\d+))?/);
+    const m = h.match(/^\/show\/([^/?]+)(?:\/(\d+x\d+|[a-z0-9-]+))?/);
     const o = h.match(/^\/order\/([^/?]+)/);
     window.scrollTo(0, 0);
     if (m) return renderShow(decodeURIComponent(m[1]), m[2]);
@@ -238,7 +246,8 @@
   function renderHome() {
     setTheme(DEFAULT_ACCENT);
     const shows = allShows();
-    setBar('Episode Picker', `${shows.length} show${shows.length === 1 ? '' : 's'} · ${shows.reduce((a, s) => a + (s.count || 0), 0)} episodes`, false);
+    const total = films => shows.filter(s => isFilms(s) === films).reduce((a, s) => a + (s.count || 0), 0);
+    setBar('Episode Picker', [`${shows.length} show${shows.length === 1 ? '' : 's'}`, total(false) && `${total(false)} episodes`, total(true) && `${total(true)} films`].filter(Boolean).join(' · '), false);
     // Home picker draws from all shows, or from just one: state.pickFrom is 'all' or a show slug.
     if (!state.pickFrom || (state.pickFrom !== 'all' && !shows.some(s => s.slug === state.pickFrom))) state.pickFrom = 'all';
     const included = () => state.pickFrom === 'all' ? shows : shows.filter(s => s.slug === state.pickFrom);
@@ -249,7 +258,7 @@
         <div class="band"><span>${esc(s.name)}</span></div>
         <div class="info">
           <div>${esc(s.years || '')}${s.network ? ' · ' + esc(s.network) : ''}${s.custom ? '<span class="tag" title="Added in the app, saved on this device">This device</span>' : ''}</div>
-          <div><b>${s.count}</b> episodes${w ? ` · <b>${w}</b> watched` : ''}</div>
+          <div><b>${s.count}</b> ${unit(s, s.count)}${w ? ` · <b>${w}</b> watched` : ''}</div>
           <div class="progress" aria-label="${pct}% watched"><i style="width:${pct}%"></i></div>
         </div>
       </a>`;
@@ -258,7 +267,7 @@
     view().innerHTML = `
       <section class="card picker" aria-label="Surprise me from any show">
         ${ticketHTML({ code: "Can't decide?", title: 'Surprise me', meta: 'Pick from all your shows, or choose one show below.' })}
-        <button class="pick-btn" id="surpriseBtn" type="button">Pick a random episode</button>
+        <button class="pick-btn" id="surpriseBtn" type="button"></button>
         <div class="options">
           <div class="label" id="pickFromLabel">Pick from</div>
           <div class="chips" id="showChips"></div>
@@ -293,6 +302,8 @@
       const one = state.pickFrom !== 'all' && shows.find(s => s.slug === state.pickFrom);
       $('#surprisePool').textContent = one ? `Only ${one.name}` : `Any of your ${shows.length} show${shows.length === 1 ? '' : 's'}`;
       $('#surpriseBtn').disabled = !shows.length;
+      const inc = included();
+      $('#surpriseBtn').textContent = inc.every(isFilms) ? 'Pick a random film' : inc.some(isFilms) ? 'Pick something to watch' : 'Pick a random episode';
     };
     $('#showChips').addEventListener('click', ev => {
       const b = ev.target.closest('.chip'); if (!b || isSpinning()) return;
@@ -312,7 +323,7 @@
       } catch (_) {}
       if (!candidates.length) {
         btn.disabled = false;
-        toast('Nothing to pick. Check each show’s season filters and watched marks.');
+        toast('Nothing to pick. Check each show’s filters and watched marks.');
         return;
       }
       const c = candidates[Math.floor(Math.random() * candidates.length)];
@@ -518,22 +529,28 @@
     }
     const color = show.color || colorFor(show.name);
     setTheme(color);
-    setBar(show.name, `${show.years || ''}${show.network ? ' · ' + show.network : ''} · ${show.episodes.length} episodes`, true);
+    const films = isFilms(show);
+    setBar(show.name, `${show.years || ''}${show.network ? ' · ' + show.network : ''} · ${show.episodes.length} ${unit(show, 2)}`, true);
     const st = showState(slug);
+    // Director chips for films, most films first.
+    const directors = films ? Object.entries(show.episodes.reduce((a, e) => (a[e.director] = (a[e.director] || 0) + 1, a), {}))
+      .sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n })) : [];
+    if (st.director && !directors.some(d => d.name === st.director)) st.director = null;
     const seasons = [...new Set(show.episodes.map(e => e.s))].sort((a, b) => a - b);
     let current = null;
 
     view().innerHTML = `
       <section class="card picker" aria-label="Random episode picker">
         ${ticketHTML({ code: 'Up next', title: 'What are we watching?', meta: 'Hit the button and let fate decide.' })}
-        <button class="pick-btn" id="pickBtn" type="button">Pick a random episode</button>
+        <button class="pick-btn" id="pickBtn" type="button">Pick a random ${unit(show, 1)}</button>
         <div class="btn-row" id="watchRow" hidden><button class="ghost" id="watchBtn" type="button">Mark as watched</button></div>
         <div class="options">
           ${holidaysFor(slug).length ? `<div class="label">Holidays</div>
           <div class="chips" id="holidayChips" role="radiogroup" aria-label="Holiday"></div>` : ''}
-          <div class="label" id="seasonLabel">Pick from seasons</div>
-          <div class="chips" id="seasonChips"></div>
-          <div class="toggles"><label><input type="checkbox" id="skipWatched"> Skip episodes I've watched</label></div>
+          ${films ? `<div class="label" id="directorLabel">Director</div>
+          <div class="chips" id="directorChips" role="radiogroup" aria-labelledby="directorLabel"></div>` : `<div class="label" id="seasonLabel">Pick from seasons</div>
+          <div class="chips" id="seasonChips"></div>`}
+          <div class="toggles"><label><input type="checkbox" id="skipWatched"> Skip ${unit(show, 2)} I've watched</label></div>
           <div class="pool" id="pool"></div>
         </div>
       </section>
@@ -542,8 +559,8 @@
         <span aria-hidden="true">&#8594;</span></a>`).join('')}
       <section aria-label="All episodes">
         <div class="section-head">
-          <h2>All episodes</h2>
-          <input class="search" id="search" type="search" placeholder="Search title, writer, year or S5E3" autocomplete="off" enterkeyhint="search">
+          <h2>All ${unit(show, 2)}</h2>
+          <input class="search" id="search" type="search" placeholder="${films ? 'Search title, director or year' : 'Search title, writer, year or S5E3'}" autocomplete="off" enterkeyhint="search">
           <div class="count" id="count"></div>
         </div>
         <div id="list"></div>
@@ -555,18 +572,26 @@
       </div>
       <p class="note">${show.custom
         ? `Added from TVmaze on ${esc(fmtDate(show.updated))}. Saved on this device only.`
-        : `Episode data from ${esc(show.source || 'TVmaze')}, updated ${esc(fmtDate(show.updated))}.`}</p>`;
+        : `${films ? 'Film' : 'Episode'} data from ${esc(show.source || 'TVmaze')}, updated ${esc(fmtDate(show.updated))}.`}</p>`;
 
     // picker
     const renderPool = () => {
       const p = poolFor(show);
       $('#pool').textContent = p.length
-        ? `${p.length} episode${p.length === 1 ? '' : 's'} in the pot`
+        ? `${p.length} ${unit(show, p.length)} in the pot`
+        : films ? 'Nothing left in the pot. Pick another director or unmark some watched films.'
         : activeHoliday(slug) ? 'Nothing left in the pot. Pick another holiday or unmark some watched episodes.'
         : 'Nothing left in the pot. Pick more seasons or unmark some watched episodes.';
       $('#pickBtn').disabled = p.length === 0 || isSpinning();
     };
     const renderChips = () => {
+      if (films) {
+        $('#directorChips').innerHTML = [{ name: '', label: 'Any director', n: show.episodes.length }, ...directors].map(d => {
+          const on = (st.director || '') === d.name;
+          return `<button type="button" class="chip hol-chip" role="radio" data-d="${esc(d.name)}" aria-checked="${on}" aria-pressed="${on}">${esc(d.label || d.name)} <span class="n">${d.n}</span></button>`;
+        }).join('');
+        return;
+      }
       const on = st.seasons ? new Set(st.seasons) : new Set(seasons);
       const allOn = on.size === seasons.length;
       const hol = activeHoliday(slug);
@@ -584,7 +609,12 @@
       st.holiday = b.dataset.h || null;
       saveState(); renderChips(); renderPool(); renderList();
     });
-    $('#seasonChips').addEventListener('click', ev => {
+    if (films) $('#directorChips').addEventListener('click', ev => {
+      const b = ev.target.closest('.chip'); if (!b || isSpinning()) return;
+      st.director = b.dataset.d || null;
+      saveState(); renderChips(); renderPool(); renderList();
+    });
+    if (!films) $('#seasonChips').addEventListener('click', ev => {
       const b = ev.target.closest('.chip'); if (!b) return;
       if (st.holiday) { st.holiday = null; saveState(); renderChips(); renderPool(); renderList(); return; } // first tap just switches seasons back on
       const on = st.seasons ? new Set(st.seasons) : new Set(seasons);
@@ -641,18 +671,19 @@
     // search + list
     const xoText = e => xoversFor(slug, e).map(x => x.group.tier === 'crossover' ? 'crossover ' + x.group.title : 'guest ' + x.group.note).join(' ');
     const holText = e => holidayOf(slug, e).map(h => 'holiday ' + h.name).join(' ');
-    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), xoText(e), holText(e)].join(' | ')) }));
+    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), e.tag, xoText(e), holText(e)].join(' | ')) }));
     const matches = q => {
       const hol = activeHoliday(slug);
       const res = matchQuery(q);
+      if (films && st.director) return res.filter(e => e.director === st.director);
       return hol ? res.filter(e => hol.eps.includes(epKey(e))) : res;
     };
     const matchQuery = q => {
       q = norm(q.trim());
       if (!q) return show.episodes;
-      const m = q.match(/^s(?:eason)?\s*(\d{1,4})\s*(?:e(?:p(?:isode)?)?\s*(\d{1,3}))?$/) || q.match(/^(\d{1,4})x(\d{1,3})$/);
+      const m = !films && q.match(/^s(?:eason)?\s*(\d{1,4})\s*(?:e(?:p(?:isode)?)?\s*(\d{1,3}))?$/) || q.match(/^(\d{1,4})x(\d{1,3})$/);
       if (m) { const s = +m[1], ep = m[2] ? +m[2] : null; return show.episodes.filter(e => e.s === s && (ep === null || e.e === ep)); }
-      if (/^#\d+$/.test(q)) return show.episodes.filter(e => e.n === +q.slice(1));
+      if (!films && /^#\d+$/.test(q)) return show.episodes.filter(e => e.n === +q.slice(1));
       const words = q.split(/\s+/);
       return index.filter(x => words.every(w => x.text.includes(w))).map(x => x.e);
     };
@@ -691,27 +722,33 @@
       const q = $('#search').value;
       const res = matches(q);
       const hol = activeHoliday(slug);
-      $('#count').textContent = hol
+      if (films) {
+        const of = st.director ? directors.find(d => d.name === st.director).n : show.episodes.length;
+        $('#count').textContent = q.trim() ? `${res.length} of ${of} films match` : st.director ? `${of} ${unit(show, of)} by ${st.director}` : `${of} films`;
+      } else $('#count').textContent = hol
         ? (q.trim() ? `${res.length} of ${hol.eps.length} ${hol.name} episodes match` : `${hol.eps.length} ${hol.name} episode${hol.eps.length === 1 ? '' : 's'}`)
         : q.trim() ? `${res.length} of ${show.episodes.length} episodes match` : `${show.episodes.length} episodes`;
-      if (!res.length) { $('#list').innerHTML = '<div class="none">No episodes match that. Try a different word.</div>'; return; }
+      if (!res.length) { $('#list').innerHTML = `<div class="none">No ${unit(show, 2)} match that. Try a different word.</div>`; return; }
       const by = new Map();
-      res.forEach(e => { if (!by.has(e.s)) by.set(e.s, []); by.get(e.s).push(e); });
+      const group = e => films ? Math.floor(e.year / 10) * 10 : e.s; // films group by decade
+      res.forEach(e => { const g = group(e); if (!by.has(g)) by.set(g, []); by.get(g).push(e); });
       let html = '';
       for (const [s, eps] of by) {
-        // one button per season: marks every aired episode shown in this group (or unmarks them if all are watched)
+        // one button per season (or decade, for films): marks every aired item shown in this group, or unmarks them if all are watched
         const keys = eps.filter(aired).map(epKey);
         const allW = keys.length && keys.every(k => st.watched.includes(k));
         const seasonBtn = keys.length ? `<button type="button" class="season-all${allW ? ' on' : ''}" data-keys="${keys.join(',')}" aria-pressed="${!!allW}">${allW ? 'Unmark all' : 'Mark all watched'}</button>` : '';
-        html += `<div class="season"><h3>Season ${s} <span>${yearsOf(s)}</span>${seasonBtn}</h3><div class="rows">`;
+        html += films ? `<div class="season"><h3 class="decade">${s}s <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">` : `<div class="season"><h3>Season ${s} <span>${yearsOf(s)}</span>${seasonBtn}</h3><div class="rows">`;
         for (const e of eps) {
           const w = isWatched(e), up = !aired(e);
-          const credit = [e.writer && 'Written by ' + e.writer, e.director && 'directed by ' + e.director].filter(Boolean).join(', ');
+          const credit = films ? (e.director ? 'Directed by ' + e.director : '')
+            : [e.writer && 'Written by ' + e.writer, e.director && 'directed by ' + e.director].filter(Boolean).join(', ');
+          const tagLine = e.tag ? `<span class="sub"><span class="badge guest">${esc(e.tag)}</span></span>` : '';
           const altLine = e.alt && q.trim() && norm(e.alt).includes(norm(q.trim())) ? `<span class="sub">also listed as ${hl(e.alt, q)}</span>` : '';
           html += `<div class="row${w ? ' watched' : ''}${up ? ' upcoming' : ''}${xoversFor(slug, e).some(x => x.group.tier === 'crossover') ? ' xo' : ''}${current && epKey(current) === epKey(e) ? ' current' : ''}" data-k="${epKey(e)}" tabindex="0" role="button" aria-label="${esc(code(e) + ' ' + e.title)}">
             <span class="se">${code(e)}</span>
-            <span class="t">${hl(e.title, q)}${altLine}${holLine(e)}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}</span>
-            <span class="d">${up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
+            <span class="t">${hl(e.title, q)}${altLine}${tagLine}${holLine(e)}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}</span>
+            <span class="d">${films ? (e.runtime ? e.runtime + ' min' : '') : up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
             <button class="check" type="button" aria-label="Watched" aria-pressed="${w}" title="Mark as watched">${w ? '✓' : ''}</button>
           </div>`;
         }
@@ -727,7 +764,7 @@
         const unmark = keys.every(k => st.watched.includes(k));
         st.watched = unmark ? st.watched.filter(k => !keys.includes(k)) : [...new Set([...st.watched, ...keys])];
         saveState(); renderList(); renderWatchBtn(); renderPool();
-        toast(`${keys.length} episode${keys.length === 1 ? '' : 's'} ${unmark ? 'unmarked' : 'marked watched'}`);
+        toast(`${keys.length} ${unit(show, keys.length)} ${unmark ? 'unmarked' : 'marked watched'}`);
         return;
       }
       const row = ev.target.closest('.row'); if (!row) return;
@@ -746,11 +783,12 @@
     // footer actions
     $('#csvBtn').addEventListener('click', () => {
       const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = [['Overall', 'Season', 'Episode', 'Title', 'Air date', 'Written by', 'Directed by', 'Watched'].map(cell).join(',')]
+      const lines = films ? [['Title', 'Year', 'Released', 'Directed by', 'Runtime (min)', 'Note', 'Watched'].map(cell).join(',')]
+        .concat(show.episodes.map(e => [e.title, e.year, e.airdate, e.director, e.runtime, e.tag, isWatched(e) ? 'yes' : ''].map(cell).join(','))) : [['Overall', 'Season', 'Episode', 'Title', 'Air date', 'Written by', 'Directed by', 'Watched'].map(cell).join(',')]
         .concat(show.episodes.map(e => [e.n, e.s, e.e, e.title, e.airdate, e.writer, e.director, isWatched(e) ? 'yes' : ''].map(cell).join(',')));
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv' }));
-      a.download = `${show.slug}-episodes.csv`;
+      a.download = `${show.slug}-${unit(show, 2)}.csv`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     });

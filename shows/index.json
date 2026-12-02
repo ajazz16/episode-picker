@@ -34,5 +34,16 @@
   "seasons": 5,
   "source": "TVmaze, cross-checked with Wikipedia",
   "updated": "2026-12-01"
+ },
+ {
+  "slug": "ghibli",
+  "name": "Studio Ghibli",
+  "kind": "films",
+  "years": "1984–2023",
+  "network": "Feature films",
+  "color": "#2f6a8f",
+  "count": 25,
+  "source": "Wikipedia's list of Studio Ghibli works, cross-checked with ghibli.jp and TMDb",
+  "updated": "2026-12-02"
  }
 ]
