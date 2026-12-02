@@ -86,6 +86,22 @@ main { max-width: 980px; margin: 0 auto; padding: 20px 16px calc(env(safe-area-i
 .ticket .meta b { color: var(--ink); font-weight: 600; }
 .ticket .links { margin-top: 6px; font-size: 14px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
 .ticket a { color: var(--link); }
+/* "What's it about?" synopsis, collapsed until tapped */
+.about { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; margin-top: 4px; }
+.about-btn {
+  font: 600 14px var(--font); color: var(--ink); background: transparent; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 999px; padding: 6px 14px; min-height: 36px;
+  display: inline-flex; align-items: center; gap: 6px;
+}
+.about-btn::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .15s; }
+.about-btn[aria-expanded="true"]::after { transform: translateY(2px) rotate(-135deg); }
+.about-btn:hover { background: var(--cream); }
+.synopsis {
+  margin-top: 10px; text-align: left; background: var(--cream); border: 2px solid var(--ink); border-radius: 10px;
+  padding: 10px 12px; font-size: 15px; line-height: 1.5; color: var(--ink); overflow-wrap: anywhere;
+}
+.synopsis p { margin: 0; }
+.synopsis .credit { margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
 .ticket.empty .title, .ticket.spinning .title { color: var(--ink-soft); }
 .ticket.landed .title { animation: pop .35s ease-out; }
 @keyframes pop { 0% { transform: scale(.92); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
@@ -292,5 +308,6 @@ mark { background: #ffd970; color: inherit; border-radius: 3px; padding: 0 1px; 
 }
 @media (prefers-reduced-motion: reduce) {
   .ticket.landed .title { animation: none; }
+  .about-btn::after { transition: none; }
   .show-card, .show-card:hover { transition: none; transform: none; }
 }

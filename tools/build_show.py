@@ -16,7 +16,8 @@ season's broadcast episodes in release order, carry "via": LABEL, and every epis
 overall number ("n") follows Wikipedia's, which counts them.
 
 Writes shows/<slug>.json and adds or updates the entry in shows/index.json.
-Plot summaries are never copied from either source.
+Each episode also gets a short synopsis (TVmaze's summary, else Wikipedia's ShortSummary),
+with its source, through tools/synopses.py. Both are CC BY-SA 4.0 and credited in the app.
 """
 import argparse, html, json, re, subprocess, sys, time, unicodedata, urllib.parse
 from pathlib import Path
@@ -205,6 +206,9 @@ def main():
         dupes = sorted({e['n'] for e in eps if sum(1 for x in eps if x['n'] == e['n']) > 1})
         if dupes:
             issues.append(f'overall numbers used twice: {dupes}')
+    from synopses import add_to_episodes
+    for e in add_to_episodes(eps, show['id'], a.wiki):
+        issues.append(f'no synopsis: S{e["s"]}E{e["e"]} {e["title"]}')
     extra = sorted(set(wiki) - {(e['season'], e['number']) for e in tv})
     for k in extra:
         issues.append(f'only on Wikipedia: S{k[0]}E{k[1]} {wiki[k]["title"]}')
@@ -225,7 +229,7 @@ def main():
     }
     (ROOT / 'shows').mkdir(exist_ok=True)
     (ROOT / 'shows' / f'{slug}.json').write_text(
-        json.dumps({**meta, 'episodes': eps}, ensure_ascii=False, indent=1) + '\n')
+        json.dumps({**meta, 'source': meta['source'] + '. Synopses: TVmaze and Wikipedia (CC BY-SA 4.0)', 'episodes': eps}, ensure_ascii=False, indent=1) + '\n')
     idx_path = ROOT / 'shows' / 'index.json'
     idx = json.loads(idx_path.read_text()) if idx_path.exists() else []
     idx = [s for s in idx if s['slug'] != slug] + [meta]

@@ -20,7 +20,7 @@ Built-in shows live in `shows/` and are on every device. To add one:
 python3 tools/build_show.py "Buffy the Vampire Slayer" --wiki "Buffy the Vampire Slayer season {n}" --slug buffy --color "#5b1a2e"
 ```
 
-It pulls the episode list from TVmaze, reads writer and director credits from Wikipedia's season pages, and prints every title or air date the two sources disagree on so they can be checked. Plot summaries are never copied.
+It pulls the episode list from TVmaze, reads writer and director credits from Wikipedia's season pages, and prints every title or air date the two sources disagree on so they can be checked. It also adds each episode's synopsis (see below).
 
 | Show | Episodes | Notes |
 | --- | --- | --- |
@@ -31,13 +31,31 @@ It pulls the episode list from TVmaze, reads writer and director credits from Wi
 
 ## Films
 
-A built-in entry with `"kind": "films"` is a film collection instead of a TV show: each entry in `episodes` has an `id`, `title`, `year`, `airdate` (release date), `director`, `runtime` and a `link` for "What's it about?". The app shows years and directors instead of season codes, groups the list by decade, and has a Director filter in place of season chips. Watched marks are keyed by `id`, so never change an id once it's published.
+A built-in entry with `"kind": "films"` is a film collection instead of a TV show: each entry in `episodes` has an `id`, `title`, `year`, `airdate` (release date), `director`, `runtime`, a `link` to its Wikipedia article, and a `synopsis`. The app shows years and directors instead of season codes, groups the list by decade, and has a Director filter in place of season chips. Watched marks are keyed by `id`, so never change an id once it's published.
 
 **Studio Ghibli** (`shows/ghibli.json`): 25 films, from Wikipedia's list of Studio Ghibli works, cross-checked with ghibli.jp (directors, years, runtimes) and TMDb (years). Edge cases are kept in and tagged:
 
 - *Nausicaä of the Valley of the Wind* (1984): made at Topcraft before Ghibli was founded. Tagged "Before Ghibli".
 - *Ocean Waves* (1993) and *Earwig and the Witch* (2020): premiered on Japanese TV. Tagged "TV film".
 - *The Red Turtle* (2016): a co-production with Wild Bunch, directed by Michaël Dudok de Wit. Tagged "Co-production".
+
+## Synopses
+
+Every built-in episode and film has a short synopsis, bundled in its show file so it works offline. The ticket shows a "What’s it about?" button that opens it, with a credit line linking to where it came from.
+
+- **TV episodes:** TVmaze's episode summary, as plain text. Where TVmaze has none (The Simpsons' Disney+ exclusives), the `ShortSummary` from Wikipedia's season page.
+- **Films:** the opening paragraph of the Plot section of the film's Wikipedia article, cut to a few sentences to keep it spoiler-light.
+- Each item records `synopsisSource` (`tvmaze` or `wikipedia`) and, for Wikipedia, `synopsisUrl`.
+- Shows added in the app get TVmaze's summaries when added or refreshed.
+
+**Licence:** synopsis text is from TVmaze (https://www.tvmaze.com) or Wikipedia, both under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Credit is given on each synopsis with a link back to the TVmaze episode page or the Wikipedia article. Text may be lightly trimmed (HTML removed, cast lists and notes dropped, films cut to a few sentences).
+
+To refresh synopses without rebuilding a show (episode keys and order stay as they are):
+
+```bash
+python3 tools/synopses.py simpsons --wiki "The Simpsons season {n}"
+python3 tools/synopses.py ghibli
+```
 
 ## Watch orders and crossovers
 
@@ -62,5 +80,6 @@ Only add an episode when at least two independent sources confirm it (the show's
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
 - `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers, `holidays.json` has holiday episodes)
 - `tools/build_show.py`: builds a show file
+- `tools/synopses.py`: adds or refreshes synopses in a show or film file
 
 Run locally with `python3 -m http.server 8417` and open http://localhost:8417.
