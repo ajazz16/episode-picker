@@ -1,5 +1,5 @@
 {
- "_about": "Holiday episodes. Each one is confirmed by at least two of: the Bob's Burgers Wiki holiday categories, TVmaze episode summaries, Wikipedia (episode summaries and its list of Halloween television specials), and published Halloween episode rankings (BuzzFeed, Popheist).",
+ "_about": "Holiday episodes. Each one is confirmed by at least two independent sources. Bob's Burgers: the Bob's Burgers Wiki holiday categories, TVmaze episode summaries, Wikipedia (episode summaries and its list of Halloween television specials), and published Halloween episode rankings (BuzzFeed, Popheist). The Simpsons: the Simpsons Wiki (simpsons.fandom.com) and Wikisimpsons (simpsonswiki.com) holiday categories and pages, TVmaze episode summaries, and Wikipedia (episode articles and its Simpsons Christmas episodes navbox). A holiday seen only in a couch gag, billboard or blackboard joke doesn't count. The Simpsons uses 'treehouse' (Treehouse of Horror) in place of 'halloween'; it also holds the Halloween of Horror episode and the 'Treehouse of Horror Presents' specials.",
  "bobs-burgers": [
   {
    "id": "valentines",
@@ -101,6 +101,154 @@
     "14x10",
     "15x9",
     "16x9"
+   ]
+  }
+ ],
+ "simpsons": [
+  {
+   "id": "new-years",
+   "name": "New Year's",
+   "eps": [
+    "22x9"
+   ]
+  },
+  {
+   "id": "valentines",
+   "name": "Valentine's Day",
+   "eps": [
+    "4x15",
+    "10x14",
+    "14x15",
+    "19x12",
+    "22x13",
+    "23x13",
+    "25x11",
+    "27x13"
+   ]
+  },
+  {
+   "id": "st-patricks",
+   "name": "St. Patrick's Day",
+   "eps": [
+    "8x18",
+    "20x1"
+   ]
+  },
+  {
+   "id": "easter",
+   "name": "Easter",
+   "eps": [
+    "10x18",
+    "17x7",
+    "24x16"
+   ]
+  },
+  {
+   "id": "whacking-day",
+   "name": "Whacking Day",
+   "eps": [
+    "4x20"
+   ]
+  },
+  {
+   "id": "mothers-day",
+   "name": "Mother's Day",
+   "eps": [
+    "15x5",
+    "21x21",
+    "33x9"
+   ]
+  },
+  {
+   "id": "fathers-day",
+   "name": "Father's Day",
+   "eps": [
+    "17x6"
+   ]
+  },
+  {
+   "id": "treehouse",
+   "name": "Treehouse of Horror",
+   "eps": [
+    "2x3",
+    "3x7",
+    "4x5",
+    "5x5",
+    "6x6",
+    "7x6",
+    "8x1",
+    "9x4",
+    "10x4",
+    "11x4",
+    "12x1",
+    "13x1",
+    "14x1",
+    "15x1",
+    "16x1",
+    "17x4",
+    "18x4",
+    "19x5",
+    "20x4",
+    "21x4",
+    "22x4",
+    "23x3",
+    "24x2",
+    "25x2",
+    "26x4",
+    "27x4",
+    "27x5",
+    "28x4",
+    "29x4",
+    "30x4",
+    "31x4",
+    "32x4",
+    "33x3",
+    "34x5",
+    "34x6",
+    "35x5",
+    "36x5",
+    "36x7",
+    "37x3",
+    "38x3",
+    "38x4"
+   ]
+  },
+  {
+   "id": "thanksgiving",
+   "name": "Thanksgiving",
+   "eps": [
+    "2x7",
+    "12x5",
+    "13x3",
+    "31x8",
+    "35x7",
+    "36x5"
+   ]
+  },
+  {
+   "id": "christmas",
+   "name": "Christmas",
+   "eps": [
+    "1x1",
+    "7x11",
+    "9x10",
+    "11x9",
+    "12x8",
+    "13x6",
+    "14x18",
+    "15x7",
+    "17x9",
+    "18x9",
+    "22x8",
+    "23x9",
+    "25x8",
+    "26x9",
+    "28x10",
+    "30x10",
+    "31x10",
+    "31x22",
+    "32x10",
+    "32x16"
    ]
   }
  ]

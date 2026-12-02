@@ -532,7 +532,7 @@
           ${holidaysFor(slug).length ? `<div class="label">Holidays</div>
           <div class="chips" id="holidayChips" role="radiogroup" aria-label="Holiday"></div>` : ''}
           <div class="label" id="seasonLabel">Pick from seasons</div>
-          <div class="chips" id="seasonChips"></div>
+          <div class="chips${seasons.length > 20 ? ' dense' : ''}" id="seasonChips"></div>
           <div class="toggles"><label><input type="checkbox" id="skipWatched"> Skip episodes I've watched</label></div>
           <div class="pool" id="pool"></div>
         </div>

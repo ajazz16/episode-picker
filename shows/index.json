@@ -34,5 +34,17 @@
   "seasons": 5,
   "source": "TVmaze, cross-checked with Wikipedia",
   "updated": "2026-12-01"
+ },
+ {
+  "slug": "simpsons",
+  "name": "The Simpsons",
+  "years": "1989–",
+  "network": "FOX",
+  "tvmaze": 83,
+  "color": "#1e6fb8",
+  "count": 812,
+  "seasons": 38,
+  "source": "TVmaze, cross-checked with Wikipedia",
+  "updated": "2026-12-02"
  }
 ]
