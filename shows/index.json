@@ -45,5 +45,16 @@
   "count": 25,
   "source": "Wikipedia's list of Studio Ghibli works, cross-checked with ghibli.jp and TMDb",
   "updated": "2026-12-02"
+ },
+ {
+  "slug": "halloweenies",
+  "name": "Halloweenies",
+  "kind": "films",
+  "years": "2010–",
+  "network": "Our horror movie nights",
+  "color": "#b4501c",
+  "count": 77,
+  "source": "the Halloweenies master list (Google Sheet)",
+  "updated": "2026-12-02"
  }
 ]

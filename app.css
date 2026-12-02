@@ -283,3 +283,6 @@ mark { background: #ffd970; color: inherit; border-radius: 3px; padding: 0 1px; 
   .ticket.landed .title { animation: none; }
   .show-card, .show-card:hover { transition: none; transform: none; }
 }
+.row .sub.film-note { font-style: italic; }
+.row .d.rating { font-size: 15px; white-space: nowrap; }
+.ticket .rating { font-size: 1.1em; }

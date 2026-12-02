@@ -6,7 +6,7 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const pad = n => String(n).padStart(2, '0');
   // Films (shows with kind "films") have no seasons: they show their year and are keyed by a stable id.
-  const code = e => e.id ? String(e.year) : `S${pad(e.s)}E${pad(e.e)}`;
+  const code = e => e.id ? String(e.year ?? '') : `S${pad(e.s)}E${pad(e.e)}`;
   const epKey = e => e.id || `${e.s}x${e.e}`;
   const isFilms = s => !!s && s.kind === 'films';
   const unit = (s, n) => isFilms(s) ? (n === 1 ? 'film' : 'films') : (n === 1 ? 'episode' : 'episodes');
@@ -18,7 +18,8 @@
     const [y, m, d] = iso.split('-').map(Number);
     return new Date(y, m - 1, d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
   };
-  const aired = e => !!e.airdate && e.airdate <= localToday();
+  // Films from a group's sheet have no release date: they count as out.
+  const aired = e => e.id && !e.airdate ? true : !!e.airdate && e.airdate <= localToday();
   const PALETTE = ['#2f6f8f', '#4f7a2c', '#7a4fa0', '#b5651d', '#1f6f5c', '#8a2f6b', '#3d4f9e', '#9c3d2c', '#5e6b2a', '#a23e5a'];
   const colorFor = name => { let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0; return PALETTE[h % PALETTE.length]; };
   const shade = (hex, f) => {
@@ -71,6 +72,20 @@
   const holidaysFor = slug => Array.isArray(holidays[slug]) ? holidays[slug] : [];
   const holidayOf = (slug, e) => holidaysFor(slug).filter(h => h.eps.includes(epKey(e)));
   const activeHoliday = slug => holidaysFor(slug).find(h => h.id === showState(slug).holiday) || null;
+  // Chip filters a film collection can turn on with "filters": [...] in its JSON, instead of the Director chips.
+  // Each is single-choice; the choice is kept per show in state as { key: value }.
+  const FACETS = {
+    night: { label: 'Halloweenies', value: e => e.night || 0, name: v => +v ? String(v) : 'Not watched yet', sort: (a, b) => (+b || 1e4) - (+a || 1e4) },
+    rating: { label: 'Rating', value: e => e.ghosts || 'special', name: v => v === 'special' ? 'Specials 🏆' : '👻'.repeat(+v), sort: (a, b) => (b === 'special' ? -1 : +b) - (a === 'special' ? -1 : +a) },
+    decade: { label: 'Released', value: e => e.year ? Math.floor(e.year / 10) * 10 : 0, name: v => +v ? `${v}s` : 'Unknown', sort: (a, b) => a - b },
+  };
+  const facetsOf = show => isFilms(show) && Array.isArray(show.filters) ? show.filters.filter(k => FACETS[k]) : [];
+  // Does a film pass the show's director or facet filters?
+  const filmFilter = (show, st) => {
+    const dir = isFilms(show) ? st.director : null;
+    const fs = facetsOf(show).filter(k => st.facets && st.facets[k] != null);
+    return e => (!dir || e.director === dir) && fs.every(k => String(FACETS[k].value(e)) === String(st.facets[k]));
+  };
   const xoversFor = (slug, e) => xIndex.get(`${slug}:${epKey(e)}`) || [];
   const ordersFor = slug => orders.filter(o => o.shows.includes(slug));
   const shortName = slug => {
@@ -112,7 +127,32 @@
     if (custom[slug]) return (loaded[slug] = { ...custom[slug], custom: true });
     const r = await fetch(`shows/${encodeURIComponent(slug)}.json`);
     if (!r.ok) throw new Error('missing show');
-    return (loaded[slug] = await r.json());
+    const show = await r.json();
+    if (show.sheet) await readSheet(show);
+    return (loaded[slug] = show);
+  }
+  // A film list the group keeps in a published Google Sheet: read it live, remember the last good read on
+  // this device, and fall back to that (or the saved copy in shows/) when offline.
+  const SHEET_KEY = slug => `episode-picker-sheet-${slug}`;
+  async function readSheet(show) {
+    show.from = 'saved';
+    try {
+      if (!window.FilmSheet) throw new Error('no parser');
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 5000);
+      const r = await fetch(show.sheet, { signal: ctl.signal, cache: 'no-cache' }).finally(() => clearTimeout(t));
+      if (!r.ok) throw new Error('sheet ' + r.status);
+      const eps = FilmSheet.filmsFromCSV(await r.text());
+      if (!eps.length) throw new Error('empty sheet');
+      show.episodes = eps; show.from = 'live'; show.updated = localToday();
+      writeJSON(SHEET_KEY(show.slug), { at: show.updated, episodes: eps });
+    } catch (_) {
+      const last = readJSON(SHEET_KEY(show.slug), null);
+      if (last && Array.isArray(last.episodes) && last.episodes.length && last.at >= (show.updated || '')) {
+        show.episodes = last.episodes; show.updated = last.at;
+      }
+    }
+    show.count = show.episodes.length;
   }
 
   // The first version of this app (Bob's Burgers only) stored watched episodes by overall number.
@@ -171,18 +211,21 @@
     t.classList.remove('empty', 'spinning', 'landed');
     const sn = $('[data-show]', t);
     sn.hidden = !withShow; sn.textContent = withShow ? show.name : '';
-    $('[data-code]', t).textContent = e.id ? `${e.year}${e.runtime ? ' · ' + e.runtime + ' min' : ''}${e.tag ? ' · ' + e.tag : ''}`
+    $('[data-code]', t).textContent = e.id ? [e.year, e.runtime && e.runtime + ' min', e.tag, e.night && 'Halloweenies ' + e.night].filter(Boolean).join(' · ')
       : `Season ${e.s} · Episode ${e.e}${e.n ? ' · #' + e.n : ''}`;
     $('[data-title]', t).textContent = e.title;
     const credits = [
       e.writer ? `Written by <b>${esc(e.writer)}</b>` : '',
       e.director ? `Directed by <b>${esc(e.director)}</b>` : '',
+      e.note ? `<i>${esc(e.note)}</i>` : '',
+      e.night ? `${e.rating ? `<span class="rating">${esc(e.rating)}</span> at ` : 'Watched at '}Halloweenies ${esc(e.night)}${e.picker ? ', picked by ' + esc(e.picker) : ''}` : '',
     ].filter(Boolean).join('<br>');
     $('[data-meta]', t).innerHTML = e.id
-      ? `${credits}<br>${e.tag === 'TV film' ? 'First aired' : 'Released in Japan'} ${esc(fmtDate(e.airdate))}`
+      ? [credits, e.airdate && `${e.tag === 'TV film' ? 'First aired' : 'Released in Japan'} ${esc(fmtDate(e.airdate))}`].filter(Boolean).join('<br>')
       : `${aired(e) ? 'Aired' : 'Airs'} ${esc(fmtDate(e.airdate))}${credits ? '<br>' + credits : ''}`;
     const links = [];
     if (e.link) links.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">What's it about?</a>`);
+    else if (e.id) links.push(`<a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(`${e.title} ${e.year || ''} film`)}" target="_blank" rel="noopener">What's it about?</a>`);
     else if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
     if (withShow) links.push(`<a href="#/show/${encodeURIComponent(show.slug)}">Open ${esc(show.name)}</a>`);
     $('[data-links]', t).innerHTML = links.join('') + xoverHTML(show.slug, e);
@@ -220,9 +263,9 @@
     const hol = activeHoliday(show.slug);
     const only = hol ? new Set(hol.eps) : null;
     const seasons = !hol && st.seasons ? new Set(st.seasons) : null;
-    const dir = isFilms(show) ? st.director : null; // films narrow by director instead of season
+    const keep = filmFilter(show, st); // films narrow by director or their own filters instead of season
     const watched = new Set(st.watched);
-    return show.episodes.filter(e => aired(e) && (!only || only.has(epKey(e))) && (!seasons || seasons.has(e.s)) && (!dir || e.director === dir) && !(st.skipWatched && watched.has(epKey(e))));
+    return show.episodes.filter(e => aired(e) && (!only || only.has(epKey(e))) && (!seasons || seasons.has(e.s)) && keep(e) && !(st.skipWatched && watched.has(epKey(e))));
   }
 
   // ---------- views ----------
@@ -536,6 +579,17 @@
     const directors = films ? Object.entries(show.episodes.reduce((a, e) => (a[e.director] = (a[e.director] || 0) + 1, a), {}))
       .sort((a, b) => b[1] - a[1]).map(([name, n]) => ({ name, n })) : [];
     if (st.director && !directors.some(d => d.name === st.director)) st.director = null;
+    // Films with their own filters (Halloweenies year, rating, decade) show those instead of Director chips.
+    const facets = facetsOf(show).map(key => {
+      const f = FACETS[key], counts = new Map();
+      show.episodes.forEach(e => { const v = String(f.value(e)); counts.set(v, (counts.get(v) || 0) + 1); });
+      return { key, f, values: [...counts.keys()].sort(f.sort).map(v => ({ v, n: counts.get(v) })) };
+    });
+    st.facets = st.facets || {};
+    facets.forEach(({ key, values }) => { if (st.facets[key] != null && !values.some(x => x.v === String(st.facets[key]))) delete st.facets[key]; });
+    const useDirectors = films && !facets.length;
+    if (!useDirectors) st.director = null;
+    const keep = e => filmFilter(show, st)(e); // re-read the filters each time, they change with the chips
     const seasons = [...new Set(show.episodes.map(e => e.s))].sort((a, b) => a - b);
     let current = null;
 
@@ -547,8 +601,10 @@
         <div class="options">
           ${holidaysFor(slug).length ? `<div class="label">Holidays</div>
           <div class="chips" id="holidayChips" role="radiogroup" aria-label="Holiday"></div>` : ''}
-          ${films ? `<div class="label" id="directorLabel">Director</div>
-          <div class="chips" id="directorChips" role="radiogroup" aria-labelledby="directorLabel"></div>` : `<div class="label" id="seasonLabel">Pick from seasons</div>
+          ${facets.map(({ key, f }) => `<div class="label" id="facetLabel-${key}">${esc(f.label)}</div>
+          <div class="chips facet-chips" data-facet="${key}" role="radiogroup" aria-labelledby="facetLabel-${key}"></div>`).join('')}
+          ${useDirectors ? `<div class="label" id="directorLabel">Director</div>
+          <div class="chips" id="directorChips" role="radiogroup" aria-labelledby="directorLabel"></div>` : films ? '' : `<div class="label" id="seasonLabel">Pick from seasons</div>
           <div class="chips" id="seasonChips"></div>`}
           <div class="toggles"><label><input type="checkbox" id="skipWatched"> Skip ${unit(show, 2)} I've watched</label></div>
           <div class="pool" id="pool"></div>
@@ -560,7 +616,7 @@
       <section aria-label="All episodes">
         <div class="section-head">
           <h2>All ${unit(show, 2)}</h2>
-          <input class="search" id="search" type="search" placeholder="${films ? 'Search title, director or year' : 'Search title, writer, year or S5E3'}" autocomplete="off" enterkeyhint="search">
+          <input class="search" id="search" type="search" placeholder="${facets.length ? 'Search title, director, year or note' : films ? 'Search title, director or year' : 'Search title, writer, year or S5E3'}" autocomplete="off" enterkeyhint="search">
           <div class="count" id="count"></div>
         </div>
         <div id="list"></div>
@@ -572,6 +628,8 @@
       </div>
       <p class="note">${show.custom
         ? `Added from TVmaze on ${esc(fmtDate(show.updated))}. Saved on this device only.`
+        : show.sheet ? (show.from === 'live' ? `Read live from ${esc(show.source)}. Edits there show up here within a few minutes.`
+          : `Couldn’t reach ${esc(show.source)}, so this is the copy saved on ${esc(fmtDate(show.updated))}.`)
         : `${films ? 'Film' : 'Episode'} data from ${esc(show.source || 'TVmaze')}, updated ${esc(fmtDate(show.updated))}.`}</p>`;
 
     // picker
@@ -579,19 +637,26 @@
       const p = poolFor(show);
       $('#pool').textContent = p.length
         ? `${p.length} ${unit(show, p.length)} in the pot`
-        : films ? 'Nothing left in the pot. Pick another director or unmark some watched films.'
+        : films ? `Nothing left in the pot. Pick another ${facets.length ? 'filter' : 'director'} or unmark some watched films.`
         : activeHoliday(slug) ? 'Nothing left in the pot. Pick another holiday or unmark some watched episodes.'
         : 'Nothing left in the pot. Pick more seasons or unmark some watched episodes.';
       $('#pickBtn').disabled = p.length === 0 || isSpinning();
     };
     const renderChips = () => {
-      if (films) {
+      facets.forEach(({ key, f, values }) => {
+        const cur = st.facets[key] != null ? String(st.facets[key]) : '';
+        $(`.facet-chips[data-facet="${key}"]`).innerHTML = [{ v: '', n: show.episodes.length }, ...values].map(({ v, n }) => {
+          const on = cur === v;
+          return `<button type="button" class="chip hol-chip" role="radio" data-v="${esc(v)}" aria-checked="${on}" aria-pressed="${on}">${esc(v ? f.name(v) : 'Any')} <span class="n">${n}</span></button>`;
+        }).join('');
+      });
+      if (useDirectors) {
         $('#directorChips').innerHTML = [{ name: '', label: 'Any director', n: show.episodes.length }, ...directors].map(d => {
           const on = (st.director || '') === d.name;
           return `<button type="button" class="chip hol-chip" role="radio" data-d="${esc(d.name)}" aria-checked="${on}" aria-pressed="${on}">${esc(d.label || d.name)} <span class="n">${d.n}</span></button>`;
         }).join('');
-        return;
       }
+      if (films) return;
       const on = st.seasons ? new Set(st.seasons) : new Set(seasons);
       const allOn = on.size === seasons.length;
       const hol = activeHoliday(slug);
@@ -609,7 +674,12 @@
       st.holiday = b.dataset.h || null;
       saveState(); renderChips(); renderPool(); renderList();
     });
-    if (films) $('#directorChips').addEventListener('click', ev => {
+    document.querySelectorAll('.facet-chips').forEach(el => el.addEventListener('click', ev => {
+      const b = ev.target.closest('.chip'); if (!b || isSpinning()) return;
+      if (b.dataset.v) st.facets[el.dataset.facet] = b.dataset.v; else delete st.facets[el.dataset.facet];
+      saveState(); renderChips(); renderPool(); renderList();
+    }));
+    if (useDirectors) $('#directorChips').addEventListener('click', ev => {
       const b = ev.target.closest('.chip'); if (!b || isSpinning()) return;
       st.director = b.dataset.d || null;
       saveState(); renderChips(); renderPool(); renderList();
@@ -671,11 +741,11 @@
     // search + list
     const xoText = e => xoversFor(slug, e).map(x => x.group.tier === 'crossover' ? 'crossover ' + x.group.title : 'guest ' + x.group.note).join(' ');
     const holText = e => holidayOf(slug, e).map(h => 'holiday ' + h.name).join(' ');
-    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.writer, e.director, (e.airdate || '').slice(0, 4), e.tag, xoText(e), holText(e)].join(' | ')) }));
+    const index = show.episodes.map(e => ({ e, text: norm([e.title, e.alt, e.note, e.writer, e.director, (e.airdate || '').slice(0, 4) || e.year, e.tag, e.night && 'halloweenies ' + e.night, e.picker, xoText(e), holText(e)].join(' | ')) }));
     const matches = q => {
       const hol = activeHoliday(slug);
       const res = matchQuery(q);
-      if (films && st.director) return res.filter(e => e.director === st.director);
+      if (films) return res.filter(keep);
       return hol ? res.filter(e => hol.eps.includes(epKey(e))) : res;
     };
     const matchQuery = q => {
@@ -723,28 +793,32 @@
       const res = matches(q);
       const hol = activeHoliday(slug);
       if (films) {
-        const of = st.director ? directors.find(d => d.name === st.director).n : show.episodes.length;
-        $('#count').textContent = q.trim() ? `${res.length} of ${of} films match` : st.director ? `${of} ${unit(show, of)} by ${st.director}` : `${of} films`;
+        const of = show.episodes.filter(keep).length;
+        $('#count').textContent = q.trim() ? `${res.length} of ${of} films match` : st.director ? `${of} ${unit(show, of)} by ${st.director}` : `${of} ${unit(show, of)}`;
       } else $('#count').textContent = hol
         ? (q.trim() ? `${res.length} of ${hol.eps.length} ${hol.name} episodes match` : `${hol.eps.length} ${hol.name} episode${hol.eps.length === 1 ? '' : 's'}`)
         : q.trim() ? `${res.length} of ${show.episodes.length} episodes match` : `${show.episodes.length} episodes`;
       if (!res.length) { $('#list').innerHTML = `<div class="none">No ${unit(show, 2)} match that. Try a different word.</div>`; return; }
       const by = new Map();
-      const group = e => films ? Math.floor(e.year / 10) * 10 : e.s; // films group by decade
+      const byNight = show.groupBy === 'night';
+      const group = e => byNight ? e.night || 0 : films ? Math.floor(e.year / 10) * 10 : e.s; // films group by decade
       res.forEach(e => { const g = group(e); if (!by.has(g)) by.set(g, []); by.get(g).push(e); });
       let html = '';
       for (const [s, eps] of by) {
-        html += films ? `<div class="season"><h3 class="decade">${s}s <span>${eps.length} ${unit(show, eps.length)}</span></h3><div class="rows">` : `<div class="season"><h3>Season ${s} <span>${yearsOf(s)}</span></h3><div class="rows">`;
+        html += byNight ? `<div class="season"><h3 class="decade">${s ? 'Halloweenies ' + s : 'Not watched yet'} <span>${eps.length} ${unit(show, eps.length)}</span></h3><div class="rows">`
+          : films ? `<div class="season"><h3 class="decade">${s}s <span>${eps.length} ${unit(show, eps.length)}</span></h3><div class="rows">` : `<div class="season"><h3>Season ${s} <span>${yearsOf(s)}</span></h3><div class="rows">`;
         for (const e of eps) {
           const w = isWatched(e), up = !aired(e);
           const credit = films ? (e.director ? 'Directed by ' + e.director : '')
             : [e.writer && 'Written by ' + e.writer, e.director && 'directed by ' + e.director].filter(Boolean).join(', ');
+          const noteLine = e.note ? `<span class="sub film-note">${hl(e.note, q)}</span>` : '';
+          const pickLine = e.picker ? `<span class="sub">Picked by ${hl(e.picker, q)}</span>` : '';
           const tagLine = e.tag ? `<span class="sub"><span class="badge guest">${esc(e.tag)}</span></span>` : '';
           const altLine = e.alt && q.trim() && norm(e.alt).includes(norm(q.trim())) ? `<span class="sub">also listed as ${hl(e.alt, q)}</span>` : '';
           html += `<div class="row${w ? ' watched' : ''}${up ? ' upcoming' : ''}${xoversFor(slug, e).some(x => x.group.tier === 'crossover') ? ' xo' : ''}${current && epKey(current) === epKey(e) ? ' current' : ''}" data-k="${epKey(e)}" tabindex="0" role="button" aria-label="${esc(code(e) + ' ' + e.title)}">
             <span class="se">${code(e)}</span>
-            <span class="t">${hl(e.title, q)}${altLine}${tagLine}${holLine(e)}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}</span>
-            <span class="d">${films ? (e.runtime ? e.runtime + ' min' : '') : up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
+            <span class="t">${hl(e.title, q)}${altLine}${noteLine}${tagLine}${holLine(e)}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}${pickLine}</span>
+            <span class="d${e.rating ? ' rating' : ''}"${e.rating ? ` aria-label="Rated ${e.ghosts ? e.ghosts + ' ghosts' : esc(e.rating)}"` : ''}>${e.rating ? esc(e.rating) : films ? (e.runtime ? e.runtime + ' min' : '') : up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
             <button class="check" type="button" aria-label="Watched" aria-pressed="${w}" title="Mark as watched">${w ? '✓' : ''}</button>
           </div>`;
         }
@@ -770,7 +844,9 @@
     // footer actions
     $('#csvBtn').addEventListener('click', () => {
       const cell = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-      const lines = films ? [['Title', 'Year', 'Released', 'Directed by', 'Runtime (min)', 'Note', 'Watched'].map(cell).join(',')]
+      const lines = show.sheet ? [['Title', 'Note', 'Release Year', 'Director', 'Year Watched', 'Rating', 'Picked by', 'I watched it'].map(cell).join(',')]
+        .concat(show.episodes.map(e => [e.title, e.note, e.year, e.director, e.night, e.rating, e.picker, isWatched(e) ? 'yes' : ''].map(cell).join(',')))
+        : films ? [['Title', 'Year', 'Released', 'Directed by', 'Runtime (min)', 'Note', 'Watched'].map(cell).join(',')]
         .concat(show.episodes.map(e => [e.title, e.year, e.airdate, e.director, e.runtime, e.tag, isWatched(e) ? 'yes' : ''].map(cell).join(','))) : [['Overall', 'Season', 'Episode', 'Title', 'Air date', 'Written by', 'Directed by', 'Watched'].map(cell).join(',')]
         .concat(show.episodes.map(e => [e.n, e.s, e.e, e.title, e.airdate, e.writer, e.director, isWatched(e) ? 'yes' : ''].map(cell).join(',')));
       const a = document.createElement('a');

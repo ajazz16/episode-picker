@@ -38,6 +38,21 @@ A built-in entry with `"kind": "films"` is a film collection instead of a TV sho
 - *Ocean Waves* (1993) and *Earwig and the Witch* (2020): premiered on Japanese TV. Tagged "TV film".
 - *The Red Turtle* (2016): a co-production with Wild Bunch, directed by Michaël Dudok de Wit. Tagged "Co-production".
 
+## Halloweenies (a list the group keeps in a Google Sheet)
+
+**Halloweenies** (`shows/halloweenies.json`) is the horror films watched at our yearly Halloweenies nights. The list lives in a Google Sheet that the group edits. The app reads it live, so a change there shows up in the app within about 5 minutes. No code change or deploy is needed.
+
+- **How it's connected:** the sheet's MOVIES tab is published as CSV (File > Share > Publish to web, that one tab only, CSV). The link is the `sheet` field in `shows/halloweenies.json`. Only the published tab is public; the other tabs (trivia, filler) are not.
+- **Columns** are found by their header names, so you can reorder them or add new ones. These are read: `Title`, `Release Year`, `Director`, `Year Watched`, `Rating`, and `Picked By` if it's added. Renaming one of these headers stops the app from reading that column.
+- **Brackets** in a title, like `Maniac Cop (35mm - Mahoning Drive-In)`, are shown as a note under the title.
+- **Ratings:** 👻 to 👻👻👻👻👻. Anything else (🏆 🥇 🥈 🥉 👽 🗑️) is shown as it is and filed under "Specials".
+- **A row with no Year Watched** is listed at the top as "Not watched yet", so the sheet can double as the nominations list.
+- **Filters:** Halloweenies year, rating and release decade replace the Director chips (`"filters"` in the JSON). The list is grouped by Halloweenies year (`"groupBy": "night"`).
+- **Offline:** the app remembers the last list it read on each device. The saved copy in `shows/` is the fallback when the sheet has never been reached. Refresh that copy now and then with `node tools/build_sheet.mjs halloweenies`, which also updates the count in `shows/index.json`.
+- **Watched marks** are keyed by title plus Halloweenies year, so fixing a title's spelling in the sheet clears that one film's watched mark.
+
+`filmsheet.js` holds the sheet reader. Both the app and `tools/build_sheet.mjs` use it.
+
 ## Watch orders and crossovers
 
 `shows/watch-orders.json` defines combined watch orders. The app interleaves the shows by air date, keeping each show in its own episode order (the first show listed wins a tie, since Buffy aired before Angel on shared nights).
@@ -54,6 +69,8 @@ Only add a crossover when at least two sources confirm it (for Buffy + Angel: Do
 - `index.html`, `app.js`, `app.css`: the app
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
 - `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers)
+- `filmsheet.js`: reads a film list published from a Google Sheet (Halloweenies)
 - `tools/build_show.py`: builds a show file
+- `tools/build_sheet.mjs`: refreshes the saved copy of a sheet-backed film list
 
 Run locally with `python3 -m http.server 8417` and open http://localhost:8417.
