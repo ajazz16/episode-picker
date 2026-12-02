@@ -12,9 +12,12 @@
 //   Film ids go in h, 3 bytes each: a 24-bit hash of the id (FNV-1a), matched against the film list on the device
 //   that opens the link (both read the same show files). Ids whose hash isn't unique in the list, or that aren't in it, travel as they are in x.
 // Unknown fields are kept as they are, so a newer app's settings survive a round trip through an older one.
+//
+// Version 2 is what automatic sync sends (autosync.js, sync-merge.js): version 1 plus `sync`, the change clocks.
+// Files and links are still written as version 1, so a device that hasn't updated yet can read them.
 (() => {
   'use strict';
-  const APP = 'episode-picker', VERSION = 1;
+  const APP = 'episode-picker', VERSION = 1, READS = 2;
   const MAX_FILE = 20 * 1024 * 1024;
   const KEY_RE = /^[A-Za-z0-9._-]{1,120}$/;
   const SLUG_RE = /^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/;
@@ -167,7 +170,7 @@
   function normalize(obj) {
     if (!isObj(obj) || obj.app !== APP) throw bad(NOT_OURS);
     if (!Number.isInteger(obj.version) || obj.version < 1) throw bad(NOT_OURS);
-    if (obj.version > VERSION) throw bad('This backup is from a newer version of Episode Picker. Close and reopen the app to update it, then try again.');
+    if (obj.version > READS) throw bad('This backup is from a newer version of Episode Picker. Close and reopen the app to update it, then try again.');
     const st = obj.state;
     if (!isObj(st) || !isObj(st.shows)) throw bad(NOT_OURS);
     const shows = {};
@@ -191,7 +194,7 @@
       custom[slug] = { ...c, slug, color: /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : undefined };
     }
     const exported = typeof obj.exported === 'string' && !isNaN(Date.parse(obj.exported)) ? obj.exported : null;
-    return { exported, state, custom };
+    return isObj(obj.sync) ? { exported, state, custom, sync: obj.sync } : { exported, state, custom };
   }
 
   // ---------- merge / replace ----------
@@ -226,6 +229,116 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const coarse = () => matchMedia('(pointer: coarse)').matches;
   const filmIds = ctx => slug => ctx.loadShow(slug).then(sh => sh.episodes.map(e => e.id).filter(Boolean));
+  const copyText = async text => {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (_) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select();
+      const ok = document.execCommand && document.execCommand('copy'); t.remove();
+      return !!ok;
+    }
+  };
+  const ago = iso => {
+    const s = Math.round((Date.now() - Date.parse(iso)) / 1000);
+    if (!(s >= 0)) return 'just now';
+    if (s < 45) return 'just now';
+    if (s < 90 * 60) return `${Math.max(1, Math.round(s / 60))} min ago`;
+    if (s < 36 * 3600) return `${Math.round(s / 3600)} hr ago`;
+    return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  };
+  const SYNC_ERR = { offline: 'You’re offline. It’ll sync when you’re back online.', busy: 'The sync server is busy. It’ll try again shortly.',
+    failed: 'Couldn’t reach the sync server. It’ll try again shortly.', storage: 'This device is out of storage space, so the latest changes couldn’t be saved here.' };
+
+  // ---------- automatic sync card ----------
+  function syncCard(ctx) {
+    const A = window.EPAutoSync, st = A && A.status();
+    if (!st || !st.available) return '';
+    if (!st.on) return `
+      <section class="card backup" aria-labelledby="syncHead">
+        <h2 id="syncHead">Automatic sync</h2>
+        <p>Keep your phone and computer in step on their own: mark an episode on one and it’s marked on the others. Turn it on here, then open your sync link on each of your other devices.</p>
+        <div class="btn-row"><button class="pick-btn small" id="syncOnBtn" type="button">Turn on automatic sync</button></div>
+      </section>`;
+    return `
+      <section class="card backup" aria-labelledby="syncHead">
+        <h2 id="syncHead">Automatic sync is on</h2>
+        <div class="pool" id="syncStatus" role="status"></div>
+        <p>To add another of your devices, open this link on it or scan the code with its camera. Keep it to yourself: anyone with it can see and change your watched list.</p>
+        <div class="qr" id="syncQr"></div>
+        <div class="btn-row">
+          <button class="pick-btn small" id="syncCopyBtn" type="button">Copy sync link</button>
+          <button class="ghost" id="syncNowBtn" type="button">Sync now</button>
+          <button class="ghost" id="syncOffBtn" type="button">Turn off here</button>
+        </div>
+      </section>`;
+  }
+  function wireSync(ctx) {
+    const { $ } = ctx, A = window.EPAutoSync;
+    if (!A) return;
+    if ($('#syncOnBtn')) $('#syncOnBtn').addEventListener('click', () => {
+      if (!A.turnOn()) { ctx.toast('Couldn’t turn on sync: this device is out of storage space.'); return; }
+      ctx.toast('Automatic sync is on. Open the sync link on your other devices.');
+      ctx.route();
+    });
+    if (!$('#syncStatus')) return;
+    const link = A.linkFor(A.status().code);
+    const svg = window.QR ? window.QR.svg(link, { label: 'QR code for your automatic sync link' }) : '';
+    $('#syncQr').innerHTML = svg || '';
+    $('#syncQr').classList.toggle('has-code', !!svg);
+    const show = s => {
+      const el = $('#syncStatus');
+      if (!el) return false;
+      el.textContent = s.busy ? 'Syncing...' : s.error ? SYNC_ERR[s.error] || SYNC_ERR.failed : s.last ? `Synced ${ago(s.last)}` : 'Waiting to sync...';
+      return true;
+    };
+    show(A.status());
+    const off = A.onChange(s => { if (!show(s)) off(); });
+    const tick = setInterval(() => { if (!show(A.status())) clearInterval(tick); }, 30000);
+    $('#syncCopyBtn').addEventListener('click', async () => ctx.toast(await copyText(link) ? 'Sync link copied. Open it on your other device.' : 'Couldn’t copy the link.'));
+    $('#syncNowBtn').addEventListener('click', () => A.syncNow());
+    $('#syncOffBtn').addEventListener('click', () => {
+      if (!confirm('Turn off automatic sync on this device? Your watched marks stay here, and your other devices keep syncing with each other.')) return;
+      A.turnOff();
+      ctx.toast('Automatic sync is off on this device');
+      ctx.route();
+    });
+  }
+
+  // #/sync/<code>: join this device to someone's automatic sync
+  function renderJoin(ctx, code) {
+    const { $, esc } = ctx, A = window.EPAutoSync;
+    ctx.setTheme(ctx.DEFAULT_ACCENT);
+    ctx.setBar('Backup & sync', 'Automatic sync', true);
+    history.replaceState(null, '', `${location.pathname}${location.search}#/backup`);
+    code = decodeURIComponent(String(code || '').trim());
+    const st = A && A.status();
+    const fail = msg => {
+      ctx.view().innerHTML = `<section class="card backup"><h2>That sync link didn’t work</h2><p>${esc(msg)}</p>
+        <div class="btn-row"><button class="ghost" id="cancelBtn" type="button">Backup & sync</button><a class="ghost" href="#/">Back to your shows</a></div></section>`;
+      $('#cancelBtn').addEventListener('click', () => toBackup(ctx));
+    };
+    if (!st || !st.available) return fail('Automatic sync isn’t set up in this version of the app yet.');
+    if (!A.CODE_RE.test(code)) return fail('That link is damaged. Copy the whole link and try again.');
+    if (st.on && st.code === code) { ctx.toast('This device is already syncing with that link'); return toBackup(ctx); }
+    ctx.view().innerHTML = `
+      <section class="card backup" aria-labelledby="joinHead">
+        <h2 id="joinHead">Turn on automatic sync?</h2>
+        <p>This device will keep in step with your other devices from now on. Watched marks already here are combined with theirs, and nothing is lost.
+        After that, marking or unmarking an episode on any of them does the same everywhere.</p>
+        ${st.on ? '<p><b>This device already syncs with a different link.</b> It will switch to this one.</p>' : ''}
+        <div class="btn-row">
+          <button class="pick-btn small" id="joinBtn" type="button">Turn on</button>
+          <button class="ghost" id="cancelBtn" type="button">Cancel</button>
+        </div>
+      </section>`;
+    $('#cancelBtn').addEventListener('click', () => toBackup(ctx));
+    $('#joinBtn').addEventListener('click', () => {
+      if (!A.turnOn(code)) { ctx.toast('Couldn’t turn on sync: this device is out of storage space.'); return; }
+      ctx.toast('Automatic sync is on');
+      toBackup(ctx);
+    });
+  }
+
   // the confirm screens sit on #/backup already, so going "back" there means re-rendering, not a hash change
   const toBackup = ctx => { if (location.hash === '#/backup') ctx.route(); else location.hash = '#/backup'; };
 
@@ -237,7 +350,8 @@
     const nShows = Object.values(ctx.state.shows).filter(s => (s.watched || []).length).length;
     const nCustom = Object.keys(ctx.custom).length;
     const tally = [`${fmtNum(watchedTotal(ctx.state))} watched across ${nShows} show${nShows === 1 ? '' : 's'}`, nCustom && `${nCustom} added show${nCustom === 1 ? '' : 's'}`].filter(Boolean).join(' · ');
-    view().innerHTML = `
+    const syncOn = !!(window.EPAutoSync && window.EPAutoSync.status().on);
+    view().innerHTML = `${syncCard(ctx)}
       <section class="card backup" aria-labelledby="fileHead">
         <h2 id="fileHead">Backup file</h2>
         <p>Save your watched marks, settings and the shows you added to a file. Keep it in Files or iCloud Drive, and restore it here if this browser is ever cleared.</p>
@@ -257,9 +371,12 @@
         </div>
         <div class="pool" id="linkInfo"></div>
       </section>
-      <p class="note">Your data never leaves this device except in the file or link you make. The link carries everything after the #,
+      <p class="note">${syncOn ? 'With automatic sync on, your watched marks, settings and the names of shows you added are kept on the sync server under your sync code, so your devices can share them. Nothing else is sent.'
+        : 'Your data never leaves this device except in the file or link you make.'} The link carries everything after the #,
       which browsers don’t send to any server, but anyone you give it to can see your watched list.
       A link brings shows you added by name: the other device gets their episode lists from TVmaze again.</p>`;
+
+    wireSync(ctx);
 
     // export file: share sheet on phones (straight to Files / iCloud Drive), download everywhere else
     $('#exportBtn').addEventListener('click', async () => {
@@ -302,13 +419,7 @@
     $('#copyBtn').disabled = false;
     $('#copyBtn').dataset.link = link;
     $('#copyBtn').addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(link); ctx.toast('Link copied. Open it on your other device.'); }
-      catch (_) {
-        const t = document.createElement('textarea'); t.value = link; t.setAttribute('readonly', ''); t.style.position = 'fixed'; t.style.opacity = '0';
-        document.body.appendChild(t); t.select();
-        const ok = document.execCommand && document.execCommand('copy'); t.remove();
-        ctx.toast(ok ? 'Link copied. Open it on your other device.' : 'Couldn’t copy. Try Share link instead.');
-      }
+      ctx.toast(await copyText(link) ? 'Link copied. Open it on your other device.' : 'Couldn’t copy. Try Share link instead.');
     });
     if ($('#shareBtn')) {
       $('#shareBtn').disabled = false;
@@ -395,5 +506,5 @@
     $('#replaceBtn').addEventListener('click', () => go('replace'));
   }
 
-  window.EPBackup = { VERSION, snapshot, normalize, merged, replaced, toCode, fromCode, renderScreen, renderLink };
+  window.EPBackup = { VERSION, READS, snapshot, normalize, merged, replaced, toCode, fromCode, renderScreen, renderLink, renderJoin };
 })();
