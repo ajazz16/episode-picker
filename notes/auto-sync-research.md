@@ -95,4 +95,4 @@ Merge notes for main:
 
 Tests: tools/sync-worker/test.mjs has 12 checks. The e2e test (scratchpad e2e-autosync.mjs, Node Playwright from Lofty Wings) has 10 checks x Chromium (--mute-audio) + WebKit = 20, all pass. They run two browser "devices" through the real Worker code: join by link, un-mark propagates, mark comes back on visibilitychange, no write when nothing changed, server down then catch-up, v2 import and v3 refused, turn off, bad link.
 Not run: Alex's existing suites (they live in other sessions' scratch folders).
-Known limit: when another device's changes land, the current screen redraws, so an open pick result on a show page is cleared. Wording for that is left to the scoping round.
+Known limit (fixed 2026-12-02, branch claude/sync-keep-pick-bdeca8): when another device's changes land, the current screen redraws. The open pick now stays: each view records `openPick` ({ slug, key }) and a `reopenPick` that puts it back after `route()` in `syncCtx.applied` (home ticket, show page ticket with its watched button, a selected episode on a watch order page). If the pick is gone, the ticket resets as before. No new wording.

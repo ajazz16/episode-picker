@@ -316,9 +316,13 @@
   // ---------- views ----------
   const view = () => $('#view');
   let cleanup = () => {};
+  // The pick on the ticket ({ slug, key }, set by each view), and how that view puts it back, so a sync
+  // redraw keeps it (see syncCtx.applied). Both reset on every route.
+  let openPick = null, reopenPick = () => {};
 
   async function route() {
     cleanup(); cleanup = () => {};
+    openPick = null; reopenPick = () => {};
     clearTimeout(spinTimer); spinTimer = null;
     const h = location.hash.replace(/^#/, '') || '/';
     const m = h.match(/^\/show\/([^/?]+)(?:\/(\d+x\d+|[a-z0-9-]+))?/);
@@ -424,9 +428,19 @@
       spin(view(), faces, () => {
         setTheme(c.show.color || colorFor(c.show.name));
         fillTicket(view(), c.show, e, { withShow: true });
+        openPick = { slug: c.show.slug, key: epKey(e) };
         btn.disabled = false;
       });
     });
+    reopenPick = async p => {
+      if (!metaFor(p.slug)) return;
+      const s = await loadShow(p.slug).catch(() => null);
+      const e = s && s.episodes.find(x => epKey(x) === p.key);
+      if (!e) return;
+      setTheme(s.color || colorFor(s.name));
+      fillTicket(view(), s, e, { withShow: true });
+      openPick = p;
+    };
     cleanup = () => setTheme(DEFAULT_ACCENT);
     document.querySelectorAll('.order-card').forEach(async card => {
       const o = orders.find(x => x.slug === card.dataset.order);
@@ -519,6 +533,7 @@
     const nextUp = () => seq.find(x => !isWatchedRef(x));
     const showTicket = () => {
       const x = selected || nextUp();
+      openPick = selected ? { slug: selected.slug, key: epKey(selected.e) } : null;
       const tk = $('[data-ticket]');
       $('#backToNext').hidden = !selected;
       const done = seq.filter(isWatchedRef).length;
@@ -599,6 +614,7 @@
       showTicket();
     };
     const byId = new Map(seq.map(x => [`${x.slug}:${epKey(x.e)}`, x]));
+    reopenPick = p => { const x = byId.get(`${p.slug}:${p.key}`); if (x) { selected = x; showTicket(); } };
     $('#orderList').addEventListener('click', ev => {
       const row = ev.target.closest('.row'); if (!row) return;
       const x = byId.get(row.dataset.id);
@@ -764,6 +780,7 @@
     };
     const show1 = e => {
       current = e;
+      openPick = { slug, key: epKey(e) };
       fillTicket(view(), show, e);
       $('#watchRow').hidden = false;
       renderWatchBtn();
@@ -890,6 +907,7 @@
       $('#list').innerHTML = html;
     };
     const byKey = new Map(show.episodes.map(e => [epKey(e), e]));
+    reopenPick = p => { const e = p.slug === slug && byKey.get(p.key); if (e) show1(e); };
     $('#list').addEventListener('click', ev => {
       const sa = ev.target.closest('.season-all');
       if (sa) {
@@ -1084,7 +1102,13 @@
   const backupCtx = { $, esc, view, setBar, setTheme, toast, route, metaFor, shortName, loadShow, fetchFromTVmaze, state, custom, commit: commitAll, DEFAULT_ACCENT };
   // What automatic sync needs. applied(): another device's changes just landed, so redraw where we are.
   const syncCtx = { state, custom, commit: commitAll, fetchFromTVmaze, loadBackup,
-    applied: async () => { if (/^#\/(backup|import|sync)/.test(location.hash)) return; const y = window.scrollY; await route(); window.scrollTo(0, y); } };
+    applied: async () => {
+      if (/^#\/(backup|import|sync)/.test(location.hash)) return;
+      const y = window.scrollY, pick = openPick;
+      await route();
+      if (pick) await reopenPick(pick); // the same pick stays on the ticket; it just resets if it's gone
+      window.scrollTo(0, y);
+    } };
 
   // ---------- start ----------
   window.addEventListener('hashchange', route);

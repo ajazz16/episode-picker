@@ -1,5 +1,5 @@
 // Episode Picker service worker: works offline, but always prefers fresh files when online.
-const CACHE = 'episode-picker-v10';
+const CACHE = 'episode-picker-v11';
 const SHELL = [
   './', 'index.html', 'app.css', 'app.js', 'filmsheet.js', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
