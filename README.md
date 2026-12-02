@@ -57,6 +57,23 @@ python3 tools/synopses.py simpsons --wiki "The Simpsons season {n}"
 python3 tools/synopses.py ghibli
 ```
 
+## Halloweenies (a list the group keeps in a Google Sheet)
+
+**Halloweenies** (`shows/halloweenies.json`) is the horror films watched at our yearly Halloweenies nights. The list lives in a Google Sheet that the group edits. The app reads it live, so a change there shows up in the app within about 5 minutes. No code change or deploy is needed.
+
+- **How it's connected:** the sheet's MOVIES tab is published as CSV (File > Share > Publish to web, that one tab only, CSV). The link is the `sheet` field in `shows/halloweenies.json`. Only the published tab is public; the other tabs (trivia, filler) are not.
+- **Columns** are found by their header names, so you can reorder them or add new ones. These are read: `Title`, `Release Year`, `Director`, `Year Watched`, `Rating`, and `Picked By` if it's added. Renaming one of these headers stops the app from reading that column.
+- **Brackets** in a title, like `Maniac Cop (35mm - Mahoning Drive-In)`, are shown as a note under the title.
+- **Ratings:** 👻 to 👻👻👻👻👻. Anything else (🏆 🥇 🥈 🥉 👽 🗑️) is shown as it is and filed under "Specials".
+- **A row with no Year Watched** is listed at the top as "Not watched yet", so the sheet can double as the nominations list.
+- **Filters:** Halloweenies year, rating and release decade replace the Director chips (`"filters"` in the JSON). The list is grouped by Halloweenies year (`"groupBy": "night"`).
+- **Offline:** the app remembers the last list it read on each device. The saved copy in `shows/` is the fallback when the sheet has never been reached. Refresh that copy now and then with `node tools/build_sheet.mjs halloweenies`, which also updates the count in `shows/index.json`.
+- **Safeguards:** the app refuses a sheet that looks broken and keeps showing the last good list, with a note at the bottom of the page saying what's wrong. A sheet counts as broken if one of the five columns above is missing, if it has no films, or if it has more than a quarter fewer films than the saved copy in `shows/`. The refresh tool refuses the same sheets. To recover, fix the sheet or restore it from File > Version history; the app picks it up within minutes. If films were removed on purpose, run `node tools/build_sheet.mjs halloweenies --force` and publish, so every device accepts the shorter list.
+- **In the sheet itself:** protect the header row (Data > Protect sheets and ranges, "Only you") and name a version after each night (File > Version history > Name current version).
+- **Watched marks** are keyed by title plus Halloweenies year, so fixing a title's spelling in the sheet clears that one film's watched mark.
+
+`filmsheet.js` holds the sheet reader. Both the app and `tools/build_sheet.mjs` use it.
+
 ## Watch orders and crossovers
 
 `shows/watch-orders.json` defines combined watch orders. The app interleaves the shows by air date, keeping each show in its own episode order (the first show listed wins a tie, since Buffy aired before Angel on shared nights).
@@ -100,7 +117,9 @@ One format serves both, and is meant for automatic sync later (`backup.js` docum
 - `backup.js`, `qr.js`: Backup & sync, loaded the first time that screen opens
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
 - `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers, `holidays.json` has holiday episodes)
+- `filmsheet.js`: reads a film list published from a Google Sheet (Halloweenies)
 - `tools/build_show.py`: builds a show file
 - `tools/synopses.py`: adds or refreshes synopses in a show or film file
+- `tools/build_sheet.mjs`: refreshes the saved copy of a sheet-backed film list
 
 Run locally with `python3 -m http.server 8417` and open http://localhost:8417.

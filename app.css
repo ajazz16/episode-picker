@@ -331,3 +331,9 @@ mark { background: #ffd970; color: inherit; border-radius: 3px; padding: 0 1px; 
 .choice > button { justify-self: stretch; justify-content: center; }
 .card.backup .choice p { justify-self: start; font-size: 14px; }
 @media (max-width: 560px) { .choice { grid-template-columns: 1fr; text-align: center; } .card.backup .choice p { justify-self: center; } }
+
+/* ---------- halloweenies ---------- */
+.row .sub.film-note { font-style: italic; }
+.row .d.rating { font-size: 15px; white-space: nowrap; }
+.ticket .rating { font-size: 1.1em; }
+.note .sheet-problem { display: inline-block; background: #fff1d6; color: #5a3410; border: 1.5px solid #c98a2b; border-radius: 8px; padding: 8px 12px; }
