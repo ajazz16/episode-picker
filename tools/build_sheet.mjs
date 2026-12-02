@@ -3,15 +3,18 @@
 //
 //   node tools/build_sheet.mjs halloweenies               # reads the "sheet" link in shows/halloweenies.json
 //   node tools/build_sheet.mjs halloweenies list.csv      # or a CSV file you exported yourself
+//   add --force to save a list that is much shorter than the saved one (after deleting films on purpose)
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const { filmsFromCSV } = createRequire(import.meta.url)(path.join(root, 'filmsheet.js'));
+const { filmsFromCSV, checkSize } = createRequire(import.meta.url)(path.join(root, 'filmsheet.js'));
 
-const [slug, csvPath] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const force = args.includes('--force');
+const [slug, csvPath] = args.filter(a => a !== '--force');
 if (!slug) { console.error('Usage: node tools/build_sheet.mjs <slug> [file.csv]'); process.exit(1); }
 const file = path.join(root, 'shows', `${slug}.json`);
 const show = JSON.parse(await readFile(file, 'utf8'));
@@ -23,7 +26,15 @@ else {
   if (!r.ok) { console.error(`The sheet answered ${r.status}`); process.exit(1); }
   text = await r.text();
 }
-const films = filmsFromCSV(text);
+let films;
+try {
+  films = filmsFromCSV(text);
+  if (!force) checkSize(films, (show.episodes || []).length);
+} catch (err) {
+  const sizeOnly = /films where it had/.test(err.message);
+  console.error(`Not saved. The sheet looks off: ${err.message}. Fix it or restore it from File > Version history${sizeOnly ? ', or add --force if the films were removed on purpose' : ''}.`);
+  process.exit(1);
+}
 const before = new Set((show.episodes || []).map(e => e.id));
 const added = films.filter(f => !before.has(f.id)).map(f => f.title);
 const gone = (show.episodes || []).filter(e => !films.some(f => f.id === e.id)).map(e => e.title);

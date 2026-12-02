@@ -38,17 +38,24 @@
     rating: ['rating', 'score'],
     picker: ['pickedby', 'picker', 'picked'],
   };
+  // Columns the list can't do without. If one goes missing (a renamed or deleted header), the sheet is refused.
+  const REQUIRED = { title: 'Title', year: 'Release Year', director: 'Director', night: 'Year Watched', rating: 'Rating' };
+  // A list that suddenly loses more than this share of its films is refused too (rows deleted by mistake).
+  const MAX_DROP = 0.25;
+
+  class SheetProblem extends Error {}
 
   function filmsFromCSV(text) {
     const rows = parseCSV(text).filter(r => r.some(c => c.trim()));
-    if (!rows.length) throw new Error('The sheet is empty');
+    if (!rows.length) throw new SheetProblem('the sheet is empty');
     const head = rows[0].map(h => h.toLowerCase().replace(/[^a-z]/g, ''));
     const col = {};
     for (const [k, names] of Object.entries(COLS)) {
       const i = names.map(n => head.indexOf(n)).find(i => i >= 0);
       if (i !== undefined) col[k] = i;
     }
-    if (col.title === undefined) throw new Error('No "Title" column in the sheet');
+    const missing = Object.keys(REQUIRED).filter(k => col[k] === undefined).map(k => `"${REQUIRED[k]}"`);
+    if (missing.length) throw new SheetProblem(`the ${missing.join(', ')} column${missing.length > 1 ? 's are' : ' is'} missing`);
     const cell = (r, k) => col[k] === undefined ? '' : String(r[col[k]] ?? '').trim();
     const num = v => { const n = parseInt(v, 10); return Number.isFinite(n) ? n : null; };
     const used = new Set();
@@ -84,7 +91,14 @@
     return films;
   }
 
-  const api = { parseCSV, filmsFromCSV };
+  // Throws a SheetProblem when the new list is much shorter than the last good one.
+  function checkSize(films, lastCount) {
+    if (!films.length) throw new SheetProblem('the list is empty');
+    if (lastCount && films.length < lastCount * (1 - MAX_DROP))
+      throw new SheetProblem(`it has ${films.length} films where it had ${lastCount}`);
+  }
+
+  const api = { parseCSV, filmsFromCSV, checkSize, SheetProblem, REQUIRED, MAX_DROP };
   if (typeof module === 'object' && module.exports) module.exports = api;
   else root.FilmSheet = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -49,6 +49,8 @@ A built-in entry with `"kind": "films"` is a film collection instead of a TV sho
 - **A row with no Year Watched** is listed at the top as "Not watched yet", so the sheet can double as the nominations list.
 - **Filters:** Halloweenies year, rating and release decade replace the Director chips (`"filters"` in the JSON). The list is grouped by Halloweenies year (`"groupBy": "night"`).
 - **Offline:** the app remembers the last list it read on each device. The saved copy in `shows/` is the fallback when the sheet has never been reached. Refresh that copy now and then with `node tools/build_sheet.mjs halloweenies`, which also updates the count in `shows/index.json`.
+- **Safeguards:** the app refuses a sheet that looks broken and keeps showing the last good list, with a note at the bottom of the page saying what's wrong. A sheet counts as broken if one of the five columns above is missing, if it has no films, or if it has more than a quarter fewer films than the saved copy in `shows/`. The refresh tool refuses the same sheets. To recover, fix the sheet or restore it from File > Version history; the app picks it up within minutes. If films were removed on purpose, run `node tools/build_sheet.mjs halloweenies --force` and publish, so every device accepts the shorter list.
+- **In the sheet itself:** protect the header row (Data > Protect sheets and ranges, "Only you") and name a version after each night (File > Version history > Name current version).
 - **Watched marks** are keyed by title plus Halloweenies year, so fixing a title's spelling in the sheet clears that one film's watched mark.
 
 `filmsheet.js` holds the sheet reader. Both the app and `tools/build_sheet.mjs` use it.

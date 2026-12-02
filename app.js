@@ -134,8 +134,16 @@
   // A film list the group keeps in a published Google Sheet: read it live, remember the last good read on
   // this device, and fall back to that (or the saved copy in shows/) when offline.
   const SHEET_KEY = slug => `episode-picker-sheet-${slug}`;
+  // A sheet that looks broken (a required column gone, or a big drop in films) is refused, and the
+  // last good list stays up until the sheet is fixed or restored from Google's version history.
   async function readSheet(show) {
-    show.from = 'saved';
+    show.from = 'saved'; show.problem = '';
+    // Compare against the saved copy in shows/, not this device's last read, so a deliberate big cut
+    // goes through once that copy is refreshed (node tools/build_sheet.mjs <slug> --force).
+    const savedCount = show.episodes.length;
+    const last = readJSON(SHEET_KEY(show.slug), null);
+    const lastGood = last && Array.isArray(last.episodes) && last.episodes.length && last.at >= (show.updated || '') ? last : null;
+    if (lastGood) { show.episodes = lastGood.episodes; show.updated = lastGood.at; }
     try {
       if (!window.FilmSheet) throw new Error('no parser');
       const ctl = new AbortController();
@@ -143,14 +151,11 @@
       const r = await fetch(show.sheet, { signal: ctl.signal, cache: 'no-cache' }).finally(() => clearTimeout(t));
       if (!r.ok) throw new Error('sheet ' + r.status);
       const eps = FilmSheet.filmsFromCSV(await r.text());
-      if (!eps.length) throw new Error('empty sheet');
+      FilmSheet.checkSize(eps, savedCount);
       show.episodes = eps; show.from = 'live'; show.updated = localToday();
       writeJSON(SHEET_KEY(show.slug), { at: show.updated, episodes: eps });
-    } catch (_) {
-      const last = readJSON(SHEET_KEY(show.slug), null);
-      if (last && Array.isArray(last.episodes) && last.episodes.length && last.at >= (show.updated || '')) {
-        show.episodes = last.episodes; show.updated = last.at;
-      }
+    } catch (err) {
+      if (window.FilmSheet && err instanceof FilmSheet.SheetProblem) { show.from = 'refused'; show.problem = err.message; }
     }
     show.count = show.episodes.length;
   }
@@ -629,6 +634,7 @@
       <p class="note">${show.custom
         ? `Added from TVmaze on ${esc(fmtDate(show.updated))}. Saved on this device only.`
         : show.sheet ? (show.from === 'live' ? `Read live from ${esc(show.source)}. Edits there show up here within a few minutes.`
+          : show.from === 'refused' ? `<span class="sheet-problem"><b>The sheet looks off:</b> ${esc(show.problem)}. Showing the list from ${esc(fmtDate(show.updated))} until it’s fixed. To undo a bad edit, use File > Version history in the sheet.</span>`
           : `Couldn’t reach ${esc(show.source)}, so this is the copy saved on ${esc(fmtDate(show.updated))}.`)
         : `${films ? 'Film' : 'Episode'} data from ${esc(show.source || 'TVmaze')}, updated ${esc(fmtDate(show.updated))}.`}</p>`;
 
