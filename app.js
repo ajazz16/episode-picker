@@ -213,6 +213,18 @@
   }
   const isSpinning = () => spinTimer !== null;
 
+  // Long lists skip layout for off-screen sections (content-visibility), so a row's position changes
+  // as sections above it get laid out. Jump, then re-check over a few frames until it stays centered.
+  function scrollToRow(row) {
+    let tries = 0;
+    const go = () => {
+      row.scrollIntoView({ block: 'center' });
+      const r = row.getBoundingClientRect();
+      if (tries++ < 10 && Math.abs(r.top + r.height / 2 - innerHeight / 2) > 8) requestAnimationFrame(go);
+    };
+    go();
+  }
+
   // pool for one show, honoring its holiday or season filter and skip-watched toggle.
   // A chosen holiday replaces the season filter (holiday episodes span every season).
   function poolFor(show) {
@@ -470,19 +482,23 @@
       const x = selected || nextUp(); if (!x) return;
       if (ost.filter === 'xo' && !xoversFor(x.slug, x.e).length) { ost.filter = 'all'; saveState(); renderList(); }
       const row = document.querySelector(`.row[data-id="${x.slug}:${epKey(x.e)}"]`);
-      if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.focus({ preventScroll: true }); }
+      if (row) { scrollToRow(row); row.focus({ preventScroll: true }); }
     });
 
     const renderList = () => {
       document.querySelectorAll('[data-f]').forEach(b => { const on = b.dataset.f === ost.filter; b.setAttribute('aria-pressed', on); b.setAttribute('aria-checked', on); });
       let html = '', era = null, open = false;
+      // rows per section, for the off-screen size guess (see .season in app.css)
+      const shown = seq.map((x, idx) => !(ost.filter === 'xo' && !xoversFor(x.slug, x.e).length));
+      const perEra = {}; seq.forEach((x, idx) => { if (shown[idx]) perEra[eras[idx]] = (perEra[eras[idx]] || 0) + 1; });
+      const rowGuess = matchMedia('(max-width: 560px)').matches ? 90 : 62;
       seq.forEach((x, idx) => {
         const xs = xoversFor(x.slug, x.e);
-        if (ost.filter === 'xo' && !xs.length) return;
+        if (!shown[idx]) return;
         if (eras[idx] !== era) {
           if (open) html += '</div></div>';
           era = eras[idx];
-          html += `<div class="season"><h3>${esc(era)}</h3><div class="rows">`;
+          html += `<div class="season" style="contain-intrinsic-size: auto ${30 + perEra[era] * rowGuess}px"><h3>${esc(era)}</h3><div class="rows">`;
           open = true;
         }
         const m = metaFor(x.slug) || {};
@@ -733,12 +749,15 @@
       const group = e => films ? Math.floor(e.year / 10) * 10 : e.s; // films group by decade
       res.forEach(e => { const g = group(e); if (!by.has(g)) by.set(g, []); by.get(g).push(e); });
       let html = '';
+      const rowGuess = matchMedia('(max-width: 560px)').matches ? 90 : 62; // measured row heights, phone and desktop
       for (const [s, eps] of by) {
         // one button per season (or decade, for films): marks every aired item shown in this group, or unmarks them if all are watched
         const keys = eps.filter(aired).map(epKey);
         const allW = keys.length && keys.every(k => st.watched.includes(k));
         const seasonBtn = keys.length ? `<button type="button" class="season-all${allW ? ' on' : ''}" data-keys="${keys.join(',')}" aria-pressed="${!!allW}">${allW ? 'Unmark all' : 'Mark all watched'}</button>` : '';
-        html += films ? `<div class="season"><h3 class="decade">${s}s <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">` : `<div class="season"><h3>Season ${s} <span>${yearsOf(s)}</span>${seasonBtn}</h3><div class="rows">`;
+        // size guess for off-screen groups (see .season in app.css), so short groups don't leave gaps while scrolling
+        const est = `style="contain-intrinsic-size: auto ${30 + eps.length * rowGuess}px"`;
+        html += films ? `<div class="season" ${est}><h3 class="decade">${s}s <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">` : `<div class="season" ${est}><h3>Season ${s} <span>${yearsOf(s)}</span>${seasonBtn}</h3><div class="rows">`;
         for (const e of eps) {
           const w = isWatched(e), up = !aired(e);
           const credit = films ? (e.director ? 'Directed by ' + e.director : '')
@@ -822,7 +841,7 @@
     if (preKey && byKey.has(preKey)) {
       show1(byKey.get(preKey));
       const row = document.querySelector(`.row[data-k="${preKey}"]`);
-      if (row) row.scrollIntoView({ block: 'center' });
+      if (row) scrollToRow(row);
     }
   }
 

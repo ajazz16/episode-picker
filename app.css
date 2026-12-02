@@ -176,7 +176,7 @@ main { max-width: 980px; margin: 0 auto; padding: 20px 16px calc(env(safe-area-i
   background: var(--paper); color: var(--ink);
 }
 .count { font-size: 14px; color: var(--ink-soft); width: 100%; }
-.season { margin-top: 18px; content-visibility: auto; contain-intrinsic-size: auto 900px; } /* off-screen seasons skip layout: keeps 800-episode lists quick */
+.season { margin-top: 18px; content-visibility: auto; contain-intrinsic-size: auto 900px; } /* off-screen seasons skip layout: keeps 800-episode lists quick. renderList sets a per-group size guess inline */
 .season h3 {
   margin: 0 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: 1px;
   display: flex; align-items: baseline; gap: 8px;
