@@ -699,7 +699,11 @@
       res.forEach(e => { if (!by.has(e.s)) by.set(e.s, []); by.get(e.s).push(e); });
       let html = '';
       for (const [s, eps] of by) {
-        html += `<div class="season"><h3>Season ${s} <span>${yearsOf(s)}</span></h3><div class="rows">`;
+        // one button per season: marks every aired episode shown in this group (or unmarks them if all are watched)
+        const keys = eps.filter(aired).map(epKey);
+        const allW = keys.length && keys.every(k => st.watched.includes(k));
+        const seasonBtn = keys.length ? `<button type="button" class="season-all${allW ? ' on' : ''}" data-keys="${keys.join(',')}" aria-pressed="${!!allW}">${allW ? 'Unmark all' : 'Mark all watched'}</button>` : '';
+        html += `<div class="season"><h3>Season ${s} <span>${yearsOf(s)}</span>${seasonBtn}</h3><div class="rows">`;
         for (const e of eps) {
           const w = isWatched(e), up = !aired(e);
           const credit = [e.writer && 'Written by ' + e.writer, e.director && 'directed by ' + e.director].filter(Boolean).join(', ');
@@ -717,6 +721,15 @@
     };
     const byKey = new Map(show.episodes.map(e => [epKey(e), e]));
     $('#list').addEventListener('click', ev => {
+      const sa = ev.target.closest('.season-all');
+      if (sa) {
+        const keys = sa.dataset.keys.split(',');
+        const unmark = keys.every(k => st.watched.includes(k));
+        st.watched = unmark ? st.watched.filter(k => !keys.includes(k)) : [...new Set([...st.watched, ...keys])];
+        saveState(); renderList(); renderWatchBtn(); renderPool();
+        toast(`${keys.length} episode${keys.length === 1 ? '' : 's'} ${unmark ? 'unmarked' : 'marked watched'}`);
+        return;
+      }
       const row = ev.target.closest('.row'); if (!row) return;
       const e = byKey.get(row.dataset.k);
       if (ev.target.closest('.check')) { toggleWatched(e); return; }
