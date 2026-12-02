@@ -3,6 +3,7 @@ Halloweenies session handover (branch claude/halloweenies-6e763d, commits 22a8cd
 What it is: a films show (`kind: "films"`) whose list is read live from the group's Google Sheet (MOVIES tab published as CSV).
 The `sheet` link now points at the group's MASTER sheet (MOVIES tab only; other tabs verified not exposed).
 Three corrections (Cemetery Man director, Deadtime Stories "Delman", New Nightmare 1994) are in the saved copy but were only made in Alex's test duplicate; until Alex copies them into the master, the live app shows the old values. Don't refresh the saved copy from the master before that, or the fixes in it get undone.
+Resolved 2026-12-02: the master sheet has all three corrections; `node tools/build_sheet.mjs halloweenies` gives 77 films and no change to the saved copy, so refreshing from the master is safe again.
 Safeguards (commit 8b450bd): a missing required column, an empty list, or >25% fewer films than the saved copy is refused; the last good list stays with a note. build_sheet.mjs refuses the same (--force for deliberate cuts).
 
 Shared-file changes to watch when merging:
