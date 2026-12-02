@@ -234,6 +234,7 @@ mark { background: #ffd970; color: inherit; border-radius: 3px; padding: 0 1px; 
 }
 .badge.xo { background: var(--bun); color: var(--ink); border: 1.5px solid var(--ink); }
 .badge.guest { background: transparent; color: var(--ink-soft); border: 1.5px dashed var(--ink-soft); }
+.badge.via { background: var(--accent); color: #fff; border: 1.5px solid var(--accent); text-transform: none; letter-spacing: 0; } /* streaming exclusives, e.g. Disney+ */
 .row.xo { box-shadow: inset 5px 0 0 var(--bun); }
 .row .se { display: flex; flex-direction: column; gap: 3px; align-items: flex-start; }
 .pill-show {
