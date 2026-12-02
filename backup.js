@@ -250,7 +250,10 @@
     failed: 'Couldn’t reach the sync server. It’ll try again shortly.', storage: 'This device is out of storage space, so the latest changes couldn’t be saved here.' };
 
   // ---------- automatic sync card ----------
+  const grouped = code => (String(code || '').match(/.{1,4}/g) || []).join(' ');
+  const appAddress = () => `${location.host}${location.pathname}`.replace(/\/index\.html$/, '/');
   function syncCard(ctx) {
+    const { esc } = ctx;
     const A = window.EPAutoSync, st = A && A.status();
     if (!st || !st.available) return '';
     if (!st.on) return `
@@ -258,6 +261,28 @@
         <h2 id="syncHead">Automatic sync</h2>
         <p>Keep your phone and computer in step on their own: mark an episode on one and it’s marked on the others. Turn it on here, then open your sync link on each of your other devices.</p>
         <div class="btn-row"><button class="pick-btn small" id="syncOnBtn" type="button">Turn on automatic sync</button></div>
+        <form class="code-form" id="codeForm" autocomplete="on">
+          <label for="codeInput">Already have a sync code? Paste it, or your sync link, to get your watched list back on this device.</label>
+          <input type="text" name="username" value="Episode Picker sync" autocomplete="username" class="sr" tabindex="-1" aria-hidden="true">
+          <div class="code-row">
+            <input class="search" type="password" id="codeInput" name="password" autocomplete="current-password" placeholder="Sync code or link" spellcheck="false" autocapitalize="off">
+            <button class="ghost" id="codeBtn" type="submit">Use code</button>
+          </div>
+        </form>
+      </section>`;
+    const tip = `Save it like a password: website <b>${esc(appAddress())}</b>, user name <b>Episode Picker sync</b>, and the code as the password.`;
+    if (!st.saved) return `
+      <section class="card backup save-step" aria-labelledby="syncHead">
+        <h2 id="syncHead">Save your sync code</h2>
+        <p>This code is the key to your watched list. If this device is lost or its browser data is cleared, you’ll need it to get everything back.
+        Save it now in Passwords, 1Password, Bitwarden or wherever you keep your passwords.</p>
+        <div class="sync-code" id="syncCode" aria-label="Your sync code">${esc(grouped(st.code))}</div>
+        <div class="btn-row">
+          <button class="ghost" id="copyCodeBtn" type="button">Copy code</button>
+          <button class="ghost" id="syncCopyBtn" type="button">Copy sync link</button>
+        </div>
+        <p class="tip">${tip} Automatic sync is already on.</p>
+        <div class="btn-row"><button class="pick-btn small" id="savedBtn" type="button">I’ve saved it</button></div>
       </section>`;
     return `
       <section class="card backup" aria-labelledby="syncHead">
@@ -265,8 +290,10 @@
         <div class="pool" id="syncStatus" role="status"></div>
         <p>To add another of your devices, open this link on it or scan the code with its camera. Keep it to yourself: anyone with it can see and change your watched list.</p>
         <div class="qr" id="syncQr"></div>
+        <div class="code-line"><span>Your sync code</span> <span class="sync-code small" id="syncCode">${esc(grouped(st.code))}</span></div>
         <div class="btn-row">
           <button class="pick-btn small" id="syncCopyBtn" type="button">Copy sync link</button>
+          <button class="ghost" id="copyCodeBtn" type="button">Copy code</button>
           <button class="ghost" id="syncNowBtn" type="button">Sync now</button>
           <button class="ghost" id="syncOffBtn" type="button">Turn off here</button>
         </div>
@@ -277,11 +304,23 @@
     if (!A) return;
     if ($('#syncOnBtn')) $('#syncOnBtn').addEventListener('click', () => {
       if (!A.turnOn()) { ctx.toast('Couldn’t turn on sync: this device is out of storage space.'); return; }
-      ctx.toast('Automatic sync is on. Open the sync link on your other devices.');
       ctx.route();
     });
-    if (!$('#syncStatus')) return;
-    const link = A.linkFor(A.status().code);
+    if ($('#codeForm')) $('#codeForm').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const code = A.codeFrom($('#codeInput').value);
+      if (!code) { ctx.toast('That isn’t a sync code. It’s 22 letters, numbers, - or _, or a link with #/sync/ in it.'); return; }
+      location.hash = `#/sync/${code}`;
+    });
+    const st = A.status();
+    if (!st.on) return;
+    const link = A.linkFor(st.code);
+    $('#copyCodeBtn').addEventListener('click', async () => ctx.toast(await copyText(st.code) ? 'Sync code copied' : 'Couldn’t copy. Select the code and copy it instead.'));
+    $('#syncCopyBtn').addEventListener('click', async () => ctx.toast(await copyText(link) ? 'Sync link copied' : 'Couldn’t copy the link.'));
+    if ($('#savedBtn')) {
+      $('#savedBtn').addEventListener('click', () => { A.markSaved(); ctx.toast('Great. Now open your sync link on your other devices.'); ctx.route(); });
+      return;
+    }
     const svg = window.QR ? window.QR.svg(link, { label: 'QR code for your automatic sync link' }) : '';
     $('#syncQr').innerHTML = svg || '';
     $('#syncQr').classList.toggle('has-code', !!svg);
@@ -294,7 +333,6 @@
     show(A.status());
     const off = A.onChange(s => { if (!show(s)) off(); });
     const tick = setInterval(() => { if (!show(A.status())) clearInterval(tick); }, 30000);
-    $('#syncCopyBtn').addEventListener('click', async () => ctx.toast(await copyText(link) ? 'Sync link copied. Open it on your other device.' : 'Couldn’t copy the link.'));
     $('#syncNowBtn').addEventListener('click', () => A.syncNow());
     $('#syncOffBtn').addEventListener('click', () => {
       if (!confirm('Turn off automatic sync on this device? Your watched marks stay here, and your other devices keep syncing with each other.')) return;
