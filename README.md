@@ -28,6 +28,16 @@ It pulls the episode list from TVmaze, reads writer and director credits from Wi
 | Buffy the Vampire Slayer | 144 (S1 to S7) | Air dates follow Wikipedia where TVmaze differs ("Earshot", "Teacher's Pet") |
 | Angel | 110 (S1 to S5) | |
 
+## Films
+
+A built-in entry with `"kind": "films"` is a film collection instead of a TV show: each entry in `episodes` has an `id`, `title`, `year`, `airdate` (release date), `director`, `runtime` and a `link` for "What's it about?". The app shows years and directors instead of season codes, groups the list by decade, and has a Director filter in place of season chips. Watched marks are keyed by `id`, so never change an id once it's published.
+
+**Studio Ghibli** (`shows/ghibli.json`): 25 films, from Wikipedia's list of Studio Ghibli works, cross-checked with ghibli.jp (directors, years, runtimes) and TMDb (years). Edge cases are kept in and tagged:
+
+- *Nausicaä of the Valley of the Wind* (1984): made at Topcraft before Ghibli was founded. Tagged "Before Ghibli".
+- *Ocean Waves* (1993) and *Earwig and the Witch* (2020): premiered on Japanese TV. Tagged "TV film".
+- *The Red Turtle* (2016): a co-production with Wild Bunch, directed by Michaël Dudok de Wit. Tagged "Co-production".
+
 ## Watch orders and crossovers
 
 `shows/watch-orders.json` defines combined watch orders. The app interleaves the shows by air date, keeping each show in its own episode order (the first show listed wins a tie, since Buffy aired before Angel on shared nights).
@@ -43,7 +53,7 @@ Only add a crossover when at least two sources confirm it (for Buffy + Angel: Do
 
 - `index.html`, `app.js`, `app.css`: the app
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
-- `shows/`: built-in show data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers)
+- `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers)
 - `tools/build_show.py`: builds a show file
 
 Run locally with `python3 -m http.server 8417` and open http://localhost:8417.
