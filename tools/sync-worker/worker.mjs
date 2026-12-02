@@ -41,7 +41,11 @@ export default {
     if (origin && !h['Access-Control-Allow-Origin']) return json({ error: 'origin' }, 403, h);
     if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
 
-    const m = /^\/v1\/s\/([^/]+)$/.exec(new URL(req.url).pathname);
+    const pathname = new URL(req.url).pathname;
+    if (pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
+      return new Response('Episode Picker sync server is running.\n', { status: 200, headers: { ...h, 'Content-Type': 'text/plain; charset=utf-8' } });
+    }
+    const m = /^\/v1\/s\/([^/]+)$/.exec(pathname);
     if (!m || !CODE.test(m[1])) return json({ error: 'not found' }, 404, h);
     const key = 's:' + m[1];
 

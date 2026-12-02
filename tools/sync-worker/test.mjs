@@ -93,6 +93,12 @@ const CODE = 'AbCdEfGhIjKlMnOpQrStUv';
 const call = (method, path, body, origin = 'https://ajazz16.github.io') =>
   worker.fetch(new Request('https://sync.example' + path, { method, body: body && JSON.stringify(body), headers: origin ? { Origin: origin, 'Content-Type': 'application/json' } : {} }), env);
 
+await test('worker: root address says it is running', async () => {
+  const r = await call('GET', '/', null, null);
+  assert.equal(r.status, 200);
+  assert.match(await r.text(), /sync server is running/);
+});
+
 await test('worker: empty code is 404, bad code is 404', async () => {
   assert.equal((await call('GET', `/v1/s/${CODE}`)).status, 404);
   assert.equal((await call('GET', '/v1/s/short')).status, 404);
