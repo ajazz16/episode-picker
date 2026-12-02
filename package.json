@@ -1,0 +1,12 @@
+{
+  "name": "episode-picker",
+  "private": true,
+  "description": "Episode Picker is a static site; this file only holds the test tools.",
+  "scripts": {
+    "test": "node tests/run.mjs",
+    "test:live": "node tests/run.mjs --live"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}
