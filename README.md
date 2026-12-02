@@ -113,7 +113,7 @@ One format serves both, and is meant for automatic sync later (`backup.js` docum
 
 ### Automatic sync
 
-Each person turns it on once and gets a sync code (128 random bits). Their other devices join by opening the sync link (`#/sync/<code>`) or scanning its QR. Nobody signs in: the code is the only secret. The card only appears once `DEFAULT_URL` in `autosync.js` points at the deployed Worker.
+Each person turns it on once and gets a sync code (128 random bits). Their other devices join by opening the sync link (`#/sync/<code>`) or scanning its QR. Nobody signs in: the code is the only secret. The Worker runs at `https://episode-picker-sync.ajazz16.workers.dev` (`DEFAULT_URL` in `autosync.js`; with it empty, the card is hidden).
 
 - A device syncs when the app opens, when it comes back to the front, every 5 minutes while open, and a few seconds after a change.
 - It sends backup format **version 2**, which is version 1 plus `sync`: change clocks for every watched mark, each show's settings, the top-level settings and each added show. `sync-merge.js` merges two of them. The newest change wins per episode, so un-marking syncs too. Marks made before sync was on count as undated, so they just combine.

@@ -6,13 +6,13 @@
 (() => {
   'use strict';
   const S = window.EpisodeSync;
-  // The deployed Worker's address. Empty until Alex deploys it: the Automatic sync card stays hidden until then.
-  const DEFAULT_URL = '';
+  // The deployed Worker (tools/sync-worker). With no address the Automatic sync card stays hidden.
+  const DEFAULT_URL = 'https://episode-picker-sync.ajazz16.workers.dev';
   const KEY = 'episode-picker-sync-v1'; // { code, sync, seen, last, error }
   const DEBOUNCE = 4000, EVERY = 5 * 60 * 1000, TIMEOUT = 15000;
   const CODE_RE = /^[A-Za-z0-9_-]{22}$/;
   const clone = v => JSON.parse(JSON.stringify(v));
-  const url = () => String(window.EP_SYNC_URL || DEFAULT_URL).replace(/\/+$/, '');
+  const url = () => String(window.EP_SYNC_URL ?? DEFAULT_URL).replace(/\/+$/, '');
 
   let ctx = null, timer = 0, every = 0, running = null, again = false;
   const listeners = new Set();

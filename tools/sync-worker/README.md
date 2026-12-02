@@ -11,7 +11,10 @@ The code is the only secret, and nobody signs in.
 Free-plan limits (checked 2026-12-02): 100,000 Worker requests a day, and KV 100,000 reads and 1,000 writes a day with 1 write per second per key.
 Over a limit, calls fail until 00:00 UTC and nothing is billed. The Worker skips the write when a sync changes nothing.
 
-## One-time setup (Alex)
+Deployed 2026-12-02 to Alex's Cloudflare account, beside his website: https://episode-picker-sync.ajazz16.workers.dev (KV namespace `SYNC`).
+To ship a change to the Worker, run `npx wrangler deploy` in this folder (after `npx wrangler login` on a new Mac).
+
+## Setup from scratch (already done)
 
 1. Make a free Cloudflare account at dash.cloudflare.com. No card is needed.
 2. In this folder, run `npx wrangler login`, then `npx wrangler kv namespace create SYNC`, and paste the printed id into `wrangler.toml`.
