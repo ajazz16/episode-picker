@@ -27,6 +27,7 @@ It pulls the episode list from TVmaze, reads writer and director credits from Wi
 | Bob's Burgers | 313 (S1 to S16) | |
 | Buffy the Vampire Slayer | 144 (S1 to S7) | Air dates follow Wikipedia where TVmaze differs ("Earshot", "Teacher's Pet") |
 | Angel | 110 (S1 to S5) | |
+| The Simpsons | 812 (S1 to S38) | Holiday chips, with "Treehouse of Horror" standing in for Halloween. Disney+ exclusive episodes aren't on TVmaze, so they aren't listed |
 
 ## Films
 
@@ -49,11 +50,17 @@ Each entry in `crossovers` is either:
 
 Only add a crossover when at least two sources confirm it (for Buffy + Angel: Doux Reviews' crossover guide, Wikipedia's episode summaries, TVmaze). Notes are written fresh, never copied.
 
+## Holidays
+
+`shows/holidays.json` maps a show to its holiday episodes, in calendar order: `{ "simpsons": [{ "id": "christmas", "name": "Christmas", "eps": ["1x1", ...] }] }`. A show with holidays gets a Holidays chip row that narrows the picker and the list. Ids are shared across shows where they mean the same holiday; The Simpsons uses `treehouse` ("Treehouse of Horror") in place of `halloween`.
+
+Only add an episode when at least two independent sources confirm it (the show's wikis, TVmaze summaries, Wikipedia, published lists). A holiday only mentioned in a gag doesn't count.
+
 ## Files
 
 - `index.html`, `app.js`, `app.css`: the app
 - `sw.js`, `manifest.webmanifest`, `icons/`: offline support and Home Screen install
-- `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers)
+- `shows/`: built-in show and film data (`index.json` lists them, `watch-orders.json` has watch orders and crossovers, `holidays.json` has holiday episodes)
 - `tools/build_show.py`: builds a show file
 
 Run locally with `python3 -m http.server 8417` and open http://localhost:8417.

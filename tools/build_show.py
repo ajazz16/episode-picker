@@ -12,7 +12,7 @@ and TVmaze's spelling is kept as "alt" so search finds both.
 Writes shows/<slug>.json and adds or updates the entry in shows/index.json.
 Plot summaries are never copied from either source.
 """
-import argparse, json, re, subprocess, sys, time, unicodedata, urllib.parse
+import argparse, html, json, re, subprocess, sys, time, unicodedata, urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,7 +60,7 @@ def clean(v):
     v = re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]', r'\1', v)
     v = re.sub(r'<br\s*/?>|<hr\s*/?>', ' / ', v)
     v = re.sub(r'<[^>]+>', '', v)
-    v = v.replace("'''", '').replace("''", '').replace('&amp;', '&').replace('&nbsp;', ' ')
+    v = html.unescape(v.replace("'''", '').replace("''", ''))
     return re.sub(r'\s+', ' ', v).strip().strip('"').strip()
 
 
@@ -87,6 +87,16 @@ def parse_wiki(text, season):
         date = '%s-%02d-%02d' % (dates[0][0], int(dates[0][1]), int(dates[0][2])) if dates else ''
         parts = int(clean(f.get('NumParts', '1')) or 1)
         title = clean(f.get('Title', ''))
+        if parts > 1 and 'EpisodeNumber2_1' not in f:
+            # Anthology episode (Treehouse of Horror): one episode whose parts are segments,
+            # each with its own writer and director. Join the segment credits.
+            ep = clean(f.get('EpisodeNumber2', ''))
+            if ep.isdigit():
+                joined = lambda k: ', '.join(dict.fromkeys(
+                    x for x in (clean(f.get(f'{k}_{p}', '')) for p in range(1, parts + 1)) if x)) or clean(f.get(k, ''))
+                out[(season, int(ep))] = {'title': title, 'writer': joined('WrittenBy'),
+                                          'director': joined('DirectedBy'), 'airdate': date}
+            continue
         for p in range(1, parts + 1):
             sfx = '' if parts == 1 else f'_{p}'
             ep = clean(f.get('EpisodeNumber2' + sfx, ''))

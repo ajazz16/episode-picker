@@ -125,6 +125,10 @@ main { max-width: 980px; margin: 0 auto; padding: 20px 16px calc(env(safe-area-i
 .chip .n { font-weight: 500; color: var(--ink-soft); margin-left: 2px; }
 .chip[aria-pressed="true"] .n { color: var(--ink); }
 .chips.muted .chip { opacity: .4; }
+/* long-running shows (The Simpsons): smaller season chips so 38 of them stay a compact block */
+.chips.dense { gap: 4px; }
+.chips.dense .chip { min-width: 34px; padding: 5px 4px; font-size: 12px; font-variant-numeric: tabular-nums; }
+.chips.dense .chip.small { padding: 5px 8px; }
 .badge.hol { background: var(--cream); color: var(--ink); border: 1.5px solid var(--ink-soft); text-transform: none; letter-spacing: 0; }
 .toggles { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; font-size: 14px; }
 .toggles label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
@@ -172,7 +176,7 @@ main { max-width: 980px; margin: 0 auto; padding: 20px 16px calc(env(safe-area-i
   background: var(--paper); color: var(--ink);
 }
 .count { font-size: 14px; color: var(--ink-soft); width: 100%; }
-.season { margin-top: 18px; }
+.season { margin-top: 18px; content-visibility: auto; contain-intrinsic-size: auto 900px; } /* off-screen seasons skip layout: keeps 800-episode lists quick */
 .season h3 {
   margin: 0 0 6px; font-size: 15px; text-transform: uppercase; letter-spacing: 1px;
   display: flex; align-items: baseline; gap: 8px;

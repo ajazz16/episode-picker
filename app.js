@@ -549,7 +549,7 @@
           <div class="chips" id="holidayChips" role="radiogroup" aria-label="Holiday"></div>` : ''}
           ${films ? `<div class="label" id="directorLabel">Director</div>
           <div class="chips" id="directorChips" role="radiogroup" aria-labelledby="directorLabel"></div>` : `<div class="label" id="seasonLabel">Pick from seasons</div>
-          <div class="chips" id="seasonChips"></div>`}
+          <div class="chips${seasons.length > 20 ? ' dense' : ''}" id="seasonChips"></div>`}
           <div class="toggles"><label><input type="checkbox" id="skipWatched"> Skip ${unit(show, 2)} I've watched</label></div>
           <div class="pool" id="pool"></div>
         </div>
