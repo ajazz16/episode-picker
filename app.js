@@ -179,18 +179,33 @@
   }
 
   // ---------- theme + top bar ----------
+  // A show's colour, mixed toward white or black until it reads as text on the dark or light page
+  // (and on the paper ticket), plus a bright version for the marquee bulbs.
+  const lum = hex => {
+    const n = parseInt(hex.slice(1), 16);
+    const [r, g, b] = [16, 8, 0].map(s => { const v = ((n >> s) & 255) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const mix = (hex, to, f) => {
+    const a = parseInt(hex.slice(1), 16), b = parseInt(to.slice(1), 16);
+    return '#' + [16, 8, 0].map(s => Math.round(((a >> s) & 255) * (1 - f) + ((b >> s) & 255) * f).toString(16).padStart(2, '0')).join('');
+  };
+  const toward = (hex, to, ok) => { for (let f = 0; f <= 1; f += 0.05) { const c = mix(hex, to, f); if (ok(lum(c))) return c; } return to; };
   function setTheme(color) {
-    const c = color || DEFAULT_ACCENT;
-    document.documentElement.style.setProperty('--accent', c);
-    document.documentElement.style.setProperty('--accent-deep', shade(c, 0.7));
-    $('meta[name="theme-color"]').setAttribute('content', c);
+    const c = /^#[0-9a-f]{6}$/i.test(color || '') ? color : DEFAULT_ACCENT;
+    const root = document.documentElement.style;
+    root.setProperty('--accent', c);
+    root.setProperty('--accent-deep', shade(c, 0.7));
+    root.setProperty('--acc-on-dark', toward(c, '#ffffff', L => L >= 0.3));   // 7:1 or better on the dark page
+    root.setProperty('--acc-on-light', toward(c, '#000000', L => L <= 0.15)); // 4.5:1 or better on paper
+    root.setProperty('--bulb-c', c === DEFAULT_ACCENT ? '#ffd77a' : toward(c, '#ffffff', L => L >= 0.45));
+    root.setProperty('--bulb-l', c === DEFAULT_ACCENT ? '#e8a530' : toward(c, '#ffffff', L => L >= 0.12));
   }
   function setBar(title, sub, back) {
-    $('#barTitle').textContent = title;
+    $('#barTitle').innerHTML = title === 'Episode Picker' ? 'Episode <span>Picker</span>' : esc(title);
     $('#barSub').textContent = sub || '';
     $('#barSub').hidden = !sub;
-    // keep the button's grid slot even when hidden so the title stays centered
-    $('#backBtn').style.visibility = back ? 'visible' : 'hidden';
+    $('#backBtn').hidden = !back;
     document.title = title === 'Episode Picker' ? title : `${title} · Episode Picker`;
   }
   $('#backBtn').addEventListener('click', () => { location.hash = '#/'; });
@@ -205,9 +220,10 @@
 
   // ---------- the ticket + spin, shared by home and show pages ----------
   function ticketHTML(idle) {
-    return `<div class="ticket empty" data-ticket aria-live="polite">
-      <span class="show-name" data-show hidden></span>
-      <span class="code" data-code>${esc(idle.code)}</span>
+    // A paper admit-one ticket under a row of marquee bulbs; the season and episode sit on the stub.
+    return `<div class="marquee"><div class="bulbs" aria-hidden="true"></div>
+    <div class="ticket empty" data-ticket aria-live="polite">
+      <div class="adm"><span class="show-name" data-show hidden></span><span class="admit" aria-hidden="true">Admit one</span></div>
       <div class="title" data-title>${esc(idle.title)}</div>
       <div class="meta" data-meta>${esc(idle.meta)}</div>
       <div class="about" data-about hidden>
@@ -215,7 +231,9 @@
         <div class="synopsis" id="synopsis" hidden><p data-syn></p><p class="credit" data-credit></p></div>
       </div>
       <div class="links" data-links></div>
-    </div>`;
+      <div class="perf" aria-hidden="true"></div>
+      <div class="stub"><span class="code" data-code>${esc(idle.code)}</span><b class="big" data-big aria-hidden="true"></b></div>
+    </div></div>`;
   }
   function fillTicket(root, show, e, { withShow = false } = {}) {
     const t = $('[data-ticket]', root);
@@ -225,6 +243,7 @@
     $('[data-code]', t).textContent = e.id ? [e.year, e.runtime && e.runtime + ' min', e.tag, e.night && 'Halloweenies ' + e.night].filter(Boolean).join(' · ')
       : `Season ${e.s} · Episode ${e.e}${e.n ? ' · #' + e.n : ''}`;
     $('[data-title]', t).textContent = e.title;
+    $('[data-big]', t).textContent = e.id ? '' : code(e);
     const credits = [
       e.writer ? `Written by <b>${esc(e.writer)}</b>` : '',
       e.director ? `Directed by <b>${esc(e.director)}</b>` : '',
@@ -275,6 +294,7 @@
     $('[data-links]', t).innerHTML = '';
     $('[data-about]', t).hidden = true;
     $('[data-meta]', t).textContent = 'Shuffling the deck...';
+    $('[data-big]', t).textContent = '';
     let i = 0;
     const steps = 16;
     const tick = () => {
@@ -542,6 +562,7 @@
         tk.classList.add('empty');
         $('[data-show]', tk).hidden = true;
         $('[data-code]', tk).textContent = 'All done';
+        $('[data-big]', tk).textContent = '';
         $('[data-title]', tk).textContent = 'You’ve finished both shows';
         $('[data-meta]', tk).textContent = 'Untick an episode below to watch it again.';
         $('[data-links]', tk).innerHTML = '';
@@ -551,7 +572,7 @@
       }
       $('#doneBtn').hidden = false;
       fillTicket(view(), metaFor(x.slug) ? { ...metaFor(x.slug), slug: x.slug } : { slug: x.slug, name: x.slug }, x.e, { withShow: true });
-      $('[data-code]', tk).textContent = `${selected ? 'Selected' : 'Next up'} · ${shortName(x.slug)} ${code(x.e)}`;
+      $('[data-code]', tk).textContent = `${selected ? 'Selected' : 'Next up'} · ${shortName(x.slug)}`;
       const w = isWatchedRef(x);
       $('#doneBtn').textContent = w ? 'Watched ✓ (tap to undo)' : 'Mark watched';
       $('#doneBtn').classList.toggle('done', w);
@@ -587,14 +608,14 @@
       // rows per section, for the off-screen size guess (see .season in app.css)
       const shown = seq.map((x, idx) => !(ost.filter === 'xo' && !xoversFor(x.slug, x.e).length));
       const perEra = {}; seq.forEach((x, idx) => { if (shown[idx]) perEra[eras[idx]] = (perEra[eras[idx]] || 0) + 1; });
-      const rowGuess = matchMedia('(max-width: 560px)').matches ? 90 : 62;
+      const rowGuess = matchMedia('(max-width: 560px)').matches ? 86 : 64;
       seq.forEach((x, idx) => {
         const xs = xoversFor(x.slug, x.e);
         if (!shown[idx]) return;
         if (eras[idx] !== era) {
           if (open) html += '</div></div>';
           era = eras[idx];
-          html += `<div class="season" style="contain-intrinsic-size: auto ${30 + perEra[era] * rowGuess}px"><h3>${esc(era)}</h3><div class="rows">`;
+          html += `<div class="season" style="contain-intrinsic-size: auto ${60 + perEra[era] * rowGuess}px"><h3>${esc(era)}</h3><div class="rows">`;
           open = true;
         }
         const m = metaFor(x.slug) || {};
@@ -877,14 +898,14 @@
       const group = e => byNight ? e.night || 0 : films ? Math.floor(e.year / 10) * 10 : e.s; // films group by decade
       res.forEach(e => { const g = group(e); if (!by.has(g)) by.set(g, []); by.get(g).push(e); });
       let html = '';
-      const rowGuess = matchMedia('(max-width: 560px)').matches ? 90 : 62; // measured row heights, phone and desktop
+      const rowGuess = matchMedia('(max-width: 560px)').matches ? 86 : 64; // measured row heights, phone and desktop
       for (const [s, eps] of by) {
         // one button per season (or group, for films): marks every aired item shown in this group, or unmarks them if all are watched
         const keys = eps.filter(aired).map(epKey);
         const allW = keys.length && keys.every(k => st.watched.includes(k));
         const seasonBtn = keys.length ? `<button type="button" class="season-all${allW ? ' on' : ''}" data-keys="${keys.join(',')}" aria-pressed="${!!allW}">${allW ? 'Unmark all' : 'Mark all watched'}</button>` : '';
         // size guess for off-screen groups (see .season in app.css), so short groups don't leave gaps while scrolling
-        const est = `style="contain-intrinsic-size: auto ${30 + eps.length * rowGuess}px"`;
+        const est = `style="contain-intrinsic-size: auto ${60 + eps.length * rowGuess}px"`;
         html += byNight ? `<div class="season" ${est}><h3 class="decade">${s ? 'Halloweenies ' + s : 'Not watched yet'} <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">`
           : films ? `<div class="season" ${est}><h3 class="decade">${s}s <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">` : `<div class="season" ${est}><h3>Season ${s} <span>${yearsOf(s)}</span>${seasonBtn}</h3><div class="rows">`;
         for (const e of eps) {

@@ -43,8 +43,11 @@ if (!BASE) {
     if (p.endsWith('/')) p += 'index.html';
     const f = path.join(ROOT, p);
     if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('File not found'); }
-    res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
-    fs.createReadStream(f).pipe(res);
+    // send a length like a real host does: streamed (chunked) responses sometimes kept Chromium's service
+    // worker from taking over a quick reload, which made the synopses offline check flaky
+    const body = fs.readFileSync(f);
+    res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Content-Length': body.length, 'Cache-Control': 'no-cache' });
+    res.end(body);
   });
   const port = await new Promise(ok => server.listen(0, '127.0.0.1', () => ok(server.address().port)));
   BASE = `http://127.0.0.1:${port}`;

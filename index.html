@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Episode Picker</title>
 <meta name="description" content="Every episode of your shows, searchable, with a random episode picker.">
-<meta name="theme-color" content="#c8362b">
+<meta name="theme-color" content="#14121a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3eee6" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -17,9 +19,9 @@
 </head>
 <body>
 <header class="bar">
-  <button class="icon-btn" id="backBtn" type="button" aria-label="Back to your shows" style="visibility:hidden">&#8592;</button>
+  <button class="icon-btn" id="backBtn" type="button" aria-label="Back to your shows" hidden>&#8592;</button>
   <h1><span id="barTitle">Episode Picker</span><span class="sub" id="barSub"></span></h1>
-  <span></span>
+  <div class="bulbs" aria-hidden="true"></div>
 </header>
 <main id="view"><div class="status">Loading your shows...</div></main>
 <div class="toast" id="toast" role="status" hidden></div>
