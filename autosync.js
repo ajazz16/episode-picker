@@ -149,6 +149,46 @@
     return CODE_RE.test(c) ? c : null;
   }
   function turnOff() { clearInterval(every); clearTimeout(timer); write(null); emit(); }
+
+  // ---------- passkey: a place to keep the sync code ----------
+  // The passkey isn't a sign-in. Its user id is MARK + the code's 16 bytes, and the browser hands that id back
+  // (userHandle) after Face ID or the device passcode. Nothing is checked by a server, so the challenge is just
+  // random bytes. Passkeys belong to this host, and iCloud Keychain or the browser's password manager syncs them.
+  const MARK = [0x45, 0x50, 0x01]; // "EP", version 1
+  const b64u = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const passkeyName = code => `Episode Picker sync ${code.slice(0, 4)}`; // matches the first group of the code on screen
+  const canPasskey = () => !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+  // Resolves 'saved', 'cancelled' (the person closed the sheet: say nothing) or 'failed'
+  async function saveToPasskey() {
+    const r = read();
+    if (!r || !r.code || !canPasskey()) return 'failed';
+    try {
+      await navigator.credentials.create({ publicKey: {
+        rp: { name: 'Episode Picker' },
+        user: { id: new Uint8Array([...MARK, ...unb64u(r.code)]), name: passkeyName(r.code), displayName: passkeyName(r.code) },
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+        authenticatorSelection: { residentKey: 'required', requireResidentKey: true, userVerification: 'required' },
+        attestation: 'none', timeout: 120000,
+      } });
+      markSaved();
+      return 'saved';
+    } catch (e) { return e && e.name === 'NotAllowedError' ? 'cancelled' : 'failed'; }
+  }
+  // Resolves { code }, { cancelled: true } or { failed: true }; a passkey that isn't ours counts as failed
+  async function codeFromPasskey() {
+    if (!canPasskey()) return { failed: true };
+    try {
+      const cred = await navigator.credentials.get({ publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)), allowCredentials: [], userVerification: 'required', timeout: 120000,
+      } });
+      const id = cred && cred.response && cred.response.userHandle && new Uint8Array(cred.response.userHandle);
+      if (!id || id.length !== MARK.length + 16 || MARK.some((b, i) => id[i] !== b)) return { failed: true };
+      const code = b64u(id.slice(MARK.length));
+      return CODE_RE.test(code) ? { code } : { failed: true };
+    } catch (e) { return e && e.name === 'NotAllowedError' ? { cancelled: true } : { failed: true }; }
+  }
   const linkFor = code => `${location.origin}${location.pathname}#/sync/${code}`;
 
   function init(c) {
@@ -159,5 +199,5 @@
     start();
   }
 
-  window.EPAutoSync = { init, changed, syncNow, turnOn, turnOff, markSaved, codeFrom, status, linkFor, onChange: f => { listeners.add(f); return () => listeners.delete(f); }, CODE_RE };
+  window.EPAutoSync = { init, changed, syncNow, turnOn, turnOff, markSaved, codeFrom, status, linkFor, canPasskey, saveToPasskey, codeFromPasskey, onChange: f => { listeners.add(f); return () => listeners.delete(f); }, CODE_RE };
 })();

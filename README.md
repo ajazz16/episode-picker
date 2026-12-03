@@ -117,6 +117,7 @@ Each person turns it on once and gets a sync code (128 random bits). Their other
 
 - A device syncs when the app opens, when it comes back to the front, every 5 minutes while open, and a few seconds after a change.
 - It sends backup format **version 2**, which is version 1 plus `sync`: change clocks for every watched mark, each show's settings, the top-level settings and each added show. `sync-merge.js` merges two of them. The newest change wins per episode, so un-marking syncs too. Marks made before sync was on count as undated, so they just combine.
+- **Passkey:** the sync code can be kept in a passkey ("Save to a passkey" on the save-your-code step and the sync card; "Use a passkey instead" when sync is off). It isn't a sign-in and the Worker never sees it: the passkey's user id is `EP` + version byte + the code's 16 bytes, and the browser hands it back after Face ID or the device passcode, which leads to the usual "Turn on automatic sync?" screen. Saving again with the same code replaces the passkey. It belongs to `ajazz16.github.io`, so any page on that host (the other GitHub Pages projects on this account) could ask for it, still behind Face ID. Needs iOS 16 or Safari 16.1 on a Mac; iCloud Keychain or the browser's password manager syncs it.
 - The server is `tools/sync-worker/`, a Cloudflare Worker on the free plan with KV storage. It uses the same merge, and its README has the one-time setup. Files and links are still written as version 1.
 
 ## Files

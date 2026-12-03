@@ -26,10 +26,11 @@ const app = http.createServer((req, res) => {
 });
 const appPort = await listen(app);
 const ORIGIN = `http://127.0.0.1:${appPort}`;
+const LOCAL = `http://localhost:${appPort}`; // passkeys refuse bare IP addresses
 
 const kv = new Map();
 let writes = 0, down = false;
-const env = { SYNC: { get: async k => kv.get(k) ?? null, put: async (k, v) => { writes++; kv.set(k, v); } }, ALLOWED_ORIGINS: ORIGIN };
+const env = { SYNC: { get: async k => kv.get(k) ?? null, put: async (k, v) => { writes++; kv.set(k, v); } }, ALLOWED_ORIGINS: `${ORIGIN},${LOCAL}` };
 const sync = http.createServer(async (req, res) => {
   if (down) { req.socket.destroy(); return; }
   const chunks = []; for await (const c of req) chunks.push(c);
@@ -45,8 +46,17 @@ let passed = 0;
 const check = async (name, fn) => { await fn(); passed++; console.log('  ok', name); };
 const seed = watched => ({ pickFrom: 'all', shows: { 'bobs-burgers': { watched, seasons: null, skipWatched: false } } });
 
-async function device(browser, watched, withUrl = true) {
+async function device(browser, watched, withUrl = true, passkey = null) {
   const ctx = await browser.newContext();
+  // passkey 'cancel' or 'foreign': a stand-in for navigator.credentials (WebKit has no virtual authenticator)
+  if (passkey) await ctx.addInitScript(mode => {
+    window.PublicKeyCredential = window.PublicKeyCredential || function () {};
+    const no = () => Promise.reject(new DOMException('closed', 'NotAllowedError'));
+    Object.defineProperty(navigator, 'credentials', { configurable: true, value: {
+      create: no,
+      get: mode === 'cancel' ? no : async () => ({ response: { userHandle: new Uint8Array(16).fill(7).buffer } }),
+    } });
+  }, passkey);
   await ctx.addInitScript(([st, url]) => {
     window.EP_SYNC_URL = url; // never the real Worker in tests; empty hides the card
     if (!sessionStorage.getItem('seeded')) { localStorage.setItem('episode-picker-v2', JSON.stringify(st)); sessionStorage.setItem('seeded', '1'); }
@@ -155,6 +165,8 @@ for (const [name, type, opts] of [['Chromium', chromium, { args: ['--mute-audio'
     assert.ok(await A.page.locator('.row[data-k="2x5"].current.watched').count(), 'row still highlighted, now watched');
     // home: a random pick survives B un-marking it again
     await A.page.goto(`${ORIGIN}/?nosw#/`);
+    // Halloweenies: a sheet-backed list, the slowest show to load again (a random pick only hit it now and then)
+    await A.page.locator('.chip[data-slug="halloweenies"]').click();
     await A.page.locator('#surpriseBtn').click();
     await A.page.waitForFunction(() => !document.querySelector('#surpriseBtn').disabled && document.querySelector('[data-ticket]').classList.contains('landed'), null, { timeout: 20000 });
     const home = [...await ticket(), await A.page.locator('[data-show]').textContent()];
@@ -226,6 +238,63 @@ for (const [name, type, opts] of [['Chromium', chromium, { args: ['--mute-audio'
     await C.page.locator('#toast', { hasText: 'isn’t a sync code' }).waitFor();
     assert.equal(await syncKey(C.page), null);
     await C.ctx.close();
+  });
+
+  await check('passkey: closing the sheet changes nothing; someone else\'s passkey is turned away', async () => {
+    for (const mode of ['cancel', 'foreign']) {
+      const C = await device(browser, ['1x1'], true, mode);
+      await C.page.goto(`${ORIGIN}/?nosw#/backup`);
+      await C.page.locator('#passkeyUseBtn').click();
+      if (mode === 'foreign') await C.page.locator('#toast', { hasText: 'didn’t have a sync code' }).waitFor();
+      else { await new Promise(r => setTimeout(r, 300)); assert.ok(!(await C.page.locator('#toast').textContent()).includes('passkey'), 'no message after cancel'); }
+      assert.equal(await syncKey(C.page), null, 'sync still off');
+      await C.page.locator('#syncOnBtn').click();
+      await C.page.locator('#passkeySaveBtn').click(); // create() is turned down: the save step stays
+      await new Promise(r => setTimeout(r, 300));
+      assert.equal((await syncKey(C.page)).saved, false, 'still asking to save the code');
+      await C.ctx.close();
+    }
+  });
+
+  if (name === 'Chromium') await check('passkey (virtual authenticator): save on one device, restore on a fresh one', async () => {
+    const withAuthenticator = async C => {
+      const cdp = await C.ctx.newCDPSession(C.page);
+      await cdp.send('WebAuthn.enable');
+      const { authenticatorId } = await cdp.send('WebAuthn.addVirtualAuthenticator', { options: { protocol: 'ctap2', transport: 'internal', hasResidentKey: true, hasUserVerification: true, isUserVerified: true, automaticPresenceSimulation: true } });
+      return { cdp, authenticatorId };
+    };
+    const P1 = await device(browser, ['3x1']);
+    await P1.page.goto(`${LOCAL}/?nosw#/`);
+    const a1 = await withAuthenticator(P1);
+    await P1.page.goto(`${LOCAL}/?nosw#/backup`);
+    await P1.page.locator('#syncOnBtn').click();
+    await P1.page.locator('#passkeySaveBtn').click();
+    await P1.page.locator('#syncHead', { hasText: 'Automatic sync is on' }).waitFor(); // a passkey counts as saved
+    const p1code = (await syncKey(P1.page)).code;
+    await waitSynced(P1.page);
+    // saving again from the card replaces it (same user id), it doesn't add a second one
+    await P1.page.locator('#passkeySaveBtn').click();
+    await P1.page.locator('#toast', { hasText: 'Saved to a passkey' }).waitFor();
+    const { credentials } = await a1.cdp.send('WebAuthn.getCredentials', { authenticatorId: a1.authenticatorId });
+    assert.equal(credentials.length, 1, 'one passkey');
+    const handle = Buffer.from(credentials[0].userHandle, 'base64');
+    assert.deepEqual([...handle.subarray(0, 3)], [0x45, 0x50, 0x01], 'marked as ours');
+    assert.equal(handle.subarray(3).toString('base64url'), p1code, 'holds the sync code');
+    // a fresh device, the passkey arrives as if synced by iCloud Keychain
+    const P2 = await device(browser, []);
+    await P2.page.goto(`${LOCAL}/?nosw#/`);
+    const a2 = await withAuthenticator(P2);
+    await a2.cdp.send('WebAuthn.addCredential', { authenticatorId: a2.authenticatorId, credential: credentials[0] });
+    await P2.page.goto(`${LOCAL}/?nosw#/backup`);
+    await P2.page.locator('#passkeyUseBtn').click();
+    await P2.page.locator('#joinHead').waitFor(); // the usual confirm screen: nothing changes without a tap
+    assert.equal(await syncKey(P2.page), null);
+    await P2.page.locator('#joinBtn').click();
+    await P2.page.locator('#syncHead', { hasText: 'Automatic sync is on' }).waitFor();
+    await waitSynced(P2.page);
+    assert.equal((await syncKey(P2.page)).code, p1code);
+    assert.deepEqual(await watchedOf(P2.page), ['3x1']);
+    await P1.ctx.close(); await P2.ctx.close();
   });
 
   await check('bad sync link shows an error', async () => {

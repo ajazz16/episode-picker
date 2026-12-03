@@ -45,7 +45,7 @@ Run only some suites by name, for example `node tests/run.mjs ghibli simpsons`, 
 | `backup.test.cjs` | Backup file, sync link and QR round trips, merge and replace, bad input, size limits |
 | `halloweenies.test.cjs` | Sheet-backed list with a stubbed sheet (`fixtures/halloweenies.csv`): live, down, renamed, cut, blank, edited |
 | `auto-update.test.mjs` | An installed copy picks up a new deploy by itself when reopened, reloads once, no loop. Local only |
-| `autosync.test.mjs` | Two devices syncing through a local copy of the sync Worker (never the real one). Local only |
+| `autosync.test.mjs` | Two devices syncing through a local copy of the sync Worker (never the real one), and the sync-code passkey (Chromium's virtual authenticator on `localhost`; a stand-in in WebKit). Local only |
 | `../tools/sync-worker/test.mjs` | Sync merge and Worker unit tests. Local only |
 
 ## Keeping them current

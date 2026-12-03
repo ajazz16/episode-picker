@@ -256,6 +256,7 @@
     const { esc } = ctx;
     const A = window.EPAutoSync, st = A && A.status();
     if (!st || !st.available) return '';
+    const pk = A.canPasskey();
     if (!st.on) return `
       <section class="card backup" aria-labelledby="syncHead">
         <h2 id="syncHead">Automatic sync</h2>
@@ -269,20 +270,24 @@
             <button class="ghost" id="codeBtn" type="submit">Use code</button>
           </div>
         </form>
+        ${pk ? `<div class="btn-row"><button class="ghost" id="passkeyUseBtn" type="button">Use a passkey instead</button></div>` : ''}
       </section>`;
     const tip = `Save it like a password: website <b>${esc(appAddress())}</b>, user name <b>Episode Picker sync</b>, and the code as the password.`;
     if (!st.saved) return `
       <section class="card backup save-step" aria-labelledby="syncHead">
         <h2 id="syncHead">Save your sync code</h2>
         <p>This code is the key to your watched list. If this device is lost or its browser data is cleared, you’ll need it to get everything back.
-        Save it now in Passwords, 1Password, Bitwarden or wherever you keep your passwords.</p>
+        ${pk ? 'Save it to a passkey, and on a new device Face ID or your passcode brings it back. Or save it in' : 'Save it now in'} Passwords, 1Password, Bitwarden or wherever you keep your passwords.</p>
         <div class="sync-code" id="syncCode" aria-label="Your sync code">${esc(grouped(st.code))}</div>
         <div class="btn-row">
           <button class="ghost" id="copyCodeBtn" type="button">Copy code</button>
           <button class="ghost" id="syncCopyBtn" type="button">Copy sync link</button>
         </div>
         <p class="tip">${tip} Automatic sync is already on.</p>
-        <div class="btn-row"><button class="pick-btn small" id="savedBtn" type="button">I’ve saved it</button></div>
+        <div class="btn-row">
+          ${pk ? '<button class="pick-btn small" id="passkeySaveBtn" type="button">Save to a passkey</button>' : ''}
+          <button class="${pk ? 'ghost' : 'pick-btn small'}" id="savedBtn" type="button">I’ve saved it</button>
+        </div>
       </section>`;
     return `
       <section class="card backup" aria-labelledby="syncHead">
@@ -295,6 +300,7 @@
           <button class="pick-btn small" id="syncCopyBtn" type="button">Copy sync link</button>
           <button class="ghost" id="copyCodeBtn" type="button">Copy code</button>
           <button class="ghost" id="syncNowBtn" type="button">Sync now</button>
+          ${pk ? '<button class="ghost" id="passkeySaveBtn" type="button">Save to a passkey</button>' : ''}
           <button class="ghost" id="syncOffBtn" type="button">Turn off here</button>
         </div>
       </section>`;
@@ -311,6 +317,17 @@
       const code = A.codeFrom($('#codeInput').value);
       if (!code) { ctx.toast('That isn’t a sync code. It’s 22 letters, numbers, - or _, or a link with #/sync/ in it.'); return; }
       location.hash = `#/sync/${code}`;
+    });
+    // Passkey: restore goes through the usual "Turn on automatic sync?" screen, so nothing changes without a tap
+    if ($('#passkeyUseBtn')) $('#passkeyUseBtn').addEventListener('click', async () => {
+      const r = await A.codeFromPasskey();
+      if (r.code) location.hash = `#/sync/${r.code}`;
+      else if (!r.cancelled) ctx.toast('That passkey didn’t have a sync code. Paste your code or open your sync link instead.');
+    });
+    if ($('#passkeySaveBtn')) $('#passkeySaveBtn').addEventListener('click', async () => {
+      const r = await A.saveToPasskey();
+      if (r === 'saved') { ctx.toast('Saved to a passkey. On a new device, choose Use a passkey instead.'); ctx.route(); }
+      else if (r === 'failed') ctx.toast('Couldn’t save a passkey on this device. Copy the code into your passwords instead.');
     });
     const st = A.status();
     if (!st.on) return;
