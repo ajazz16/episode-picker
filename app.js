@@ -1095,7 +1095,8 @@
     state.shows = state.shows || {};
     for (const k of Object.keys(custom)) delete custom[k];
     Object.assign(custom, readJSON(CUSTOM_KEY, {}));
-    for (const k of Object.keys(loaded)) delete loaded[k];
+    // Only added shows can change here; built-in ones stay loaded (no refetch, and no re-read of a sheet-backed list)
+    for (const k of Object.keys(loaded)) if (loaded[k].custom || custom[k]) delete loaded[k];
     syncChanged(opts);
     return true;
   }
