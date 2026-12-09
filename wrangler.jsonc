@@ -1,0 +1,7 @@
+{
+  // Episode Picker is a static site: Cloudflare serves dist/ (built by `npm run build`).
+  // Address: https://episode-picker.ajazz16.workers.dev (the Worker name sets it).
+  "name": "episode-picker",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./dist" }
+}

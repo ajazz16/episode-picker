@@ -1,10 +1,12 @@
 {
   "name": "episode-picker",
   "private": true,
-  "description": "Episode Picker is a static site; this file only holds the test tools.",
+  "description": "Episode Picker is a static site served by Cloudflare; package.json holds the build script and test tools.",
   "scripts": {
     "test": "node tests/run.mjs",
-    "test:live": "node tests/run.mjs --live"
+    "test:live": "node tests/run.mjs --live",
+    "build": "node tools/build-site.mjs",
+    "deploy": "npm run build && npx wrangler deploy"
   },
   "devDependencies": {
     "playwright": "1.65.1"

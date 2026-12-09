@@ -2,7 +2,7 @@
 
 Every episode of your shows, searchable, with a random episode picker. Installable on iPhone (Share > Add to Home Screen) and works offline.
 
-Live: https://ajazz16.github.io/episode-picker/
+Live: https://episode-picker.ajazz16.workers.dev (Cloudflare Worker with static assets since 2026-12-08; deploy with `npm run deploy`, which builds `dist/` and runs `npx wrangler deploy`). The old GitHub Pages copy at https://ajazz16.github.io/episode-picker/ is still up; its saved data is separate because each address has its own storage. The sync Worker accepts both addresses (`ALLOWED_ORIGINS` in `tools/sync-worker/wrangler.toml`). Deploy the sync Worker with `npx wrangler deploy --config tools/sync-worker/wrangler.toml` (plain `cd` into its folder deploys the app instead).
 
 ## What it does
 

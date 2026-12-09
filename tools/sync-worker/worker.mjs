@@ -8,7 +8,7 @@ import '../../sync-merge.js';
 const { merge, sameContent } = globalThis.EpisodeSync;
 const CODE = /^[A-Za-z0-9_-]{22}$/;
 const MAX_BYTES = 256 * 1024;
-const DEFAULT_ORIGINS = 'https://ajazz16.github.io';
+const DEFAULT_ORIGINS = 'https://ajazz16.github.io,https://episode-picker.ajazz16.workers.dev';
 
 function cors(req, env) {
   const allowed = (env.ALLOWED_ORIGINS || DEFAULT_ORIGINS).split(',').map(s => s.trim()).filter(Boolean);
