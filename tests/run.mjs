@@ -1,6 +1,6 @@
 // Runs every Episode Picker test suite and prints a summary.
 //   npm test               against a local server of this folder (started here, random port)
-//   npm run test:live      against https://ajazz16.github.io/episode-picker
+//   npm run test:live      against https://episode-picker.ajazz16.workers.dev (the Cloudflare app)
 //   node tests/run.mjs --base <url>        against any other copy
 //   node tests/run.mjs ghibli simpsons     only the suites whose names match
 // Browsers run headless with sound off. Screenshots and temp files go to a temp folder, printed at the end.
@@ -13,7 +13,7 @@ import path from 'node:path';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const LIVE = 'https://ajazz16.github.io/episode-picker';
+const LIVE = 'https://episode-picker.ajazz16.workers.dev';
 const args = process.argv.slice(2);
 const baseArg = args.includes('--live') ? LIVE : args.includes('--base') ? args[args.indexOf('--base') + 1] : null;
 const only = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--base');
