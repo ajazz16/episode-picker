@@ -2,7 +2,7 @@ import { chromium, webkit } from 'playwright';
 const BASE = (process.env.BASE || 'http://127.0.0.1:8417') + '/?nosw', OUT = process.env.OUT || '/tmp';
 const fails = [];
 const check = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails.push(m); };
-const T = l => l.innerText();
+const T = l => l.innerText(); // what's on screen; button and ticket titles are uppercased by CSS, so those checks read textContent
 async function run(type, name) {
   console.log('--- ' + name);
   const b = await type.launch(name === 'chromium' ? { args: ['--mute-audio'] } : {});
@@ -20,16 +20,16 @@ async function run(type, name) {
   check(sub.includes('6 shows') && sub.includes('102 films') && sub.includes('1391 episodes'), 'home bar: ' + sub);
   check((await T(pg.locator('.show-card', { hasText: 'Studio Ghibli' }))).includes('25 films'), 'ghibli card says 25 films');
   check((await T(pg.locator('.show-card', { hasText: "Bob's Burgers" }))).includes('313 episodes'), 'TV card still says episodes');
-  check(await T(pg.locator('#surpriseBtn')) === 'Pick something to watch', 'home button wording, all shows');
+  check(await pg.locator('#surpriseBtn').textContent() === 'Pick something to watch', 'home button wording, all shows');
   await pg.locator('.show-chip[data-slug="ghibli"]').click();
-  check(await T(pg.locator('#surpriseBtn')) === 'Pick a random film', 'home button wording, ghibli only');
+  check(await pg.locator('#surpriseBtn').textContent() === 'Pick a random film', 'home button wording, ghibli only');
   await pg.evaluate(() => document.querySelector('[data-ticket]').classList.remove('landed')); await pg.locator('#surpriseBtn').click(); await landed();
   const code = await T(pg.locator('[data-code]'));
   check(/^(19|20)\d\d/.test(code) && !code.includes('Season'), 'home film ticket code: ' + code);
   check((await T(pg.locator('[data-meta]'))).includes('Directed by'), 'home film ticket shows director');
   check(await pg.locator('[data-ticket] .about-btn').isVisible() && (await pg.locator('[data-ticket] [data-credit] a').first().getAttribute('href')).startsWith('https://en.wikipedia.org/wiki/'), 'film synopsis credits Wikipedia');
   await pg.locator('.show-chip[data-slug="bobs-burgers"]').click();
-  check(await T(pg.locator('#surpriseBtn')) === 'Pick a random episode', 'home button wording, TV only');
+  check(await pg.locator('#surpriseBtn').textContent() === 'Pick a random episode', 'home button wording, TV only');
   await pg.evaluate(() => document.querySelector('[data-ticket]').classList.remove('landed')); await pg.locator('#surpriseBtn').click(); await landed();
   { const c = await T(pg.locator('[data-code]')); check(/^season/i.test(c), 'home TV ticket still uses seasons: ' + c); }
   await pg.locator('.show-chip[data-slug="all"]').click();
@@ -80,7 +80,7 @@ async function run(type, name) {
   check(await T(pg.locator('#pool')) === '24 films in the pot', 'skip watched gives 24');
   await pg.uncheck('#skipWatched');
   await pg.goto(BASE + '#/show/ghibli/spirited-away'); await landed();
-  check(await T(pg.locator('[data-title]')) === 'Spirited Away', 'deep link to a film');
+  check(await pg.locator('[data-title]').textContent() === 'Spirited Away', 'deep link to a film');
   check(await T(pg.locator('[data-code]')) === '2001 · 125 min', 'film code line: ' + await T(pg.locator('[data-code]')));
   await pg.locator('#watchBtn').click();
   check((await pg.locator('.row[data-k="spirited-away"]').getAttribute('class')).includes('watched'), 'mark watched from ticket');

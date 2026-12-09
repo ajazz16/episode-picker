@@ -12,6 +12,15 @@ Live: https://episode-picker.ajazz16.workers.dev (Cloudflare Worker with static 
 - **Add a show** from TVmaze right in the app. Those shows are saved on that device only.
 - **Watch orders** for shows that belong together (Buffy + Angel): one combined list in air order, a Next up button, and crossover episodes marked.
 
+## Look
+
+The design is called **Marquee night**: a dark cinema lobby, with each pick printed on a paper admit-one ticket under a row of marquee bulbs, and one gold button. It follows the phone's light or dark setting (the light version is warm paper with amber bulbs).
+
+- Each show's colour (`color` in its JSON) tints the ticket's bulbs, the episode codes in its list and its home card. `setTheme()` in `app.js` also works out a lighter and a darker version of it, so the colour always reads as text on the dark page, the light page and the paper ticket, even for very dark colours like Buffy's.
+- Bulb rows only ever show whole bulbs, spaced evenly to fit the width.
+- The bulbs flicker while the ticket shuffles. With Reduce Motion on, the shuffle, the flicker and the card animations are off.
+- `app.css` starts with the colour tokens for both themes. The ticket's markup is `ticketHTML()` in `app.js`; Backup & sync reuses the same card and button classes.
+
 ## Built-in shows
 
 Built-in shows live in `shows/` and are on every device. To add one:
