@@ -1,7 +1,9 @@
 {
   // Episode Picker is a static site: Cloudflare serves dist/ (built by `npm run build`).
-  // Address: https://episode-picker.ajazz16.workers.dev (the Worker name sets it).
+  // Address: https://episodes.alexzarnoski.com. The workers.dev address stays on for people who saved data there.
   "name": "episode-picker",
+  "routes": [{ "pattern": "episodes.alexzarnoski.com", "custom_domain": true }],
+  "workers_dev": true,
   "compatibility_date": "2026-11-01",
   "assets": { "directory": "./dist" }
 }
