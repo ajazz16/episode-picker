@@ -15,6 +15,8 @@ Decisions
   number or title, makes the whole file invalid, as before.
 - style-src allows inline styles because show colours are set with style attributes.
 - The policy lists https://*.googleusercontent.com because Google redirects a published sheet there.
+- Cloudflare adds its Web Analytics script to episodes.alexzarnoski.com and the policy blocks it. Alex chose to keep it blocked
+  (2026-12-22), so the "blocked" message for static.cloudflareinsights.com in the browser console is expected.
 
 Checked against the real thing: the sheet and TVmaze through the policy (Chromium and WebKit), the Worker and the site's headers
 in `wrangler dev`. The live sync storage was not read, so the size limit comes from worked-out records.
