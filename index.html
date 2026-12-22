@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- What this page may load and call. It's a tag so every address gets it, GitHub Pages included; the build copies it into
+     the Cloudflare headers. A new outside address (a sheet, a moved sync server) has to be added to connect-src. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.tvmaze.com https://docs.google.com https://*.googleusercontent.com https://episode-picker-sync.ajazz16.workers.dev; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Episode Picker</title>
 <meta name="description" content="Every episode of your shows, searchable, with a random episode picker.">

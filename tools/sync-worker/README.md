@@ -11,6 +11,10 @@ The code is the only secret, and nobody signs in.
 Free-plan limits (checked 2026-12-02): 100,000 Worker requests a day, and KV 100,000 reads and 1,000 writes a day with 1 write per second per key.
 Over a limit, calls fail until 00:00 UTC and nothing is billed. The Worker skips the write when a sync changes nothing.
 
+- **Expiry:** every write sets a 400 day expiry. KV can only extend one by writing again, so the record carries its write date and a sync that changes nothing renews it only when that is over 30 days old (about 12 extra writes a year per person). Nobody loses anything if a record expires: each device keeps its own list and the next sync makes the record again. Records from before this (2026-12-22) get an expiry the next time their owner syncs; ones nobody syncs again stay until deleted by hand.
+- **Size:** 192 KB for a request and for the merged record. Every built-in episode marked is 46 KB; 20 added shows of 150 episodes on top make 131 KB. A request that says it is bigger is refused unread, and one that doesn't say is cut off at the limit.
+- **Still open:** anyone can use up the day's 1,000 writes with small records. That needs a rate limiting rule on the alexzarnoski.com zone, which means moving this Worker to an address there first.
+
 Deployed 2026-12-02 to Alex's Cloudflare account, beside his website: https://episode-picker-sync.ajazz16.workers.dev (KV namespace `SYNC`).
 To ship a change to the Worker, run `npx wrangler deploy` in this folder (after `npx wrangler login` on a new Mac).
 

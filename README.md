@@ -117,7 +117,8 @@ One format serves both, and is meant for automatic sync later (`backup.js` docum
 
 - Files keep the full episode lists of shows added from TVmaze, so a restore works offline. Links carry only each added show's TVmaze id, name and colour, and the other device fetches the episodes again (if TVmaze can't be reached, nothing is changed).
 - In links, `watched` is packed by episode key, never by list position: TV marks are one bitset per show, season by season (`{ "n": [eps per season], "b": "<bits>" }`), and film ids travel as 24-bit hashes (`"h"`) matched against the other device's film list. Anything else goes as plain keys (`"x"`).
-- Unknown fields are kept, so newer settings survive a trip through an older copy of the app. Bump `version` only for a change older copies can't read; they then refuse the file with a "newer version" message instead of half-reading it.
+- Unknown settings are kept, so newer ones survive a trip through an older copy of the app. Added shows are different: they are rebuilt from a fixed list of fields (see Safety).
+- Bump `version` only for a change older copies can't read; they then refuse the file with a "newer version" message instead of half-reading it.
 - `qr.js` is a small QR encoder written for this app (no outside code).
 
 ### Automatic sync
@@ -128,6 +129,14 @@ Each person turns it on once and gets a sync code (128 random bits). Their other
 - It sends backup format **version 2**, which is version 1 plus `sync`: change clocks for every watched mark, each show's settings, the top-level settings and each added show. `sync-merge.js` merges two of them. The newest change wins per episode, so un-marking syncs too. Marks made before sync was on count as undated, so they just combine.
 - **Passkey:** the sync code can be kept in a passkey ("Save to a passkey" on the save-your-code step and the sync card; "Use a passkey instead" when sync is off). It isn't a sign-in and the Worker never sees it: the passkey's user id is `EP` + version byte + the code's 16 bytes, and the browser hands it back after Face ID or the device passcode, which leads to the usual "Turn on automatic sync?" screen. Saving again with the same code replaces the passkey. It belongs to the address it was made on and only works there: on `episodes.alexzarnoski.com` or `episode-picker.ajazz16.workers.dev` it is that address's alone; on the old `ajazz16.github.io` copy any page on that host (the other GitHub Pages projects on this account) could ask for it, still behind Face ID. The sync code works on every address. Needs iOS 16 or Safari 16.1 on a Mac; iCloud Keychain or the browser's password manager syncs it.
 - The server is `tools/sync-worker/`, a Cloudflare Worker on the free plan with KV storage. It uses the same merge, and its README has the one-time setup. Files and links are still written as version 1.
+
+## Safety
+
+- **Added shows are checked wherever they come from** (a backup file, a sync link, the sync server, TVmaze, or an earlier save on this device). `EPClean` in `app.js` rebuilds each show and episode from a list of known fields with their types checked, and drops the rest. A new field on added shows must be added to that list. Text is escaped where it's put on the page, links out must be `https`, and an added show can't take a built-in show's place.
+- **Content policy:** the `Content-Security-Policy` tag in `index.html` limits scripts to the app's own files and network calls to TVmaze, the Google Sheet and the sync server. It's a tag so GitHub Pages gets it too. **If the sync server moves or a new outside address is used, add it to `connect-src` there**, or the browser will block it.
+- **Headers:** `tools/build-site.mjs` copies that policy into Cloudflare's `_headers` with the same security headers Family Recipes uses.
+- **Sync records** delete themselves after 400 days without a sync, and are limited to 192 KB (see `tools/sync-worker/README.md`).
+- `tests/security.test.mjs` tries all of this with made-up bad data.
 
 ## Files
 

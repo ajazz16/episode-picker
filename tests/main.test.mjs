@@ -7,7 +7,8 @@ let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 const landed = p => p.waitForFunction(() => document.querySelector('[data-ticket]')?.classList.contains('landed') && !document.querySelector('.pick-btn').disabled, null, { timeout: 8000 });
 
-for (const bt of [chromium, webkit]) {
+// node tests/main.test.mjs [chromium|webkit]: one engine, or both
+for (const bt of [chromium, webkit].filter(t => !process.argv[2] || t.name() === process.argv[2])) {
   console.log('--', bt.name());
   const b = await bt.launch({ args: bt === chromium ? ['--mute-audio'] : [] });
   const ctx = await b.newContext({ viewport: { width: 1200, height: 900 }, acceptDownloads: true });

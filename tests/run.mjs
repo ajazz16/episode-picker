@@ -20,7 +20,8 @@ const only = args.filter((a, i) => !a.startsWith('--') && args[i - 1] !== '--bas
 
 // name, file, extra args, runs only against a local copy (serves its own files or swaps them)
 const SUITES = [
-  ['main', 'main.test.mjs'],
+  ['main (chromium)', 'main.test.mjs', ['chromium']],
+  ['main (webkit)', 'main.test.mjs', ['webkit']],
   ['scroll', 'scroll.test.mjs'],
   ['season-button', 'season-button.test.mjs'],
   ['ghibli', 'ghibli.test.mjs'],
@@ -31,6 +32,7 @@ const SUITES = [
   ['halloweenies', 'halloweenies.test.cjs'],
   ['auto-update', 'auto-update.test.mjs', [], true],
   ['autosync', 'autosync.test.mjs', [], true],
+  ['security', 'security.test.mjs', [], true],
   ['sync-worker unit', '../tools/sync-worker/test.mjs', [], true],
 ].filter(([name]) => !only.length || only.some(o => name.includes(o)));
 

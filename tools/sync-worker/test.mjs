@@ -84,9 +84,15 @@ await test('added shows: union, and removing one on a device removes it everywhe
 });
 
 // ---------- Worker ----------
+let down = false; // KV refusing writes (over the day's limit)
 function fakeKV() {
-  const m = new Map(); let writes = 0;
-  return { get: async k => (m.has(k) ? m.get(k) : null), put: async (k, v) => { writes++; m.set(k, v); }, get writes() { return writes; } };
+  const m = new Map(); let writes = 0, last = null;
+  return {
+    get: async k => (m.has(k) ? m.get(k).value : null),
+    getWithMetadata: async k => (m.has(k) ? { ...m.get(k) } : { value: null, metadata: null }),
+    put: async (k, value, o = {}) => { if (down) throw new Error('429'); writes++; last = o; m.set(k, { value, metadata: o.metadata ?? null }); },
+    get writes() { return writes; }, get last() { return last; }, m,
+  };
 }
 const env = { SYNC: fakeKV(), ALLOWED_ORIGINS: 'https://ajazz16.github.io' };
 const CODE = 'AbCdEfGhIjKlMnOpQrStUv';
@@ -138,6 +144,54 @@ await test('worker: two devices converge, unmark syncs, no write when nothing ch
 await test('worker: too-big body is 413', async () => {
   const big = { app: 'episode-picker', version: 2, state: { shows: { x: { watched: Array.from({ length: 40000 }, (_, i) => `${i}x1`) } } } };
   assert.equal((await call('PUT', `/v1/s/${CODE}`, big)).status, 413);
+});
+
+await test('worker: every write sets the 400 day expiry', () => {
+  assert.equal(env.SYNC.last.expirationTtl, 400 * 86400);
+  assert.ok(Math.abs(env.SYNC.last.metadata.at - Date.now() / 1000) < 5);
+});
+
+await test('worker: a sync that changes nothing renews the expiry, but at most once a month', async () => {
+  const code = 'renew'.padEnd(22, 'A'), put = () => call('PUT', `/v1/s/${code}`, a0), a0 = device(base).backup();
+  await put();
+  const rec = env.SYNC.m.get('s:' + code), days = n => { env.SYNC.m.set('s:' + code, { ...rec, metadata: n === null ? null : { at: Math.floor(Date.now() / 1000) - n * 86400 } }); return env.SYNC.writes; };
+  let w = days(29); await put(); assert.equal(env.SYNC.writes, w, '29 days: no write');
+  w = days(31); assert.equal((await put()).status, 200); assert.equal(env.SYNC.writes, w + 1, '31 days: renewed');
+  await put(); assert.equal(env.SYNC.writes, w + 1, 'and then quiet again');
+  w = days(null); await put(); assert.equal(env.SYNC.writes, w + 1, 'a record from before expiry existed gets one');
+  days(31); down = true;
+  try { assert.equal((await put()).status, 200, 'a renewal that fails is not an error'); } finally { down = false; }
+});
+
+await test('worker: a body that says it is too big is refused unread; one that hides it is cut off', async () => {
+  const send = headers => {
+    let read = 0;
+    const body = new ReadableStream({ pull(c) { if (read >= 20e6) return c.close(); read += 65536; c.enqueue(new Uint8Array(65536).fill(97)); } }, { highWaterMark: 0 });
+    return worker.fetch(new Request(`https://sync.example/v1/s/${CODE}`, { method: 'PUT', body, duplex: 'half', headers }), env).then(r => [r.status, read]);
+  };
+  assert.deepEqual(await send({ 'Content-Length': '20000000' }), [413, 0]);
+  const [status, read] = await send({});
+  assert.equal(status, 413); assert.ok(read <= 192 * 1024 + 3 * 65536, `stopped after ${read} bytes`);
+});
+
+await test('worker: letters split across chunks survive; the merged record has the same limit', async () => {
+  const code = 'utf8'.padEnd(22, 'A'), text = JSON.stringify({ app: 'episode-picker', version: 1, state: { shows: {}, pickFrom: 'Café 👻' } });
+  const bytes = new TextEncoder().encode(text);
+  const body = new ReadableStream({ start(c) { for (const b of bytes) c.enqueue(new Uint8Array([b])); c.close(); } });
+  const r = await worker.fetch(new Request(`https://sync.example/v1/s/${code}`, { method: 'PUT', body, duplex: 'half' }), env);
+  assert.equal((await r.json()).state.pickFrom, 'Café 👻');
+  const half = from => ({ app: 'episode-picker', version: 1, state: { shows: { x: { watched: Array.from({ length: 12000 }, (_, i) => `${from + i}x1`) } } } });
+  const c2 = 'grow'.padEnd(22, 'A');
+  assert.equal((await call('PUT', `/v1/s/${c2}`, half(100000))).status, 200);
+  const before = env.SYNC.writes;
+  assert.equal((await call('PUT', `/v1/s/${c2}`, half(200000))).status, 413);
+  assert.equal(env.SYNC.writes, before);
+});
+
+await test('worker: a heavy real record fits (30 added shows of 150 episodes, all marked since sync was on)', async () => {
+  const shows = {}, marks = {}, t = Date.now();
+  for (let i = 0; i < 30; i++) { const w = Array.from({ length: 150 }, (_, k) => `${Math.floor(k / 15) + 1}x${k % 15 + 1}`); shows['tvm-' + i] = { watched: w, seasons: null, skipWatched: true }; marks['tvm-' + i] = Object.fromEntries(w.map(k => [k, t])); }
+  assert.equal((await call('PUT', `/v1/s/${'heavy'.padEnd(22, 'A')}`, { app: 'episode-picker', version: 2, state: { shows }, sync: { marks } })).status, 200);
 });
 
 console.log(`\n${passed} passed`);

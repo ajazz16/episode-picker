@@ -22,6 +22,8 @@ const app = http.createServer((req, res) => {
   const f = path.join(ROOT, p);
   if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream' });
+  // the page's own policy only allows the real sync server: add the local stand-in, and nothing else
+  if (p.endsWith('/index.html')) return res.end(fs.readFileSync(f, 'utf8').replace("connect-src 'self'", `connect-src 'self' ${SYNC_URL}`));
   fs.createReadStream(f).pipe(res);
 });
 const appPort = await listen(app);
@@ -30,7 +32,7 @@ const LOCAL = `http://localhost:${appPort}`; // passkeys refuse bare IP addresse
 
 const kv = new Map();
 let writes = 0, down = false;
-const env = { SYNC: { get: async k => kv.get(k) ?? null, put: async (k, v) => { writes++; kv.set(k, v); } }, ALLOWED_ORIGINS: `${ORIGIN},${LOCAL}` };
+const env = { SYNC: { get: async k => kv.get(k) ?? null, getWithMetadata: async k => ({ value: kv.get(k) ?? null, metadata: kv.has(k) ? { at: Date.now() / 1000 } : null }), put: async (k, v) => { writes++; kv.set(k, v); } }, ALLOWED_ORIGINS: `${ORIGIN},${LOCAL}` };
 const sync = http.createServer(async (req, res) => {
   if (down) { req.socket.destroy(); return; }
   const chunks = []; for await (const c of req) chunks.push(c);

@@ -11,7 +11,9 @@
 //   Packing goes by episode key, not list position, so episodes added to a show later can't shift anyone's marks.
 //   Film ids go in h, 3 bytes each: a 24-bit hash of the id (FNV-1a), matched against the film list on the device
 //   that opens the link (both read the same show files). Ids whose hash isn't unique in the list, or that aren't in it, travel as they are in x.
-// Unknown fields are kept as they are, so a newer app's settings survive a round trip through an older one.
+// Unknown settings (in `state`) are kept as they are, so a newer app's settings survive a round trip through an older one.
+// Added shows (`custom`) are the opposite: they are rebuilt from the known fields with their types checked (EPClean in
+// app.js), because their text ends up on the page and a file or link can come from anyone.
 //
 // Version 2 is what automatic sync sends (autosync.js, sync-merge.js): version 1 plus `sync`, the change clocks.
 // Files and links are still written as version 1, so a device that hasn't updated yet can read them.
@@ -191,7 +193,8 @@
     for (const [slug, c] of Object.entries(obj.custom || {})) {
       if (!SLUG_RE.test(slug) || !isObj(c) || !Number.isInteger(c.tvmaze) || c.tvmaze < 1 || typeof c.name !== 'string' || !c.name.trim()) throw bad(NOT_OURS);
       if (c.episodes !== undefined && !(Array.isArray(c.episodes) && c.episodes.every(e => isObj(e) && Number.isInteger(e.s) && Number.isInteger(e.e) && typeof e.title === 'string'))) throw bad(NOT_OURS);
-      custom[slug] = { ...c, slug, color: /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color : undefined };
+      custom[slug] = window.EPClean.show(slug, c);
+      if (!custom[slug]) throw bad(NOT_OURS);
     }
     const exported = typeof obj.exported === 'string' && !isNaN(Date.parse(obj.exported)) ? obj.exported : null;
     return isObj(obj.sync) ? { exported, state, custom, sync: obj.sync } : { exported, state, custom };

@@ -57,8 +57,11 @@
     const B = await ctx.loadBackup();
     const inc = B.normalize({ ...result, custom: {} });
     const custom = {};
-    for (const [slug, c] of Object.entries(result.custom || {})) {
-      if (!c || !Number.isInteger(c.tvmaze)) continue;
+    const C = window.EPClean;
+    for (const [slug, sent] of Object.entries(result.custom || {})) {
+      if (!C.slug(slug) || !C.isObj(sent) || !Number.isSafeInteger(sent.tvmaze) || sent.tvmaze < 1) continue;
+      // whoever has the code can write anything here, so only a plain name and a real colour are taken
+      const c = { tvmaze: sent.tvmaze, name: typeof sent.name === 'string' && sent.name.trim() ? sent.name : '', color: C.color(sent.color) };
       const mine = ctx.custom[slug];
       if (mine && mine.tvmaze === c.tvmaze) { custom[slug] = { ...mine, name: c.name || mine.name, color: c.color || mine.color }; continue; }
       try {

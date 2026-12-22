@@ -28,6 +28,46 @@
     return '#' + [16, 8, 0].map(s => ch(s).toString(16).padStart(2, '0')).join('');
   };
   const DEFAULT_ACCENT = '#c8362b';
+  // Links out of the page: https only, so data can never turn one into a script.
+  const safeUrl = (u, fallback = '') => /^https:\/\//i.test(typeof u === 'string' ? u : '') ? u : fallback;
+
+  // ---------- check an added show ----------
+  // Added shows can come from a backup file, a sync link, the sync server, TVmaze or an older copy of this app.
+  // Every one of them is rebuilt here from the fields below, each with its type checked; anything else is dropped.
+  // A new field on added shows has to be listed here, or it won't be kept. backup.js and autosync.js use this too.
+  const EPClean = (() => {
+    const isObj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+    const isStr = v => typeof v === 'string';
+    const isCount = v => Number.isSafeInteger(v) && v >= 0;
+    const isDate = v => isStr(v) && /^(\d{4}-\d\d-\d\d)?$/.test(v);
+    const slug = v => isStr(v) && /^[A-Za-z0-9][A-Za-z0-9_-]{0,119}$/.test(v);
+    const color = v => isStr(v) && /^#[0-9a-f]{6}$/i.test(v) ? v : undefined;
+    // field -> check, in the order they are saved. A field that fails is left out.
+    const EPISODE = { n: isCount, s: isCount, e: isCount, title: isStr, alt: isStr, airdate: isDate, writer: isStr, director: isStr,
+      runtime: v => v === null || isCount(v), tv: v => v === null || isCount(v), synopsis: isStr, synopsisSource: v => v === 'tvmaze' || v === 'wikipedia' };
+    const episode = e => {
+      if (!isObj(e) || !isCount(e.s) || !isCount(e.e) || !isStr(e.title)) return null;
+      const out = {};
+      for (const [k, good] of Object.entries(EPISODE)) if (good(e[k])) out[k] = e[k];
+      return out;
+    };
+    // The show under this slug, or null when it isn't one. Without a list of episodes (sync links) it has none here either.
+    const show = (key, c) => {
+      if (!slug(key) || !isObj(c) || !Number.isSafeInteger(c.tvmaze) || c.tvmaze < 1 || !isStr(c.name) || !c.name.trim()) return null;
+      const episodes = Array.isArray(c.episodes) ? c.episodes.map(episode).filter(Boolean) : null;
+      const out = { slug: key, name: c.name };
+      for (const k of ['years', 'network']) if (isStr(c[k])) out[k] = c[k];
+      out.tvmaze = c.tvmaze;
+      if (color(c.color)) out.color = c.color;
+      if (episodes) { out.count = episodes.length; out.seasons = new Set(episodes.map(e => e.s)).size; }
+      if (isStr(c.source)) out.source = c.source;
+      if (isDate(c.updated)) out.updated = c.updated;
+      if (episodes) out.episodes = episodes;
+      return out;
+    };
+    return { isObj, slug, color, episode, show };
+  })();
+  window.EPClean = EPClean;
 
   // ---------- storage ----------
   const STATE_KEY = 'episode-picker-v2';
@@ -39,7 +79,18 @@
 
   const state = readJSON(STATE_KEY, { shows: {}, pickFrom: 'all' });
   state.shows = state.shows || {};
-  const custom = readJSON(CUSTOM_KEY, {});
+  // Added shows are checked every time they're read, so one saved before these checks existed is cleaned too.
+  const readCustom = () => {
+    const raw = readJSON(CUSTOM_KEY, {}), out = {};
+    for (const [slug, c] of Object.entries(EPClean.isObj(raw) ? raw : {})) {
+      const s = EPClean.isObj(c) && EPClean.show(slug, { ...c, episodes: Array.isArray(c.episodes) ? c.episodes : [] });
+      if (s) out[slug] = s;
+    }
+    return { out, changed: JSON.stringify(out) !== JSON.stringify(raw) };
+  };
+  const saved = readCustom();
+  const custom = saved.out;
+  if (saved.changed) writeJSON(CUSTOM_KEY, custom);
   const saveState = () => writeJSON(STATE_KEY, state);
   const showState = slug => (state.shows[slug] ||= { watched: [], seasons: null, skipWatched: false });
 
@@ -106,7 +157,7 @@
       if (g.tier === 'guest') return `<div class="xo-note"><span class="badge guest">Guest</span> ${esc(g.note)}</div>`;
       const steps = g.eps.map((ref, j) => j === i
         ? `<li class="here"><b>${esc(epRef(ref))}</b> (this one)</li>`
-        : `<li><a href="${epHref(ref)}" data-ref="${ref.join('|')}">${esc(epRef(ref))}</a></li>`).join('');
+        : `<li><a href="${epHref(ref)}" data-ref="${esc(ref.join('|'))}">${esc(epRef(ref))}</a></li>`).join('');
       return `<div class="xo-note"><span class="badge xo">Crossover</span> <b>${esc(g.title)}</b>, part ${i + 1} of ${g.eps.length}
         <div>${esc(g.note)}</div><ol class="xo-steps">${steps}</ol></div>`;
     }).join('');
@@ -118,15 +169,16 @@
       if (t && a.isConnected) a.textContent = `${epRef([slug, +s, +e])}: ${t}`;
     });
   }
+  const isBuiltIn = slug => builtIn.some(s => s.slug === slug); // an added show never stands in for one of these
   const allShows = () => {
     const ids = new Set(builtIn.map(s => s.tvmaze));
-    const mine = Object.values(custom).filter(s => !ids.has(s.tvmaze)).map(s => ({ ...s, custom: true }));
+    const mine = Object.values(custom).filter(s => !ids.has(s.tvmaze) && !isBuiltIn(s.slug)).map(s => ({ ...s, custom: true }));
     return [...builtIn, ...mine];
   };
   const metaFor = slug => allShows().find(s => s.slug === slug);
   async function loadShow(slug) {
     if (loaded[slug]) return loaded[slug];
-    if (custom[slug]) return (loaded[slug] = { ...custom[slug], custom: true });
+    if (custom[slug] && !isBuiltIn(slug)) return (loaded[slug] = { ...custom[slug], custom: true });
     const r = await fetch(`shows/${encodeURIComponent(slug)}.json`);
     if (!r.ok) throw new Error('missing show');
     const show = await r.json();
@@ -255,7 +307,7 @@
       : `${e.via ? `Released on ${esc(e.via)}` : aired(e) ? 'Aired' : 'Airs'} ${esc(fmtDate(e.airdate))}${credits ? '<br>' + credits : ''}`;
     const links = [];
     if (!fillAbout(t, e)) { // no synopsis: link out instead
-      if (e.link) links.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">What's it about?</a>`);
+      if (safeUrl(e.link)) links.push(`<a href="${esc(e.link)}" target="_blank" rel="noopener">What's it about?</a>`);
       else if (e.id) links.push(`<a href="https://en.wikipedia.org/w/index.php?search=${encodeURIComponent(`${e.title} ${e.year || ''} film`)}" target="_blank" rel="noopener">What's it about?</a>`);
       else if (e.tv) links.push(`<a href="https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}" target="_blank" rel="noopener">What's it about?</a>`);
     }
@@ -275,7 +327,7 @@
     if (!e.synopsis) return false;
     $('[data-syn]', box).textContent = e.synopsis;
     const tvm = e.synopsisSource !== 'wikipedia';
-    const url = tvm ? (e.tv ? `https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}` : 'https://www.tvmaze.com/') : (e.synopsisUrl || e.link || 'https://en.wikipedia.org/');
+    const url = tvm ? (e.tv ? `https://www.tvmaze.com/episodes/${encodeURIComponent(e.tv)}` : 'https://www.tvmaze.com/') : safeUrl(e.synopsisUrl, safeUrl(e.link, 'https://en.wikipedia.org/'));
     $('[data-credit]', box).innerHTML = `Summary from <a href="${esc(url)}" target="_blank" rel="noopener">${tvm ? 'TVmaze' : 'Wikipedia'}</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>`;
     btn.onclick = () => {
       const open = btn.getAttribute('aria-expanded') !== 'true';
@@ -373,7 +425,7 @@
         <div class="band"><span>${esc(s.name)}</span></div>
         <div class="info">
           <div>${esc(s.years || '')}${s.network ? ' · ' + esc(s.network) : ''}${s.custom ? '<span class="tag" title="Added in the app, saved on this device">This device</span>' : ''}</div>
-          <div><b>${s.count}</b> ${unit(s, s.count)}${w ? ` · <b>${w}</b> watched` : ''}</div>
+          <div><b>${esc(s.count)}</b> ${unit(s, s.count)}${w ? ` · <b>${w}</b> watched` : ''}</div>
           <div class="progress" aria-label="${pct}% watched"><i style="width:${pct}%"></i></div>
         </div>
       </a>`;
@@ -469,7 +521,7 @@
         const done = seq.filter(isWatchedRef).length;
         const next = seq.find(x => !isWatchedRef(x));
         $('[data-next]', card).innerHTML = next
-          ? `Next up: <b>${esc(shortName(next.slug))} ${code(next.e)}</b> ${esc(next.e.title)}`
+          ? `Next up: <b>${esc(shortName(next.slug))} ${esc(code(next.e))}</b> ${esc(next.e.title)}`
           : 'You’ve finished both shows.';
         $('[data-prog]', card).style.width = `${Math.round(done / seq.length * 100)}%`;
         $('.progress', card).setAttribute('aria-label', `${done} of ${seq.length} watched`);
@@ -623,8 +675,8 @@
         const xo = xs.find(y => y.group.tier === 'crossover'), gu = xs.find(y => y.group.tier === 'guest');
         const sub = xo ? `<span class="sub"><span class="badge xo">Crossover</span> ${esc(xo.group.title)}, part ${xo.i + 1} of ${xo.group.eps.length}</span>`
           : gu ? `<span class="sub"><span class="badge guest">Guest</span> ${esc(gu.group.note)}</span>` : '';
-        html += `<div class="row${w ? ' watched' : ''}${xo ? ' xo' : ''}" data-id="${x.slug}:${epKey(x.e)}" tabindex="0" role="button" aria-label="${esc(shortName(x.slug) + ' ' + code(x.e) + ' ' + x.e.title)}">
-          <span class="se"><span class="pill-show" style="--c:${esc(m.color || colorFor(x.slug))}">${esc(shortName(x.slug))}</span>${code(x.e)}</span>
+        html += `<div class="row${w ? ' watched' : ''}${xo ? ' xo' : ''}" data-id="${esc(`${x.slug}:${epKey(x.e)}`)}" tabindex="0" role="button" aria-label="${esc(shortName(x.slug) + ' ' + code(x.e) + ' ' + x.e.title)}">
+          <span class="se"><span class="pill-show" style="--c:${esc(m.color || colorFor(x.slug))}">${esc(shortName(x.slug))}</span>${esc(code(x.e))}</span>
           <span class="t">${esc(x.e.title)}${sub}</span>
           <span class="d">${esc(fmtDate(x.e.airdate))}</span>
           <button class="check" type="button" aria-label="Watched" aria-pressed="${w}" title="Mark as watched">${w ? '✓' : ''}</button>
@@ -758,7 +810,7 @@
         const on = (hol ? hol.id : '') === h.id;
         return `<button type="button" class="chip hol-chip" role="radio" data-h="${esc(h.id)}" aria-checked="${on}" aria-pressed="${on}">${esc(h.name)}${h.eps ? ` <span class="n">${h.eps.length}</span>` : ''}</button>`;
       }).join('');
-      $('#seasonChips').innerHTML = seasons.map(s => `<button type="button" class="chip" data-s="${s}" aria-pressed="${on.has(s)}" aria-label="Season ${s}">${s}</button>`).join('')
+      $('#seasonChips').innerHTML = seasons.map(s => `<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${on.has(s)}" aria-label="Season ${esc(s)}">${esc(s)}</button>`).join('')
         + `<button type="button" class="chip small" data-all>${allOn ? 'None' : 'All'}</button>`;
     };
     if ($('#holidayChips')) $('#holidayChips').addEventListener('click', ev => {
@@ -903,11 +955,11 @@
         // one button per season (or group, for films): marks every aired item shown in this group, or unmarks them if all are watched
         const keys = eps.filter(aired).map(epKey);
         const allW = keys.length && keys.every(k => st.watched.includes(k));
-        const seasonBtn = keys.length ? `<button type="button" class="season-all${allW ? ' on' : ''}" data-keys="${keys.join(',')}" aria-pressed="${!!allW}">${allW ? 'Unmark all' : 'Mark all watched'}</button>` : '';
+        const seasonBtn = keys.length ? `<button type="button" class="season-all${allW ? ' on' : ''}" data-keys="${esc(keys.join(','))}" aria-pressed="${!!allW}">${allW ? 'Unmark all' : 'Mark all watched'}</button>` : '';
         // size guess for off-screen groups (see .season in app.css), so short groups don't leave gaps while scrolling
         const est = `style="contain-intrinsic-size: auto ${60 + eps.length * rowGuess}px"`;
-        html += byNight ? `<div class="season" ${est}><h3 class="decade">${s ? 'Halloweenies ' + s : 'Not watched yet'} <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">`
-          : films ? `<div class="season" ${est}><h3 class="decade">${s}s <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">` : `<div class="season" ${est}><h3>Season ${s} <span>${yearsOf(s)}</span>${seasonBtn}</h3><div class="rows">`;
+        html += byNight ? `<div class="season" ${est}><h3 class="decade">${s ? 'Halloweenies ' + esc(s) : 'Not watched yet'} <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">`
+          : films ? `<div class="season" ${est}><h3 class="decade">${esc(s)}s <span>${eps.length} ${unit(show, eps.length)}</span>${seasonBtn}</h3><div class="rows">` : `<div class="season" ${est}><h3>Season ${esc(s)} <span>${esc(yearsOf(s))}</span>${seasonBtn}</h3><div class="rows">`;
         for (const e of eps) {
           const w = isWatched(e), up = !aired(e);
           const credit = films ? (e.director ? 'Directed by ' + e.director : '')
@@ -916,10 +968,10 @@
           const pickLine = e.picker ? `<span class="sub">Picked by ${hl(e.picker, q)}</span>` : '';
           const tagLine = e.tag ? `<span class="sub"><span class="badge guest">${esc(e.tag)}</span></span>` : '';
           const altLine = e.alt && q.trim() && norm(e.alt).includes(norm(q.trim())) ? `<span class="sub">also listed as ${hl(e.alt, q)}</span>` : '';
-          html += `<div class="row${w ? ' watched' : ''}${up ? ' upcoming' : ''}${xoversFor(slug, e).some(x => x.group.tier === 'crossover') ? ' xo' : ''}${current && epKey(current) === epKey(e) ? ' current' : ''}" data-k="${epKey(e)}" tabindex="0" role="button" aria-label="${esc(code(e) + ' ' + e.title)}">
-            <span class="se">${code(e)}</span>
+          html += `<div class="row${w ? ' watched' : ''}${up ? ' upcoming' : ''}${xoversFor(slug, e).some(x => x.group.tier === 'crossover') ? ' xo' : ''}${current && epKey(current) === epKey(e) ? ' current' : ''}" data-k="${esc(epKey(e))}" tabindex="0" role="button" aria-label="${esc(code(e) + ' ' + e.title)}">
+            <span class="se">${esc(code(e))}</span>
             <span class="t">${hl(e.title, q)}${altLine}${noteLine}${tagLine}${holLine(e)}${xoLine(e)}${credit ? `<span class="sub">${hl(credit, q)}</span>` : ''}${pickLine}</span>
-            <span class="d${e.rating ? ' rating' : ''}"${e.rating ? ` aria-label="Rated ${e.ghosts ? e.ghosts + ' ghosts' : esc(e.rating)}"` : ''}>${e.rating ? esc(e.rating) : films ? (e.runtime ? e.runtime + ' min' : '') : up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
+            <span class="d${e.rating ? ' rating' : ''}"${e.rating ? ` aria-label="Rated ${esc(e.ghosts ? e.ghosts + ' ghosts' : e.rating)}"` : ''}>${e.rating ? esc(e.rating) : films ? (e.runtime ? esc(e.runtime) + ' min' : '') : up ? 'Upcoming' : esc(fmtDate(e.airdate))}</span>
             <button class="check" type="button" aria-label="Watched" aria-pressed="${w}" title="Mark as watched">${w ? '✓' : ''}</button>
           </div>`;
         }
@@ -1009,14 +1061,15 @@
     const s = info || {};
     const episodes = eps.filter(e => e.number && (e.type || 'regular') === 'regular')
       .sort((a, b) => a.season - b.season || a.number - b.number)
-      .map((e, i) => {
+      .map(e => {
         const synopsis = e.summary ? new DOMParser().parseFromString(e.summary, 'text/html').body.textContent.replace(/\s+/g, ' ').trim() : '';
-        return { n: i + 1, s: e.season, e: e.number, title: e.name || `Episode ${e.number}`, alt: '', airdate: e.airdate || '', writer: '', director: '', runtime: e.runtime, tv: e.id,
-          ...(synopsis && { synopsis, synopsisSource: 'tvmaze' }) };
-      });
+        return EPClean.episode({ n: 0, s: Number(e.season), e: Number(e.number), title: e.name || `Episode ${e.number}`, alt: '', airdate: e.airdate || '', writer: '', director: '', runtime: e.runtime, tv: e.id,
+          ...(synopsis && { synopsis, synopsisSource: 'tvmaze' }) });
+      }).filter(Boolean);
+    episodes.forEach((e, i) => { e.n = i + 1; });
     const years = base ? base.years : yearsLabel(s.premiered, s.ended);
-    return {
-      slug: base ? base.slug : `tvm-${id}`,
+    const slug = base ? base.slug : `tvm-${id}`;
+    const show = EPClean.show(slug, {
       name: base ? base.name : s.name,
       years,
       network: base ? base.network : ((s.network || s.webChannel || {}).name || ''),
@@ -1027,7 +1080,9 @@
       source: 'TVmaze',
       updated: localToday(),
       episodes,
-    };
+    });
+    if (!show) throw new Error('not a show');
+    return show;
   }
   const yearsLabel = (a, b) => {
     const y1 = (a || '').slice(0, 4), y2 = (b || '').slice(0, 4);
@@ -1070,7 +1125,7 @@
           const inApp = have.get(s.id);
           return `<div class="result">
             <div><div class="name">${esc(s.name)}</div><div class="facts">${esc(facts)}</div></div>
-            ${inApp ? `<a class="go" href="#/show/${encodeURIComponent(inApp)}" style="text-decoration:none">Open</a>` : `<button class="go" type="button" data-id="${s.id}">Add</button>`}
+            ${inApp ? `<a class="go" href="#/show/${encodeURIComponent(inApp)}" style="text-decoration:none">Open</a>` : `<button class="go" type="button" data-id="${esc(s.id)}">Add</button>`}
           </div>`;
         }).join('');
       } catch (_) {
@@ -1115,7 +1170,7 @@
     Object.assign(state, readJSON(STATE_KEY, {}));
     state.shows = state.shows || {};
     for (const k of Object.keys(custom)) delete custom[k];
-    Object.assign(custom, readJSON(CUSTOM_KEY, {}));
+    Object.assign(custom, readCustom().out);
     // Only added shows can change here; built-in ones stay loaded (no refetch, and no re-read of a sheet-backed list)
     for (const k of Object.keys(loaded)) if (loaded[k].custom || custom[k]) delete loaded[k];
     syncChanged(opts);

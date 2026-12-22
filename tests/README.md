@@ -46,10 +46,14 @@ Run only some suites by name, for example `node tests/run.mjs ghibli simpsons`, 
 | `halloweenies.test.cjs` | Sheet-backed list with a stubbed sheet (`fixtures/halloweenies.csv`): live, down, renamed, cut, blank, edited |
 | `auto-update.test.mjs` | An installed copy picks up a new deploy by itself when reopened, reloads once, no loop. Local only |
 | `autosync.test.mjs` | Two devices syncing through a local copy of the sync Worker (never the real one), and the sync-code passkey (Chromium's virtual authenticator on `localhost`; a stand-in in WebKit). Local only |
+| `security.test.mjs` | Crafted backup file, link, saved show, sync record and TVmaze answer never run script; the content policy and headers, at a Pages-style and a Cloudflare-style address. Outside addresses are stubbed. Local only |
 | `../tools/sync-worker/test.mjs` | Sync merge and Worker unit tests. Local only |
 
 ## Keeping them current
 
+- `main` uses the real TVmaze and runs once per engine. The whole set takes a few minutes in a row; suites don't share anything, so
+  several `node tests/run.mjs <name>` can run at the same time.
+- `autosync.test.mjs` adds its local sync server to the page's content policy as it serves it. The real policy never lists a local address.
 - The cache name is read from `sw.js`, so bumping `CACHE` needs no test change.
 - Some checks assert real totals: 6 shows, 1,391 episodes, 102 films, 824 Simpsons episodes, holiday
   counts. Adding a show or episodes means updating those numbers, mostly in `main.test.mjs` and

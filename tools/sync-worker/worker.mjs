@@ -2,12 +2,20 @@
 // One record per sync code. No accounts: the code is the secret, 128 random bits, made on the device.
 //   GET  /v1/s/<code>  -> 200 stored backup, or 404 if nothing is stored yet
 //   PUT  /v1/s/<code>  -> merges the sent backup into the stored one, stores it if anything changed, returns the result
+// A record nobody syncs for KEEP_DAYS deletes itself. Syncing keeps it alive, even when nothing changed.
 // The merge is the app's own (sync-merge.js), so the server and every device agree on who wins.
 import '../../sync-merge.js';
 
 const { merge, sameContent } = globalThis.EpisodeSync;
 const CODE = /^[A-Za-z0-9_-]{22}$/;
-const MAX_BYTES = 256 * 1024;
+// The biggest record to expect: every built-in episode marked since sync was on is 46 KB, and 20 added shows of
+// 150 episodes on top make it 131 KB (measured 2026-12-22). KV's free plan holds 1 GB in all.
+const MAX_BYTES = 192 * 1024;
+const DAY = 86400;
+const KEEP_DAYS = 400;
+// KV can't extend an expiry without writing the record again, and the free plan has 1,000 writes a day. So each record
+// carries the date it was written, and a sync that changes nothing only writes when that is over a month ago.
+const RENEW_DAYS = 30;
 const DEFAULT_ORIGINS = 'https://ajazz16.github.io,https://episode-picker.ajazz16.workers.dev,https://episodes.alexzarnoski.com';
 
 function cors(req, env) {
@@ -34,6 +42,22 @@ function looksRight(b) {
   return true;
 }
 
+// The body as text, or null when it's over the limit. A body that says it's too big is never read; one that doesn't
+// say (or lies) is dropped as soon as it goes over.
+async function readBody(req) {
+  if (Number(req.headers.get('Content-Length')) > MAX_BYTES) return null;
+  if (!req.body) return '';
+  const reader = req.body.getReader(), utf8 = new TextDecoder();
+  let size = 0, text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + utf8.decode();
+    size += value.byteLength;
+    if (size > MAX_BYTES) { reader.cancel().catch(() => {}); return null; }
+    text += utf8.decode(value, { stream: true });
+  }
+}
+
 export default {
   async fetch(req, env) {
     const h = cors(req, env);
@@ -55,19 +79,26 @@ export default {
     }
 
     if (req.method === 'PUT') {
-      const text = await req.text();
-      if (text.length > MAX_BYTES) return json({ error: 'too big' }, 413, h);
+      const text = await readBody(req);
+      if (text === null) return json({ error: 'too big' }, 413, h);
       let incoming;
       try { incoming = JSON.parse(text); } catch (_) { return json({ error: 'bad json' }, 400, h); }
       if (!looksRight(incoming)) return json({ error: 'not an Episode Picker backup' }, 400, h);
 
-      const storedText = await env.SYNC.get(key);
+      const { value: storedText, metadata } = await env.SYNC.getWithMetadata(key);
       let stored = null;
       try { stored = storedText ? JSON.parse(storedText) : null; } catch (_) { stored = null; }
       const result = stored ? merge(stored, incoming) : merge(null, incoming);
-      if (!stored || !sameContent(stored, result)) {
-        try { await env.SYNC.put(key, JSON.stringify(result)); }
-        catch (_) { return json({ error: 'busy' }, 429, { ...h, 'Retry-After': '2' }); } // KV: 1 write/s per key, 1,000 writes/day on the free plan
+      const changed = !stored || !sameContent(stored, result);
+      const now = Math.floor(Date.now() / 1000);
+      // records from before expiry existed have no date, so they get one the next time their owner syncs
+      const renew = !(metadata && now - metadata.at < RENEW_DAYS * DAY);
+      if (changed || renew) {
+        const record = JSON.stringify(result);
+        // merging can only add up to more than one body's worth, so the total has the same limit
+        if (changed && new TextEncoder().encode(record).length > MAX_BYTES) return json({ error: 'too big' }, 413, h);
+        try { await env.SYNC.put(key, record, { expirationTtl: KEEP_DAYS * DAY, metadata: { at: now } }); }
+        catch (_) { if (changed) return json({ error: 'busy' }, 429, { ...h, 'Retry-After': '2' }); } // KV: 1 write/s per key, 1,000 writes/day on the free plan. A missed renewal just waits for the next sync.
       }
       return json(result, 200, h);
     }
