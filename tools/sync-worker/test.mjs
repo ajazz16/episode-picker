@@ -194,4 +194,35 @@ await test('worker: a heavy real record fits (30 added shows of 150 episodes, al
   assert.equal((await call('PUT', `/v1/s/${'heavy'.padEnd(22, 'A')}`, { app: 'episode-picker', version: 2, state: { shows }, sync: { marks } })).status, 200);
 });
 
+await test('worker: request limits count per visitor, spare quiet syncs, and never break a sync by failing', async () => {
+  const limiter = max => { const n = new Map(); return { n, limit: async ({ key }) => { n.set(key, (n.get(key) || 0) + 1); return { success: n.get(key) <= max }; } }; };
+  const code = 'limit'.padEnd(22, 'A'), backup = i => ({ app: 'episode-picker', version: 1, state: { shows: { x: { watched: [`${i}x1`] } } } });
+  const send = (e, ip, body, method = 'PUT', c = code) => worker.fetch(new Request(`https://sync.example/v1/s/${c}`, { method, body: body && JSON.stringify(body), headers: { 'CF-Connecting-IP': ip, Origin: 'https://ajazz16.github.io' } }), e);
+
+  let e = { SYNC: fakeKV(), REQUESTS: limiter(100), WRITES: limiter(2) };
+  assert.equal((await send(e, '203.0.113.1', backup(1))).status, 200);
+  assert.equal((await send(e, '203.0.113.1', backup(2))).status, 200);
+  assert.equal((await send(e, '203.0.113.1', backup(2))).status, 200, 'nothing changed: not counted as a write');
+  const r = await send(e, '203.0.113.1', backup(3), 'PUT', 'other'.padEnd(22, 'A'));
+  assert.equal(r.status, 429, 'a new code does not get round it');
+  assert.equal(r.headers.get('Retry-After'), '60');
+  assert.equal(r.headers.get('Access-Control-Allow-Origin'), 'https://ajazz16.github.io', 'the app can read the answer');
+  assert.equal(e.SYNC.writes, 2);
+  assert.equal((await send(e, '203.0.113.2', backup(3))).status, 200, 'someone else is unaffected');
+  const rec = e.SYNC.m.get('s:' + code); rec.metadata = { at: 1 };
+  assert.equal((await send(e, '203.0.113.1', JSON.parse(rec.value))).status, 200, 'a renewal over the limit just waits');
+
+  e = { SYNC: fakeKV(), REQUESTS: limiter(1) };
+  assert.equal((await send(e, '203.0.113.1', null, 'GET')).status, 404);
+  assert.equal((await send(e, '203.0.113.1', null, 'GET')).status, 429);
+  assert.equal((await send(e, '2001:db8:1:2::5', null, 'GET')).status, 404);
+  assert.equal((await send(e, '2001:0DB8:1:2:aaaa:bbbb:cccc:dddd', null, 'GET')).status, 429, 'same IPv6 network');
+  assert.equal((await send(e, '2001:db8:1:3::5', null, 'GET')).status, 404, 'another IPv6 network');
+  assert.equal((await send(e, '2001:db8::7', null, 'GET')).status, 404);
+  assert.ok(e.REQUESTS.n.has('2001:db8:0:0'));
+
+  e = { SYNC: fakeKV(), REQUESTS: { limit: async () => { throw new Error('down'); } }, WRITES: { limit: async () => { throw new Error('down'); } } };
+  assert.equal((await send(e, '203.0.113.1', backup(1))).status, 200);
+});
+
 console.log(`\n${passed} passed`);

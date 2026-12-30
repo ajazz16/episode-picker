@@ -18,6 +18,22 @@ const KEEP_DAYS = 400;
 const RENEW_DAYS = 30;
 const DEFAULT_ORIGINS = 'https://ajazz16.github.io,https://episode-picker.ajazz16.workers.dev,https://episodes.alexzarnoski.com';
 
+// Who is asking, for the request limits: the address, or for IPv6 its first half (one home or phone gets all of that half,
+// so counting single addresses would limit nothing). Friends on one Wi-Fi share a count, so the limits leave room for a party.
+function visitor(req) {
+  const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!ip.includes(':')) return ip;
+  const [left, right] = ip.toLowerCase().split('::');
+  const a = left ? left.split(':') : [], b = right ? right.split(':') : [];
+  const full = right === undefined ? a : [...a, ...Array(Math.max(0, 8 - a.length - b.length)).fill('0'), ...b];
+  return full.slice(0, 4).map(g => g.replace(/^0+(?=.)/, '')).join(':');
+}
+// true when this visitor is over the limit. No limiter (tests, an old config) or a fault in it never stops a sync.
+async function over(limiter, req) {
+  if (!limiter) return false;
+  try { return !(await limiter.limit({ key: visitor(req) })).success; } catch (_) { return false; }
+}
+
 function cors(req, env) {
   const allowed = (env.ALLOWED_ORIGINS || DEFAULT_ORIGINS).split(',').map(s => s.trim()).filter(Boolean);
   const origin = req.headers.get('Origin');
@@ -72,6 +88,8 @@ export default {
     const m = /^\/v1\/s\/([^/]+)$/.exec(pathname);
     if (!m || !CODE.test(m[1])) return json({ error: 'not found' }, 404, h);
     const key = 's:' + m[1];
+    const slowDown = () => json({ error: 'busy' }, 429, { ...h, 'Retry-After': '60' });
+    if (await over(env.REQUESTS, req)) return slowDown();
 
     if (req.method === 'GET') {
       const stored = await env.SYNC.get(key);
@@ -97,6 +115,8 @@ export default {
         const record = JSON.stringify(result);
         // merging can only add up to more than one body's worth, so the total has the same limit
         if (changed && new TextEncoder().encode(record).length > MAX_BYTES) return json({ error: 'too big' }, 413, h);
+        // a renewal that's over the limit waits for a later sync; a change is refused, and the app sends it again
+        if (await over(env.WRITES, req)) return changed ? slowDown() : json(result, 200, h);
         try { await env.SYNC.put(key, record, { expirationTtl: KEEP_DAYS * DAY, metadata: { at: now } }); }
         catch (_) { if (changed) return json({ error: 'busy' }, 429, { ...h, 'Retry-After': '2' }); } // KV: 1 write/s per key, 1,000 writes/day on the free plan. A missed renewal just waits for the next sync.
       }

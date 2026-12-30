@@ -10,3 +10,16 @@ ALLOWED_ORIGINS = "https://ajazz16.github.io,https://episode-picker.ajazz16.work
 binding = "SYNC"
 # Created 2026-12-02 with `npx wrangler kv namespace create SYNC`.
 id = "73e686910eea4911b82eb251788f504d"
+
+# Request limits per visitor (needs Wrangler 4.36 or later). Cloudflare counts them per location and only roughly.
+# The app syncs 4 seconds after a change and every 5 minutes, so one device can't pass 15 a minute.
+[[ratelimits]]
+name = "REQUESTS"
+namespace_id = "7301"
+simple = { limit = 120, period = 60 }
+
+# Only syncs that store something: the free plan has 1,000 of those a day for everyone together.
+[[ratelimits]]
+name = "WRITES"
+namespace_id = "7302"
+simple = { limit = 30, period = 60 }

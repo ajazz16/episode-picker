@@ -20,3 +20,10 @@ Decisions
 
 Checked against the real thing: the sheet and TVmaze through the policy (Chromium and WebKit), the Worker and the site's headers
 in `wrangler dev`. The live sync storage was not read, so the size limit comes from worked-out records.
+
+Added 2026-12-30 (branch claude/beta-cleanup)
+- The sync Worker limits requests per visitor with Cloudflare's rate limiting binding, so it stays on its workers.dev address.
+  Tried in `wrangler dev`: 30 of 40 writes and 80 of the next 100 reads got through in one minute, and the next minute was normal.
+- The audit's point about friends' first names was wrong: "picker" is empty in all 77 rows of shows/halloweenies.json, in every
+  version in git, and the live sheet has no such column. Nothing to remove. If the group ever adds a "Picked By" column, the
+  names would show in the public app and, after a refresh of the saved copy, in this repo.
