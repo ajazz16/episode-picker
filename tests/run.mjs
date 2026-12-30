@@ -33,6 +33,7 @@ const SUITES = [
   ['auto-update', 'auto-update.test.mjs', [], true],
   ['autosync', 'autosync.test.mjs', [], true],
   ['security', 'security.test.mjs', [], true],
+  ['moved', 'moved.test.mjs', [], true],
   ['sync-worker unit', '../tools/sync-worker/test.mjs', [], true],
 ].filter(([name]) => !only.length || only.some(o => name.includes(o)));
 

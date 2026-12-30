@@ -192,12 +192,16 @@ async function run(type, name) {
   ctx = await browser.newContext({ viewport: { width: 1000, height: 800 } });
   page = await ctx.newPage();
   await page.goto(`${BASE}/#/`);
-  await page.waitForFunction(async cache => {
-    const r = await navigator.serviceWorker.getRegistration(); if (!r || !r.active) return false;
+  // Asked with evaluate, which waits for the answer: waitForFunction took the promise itself as a yes, so the page was
+  // sometimes reloaded while the service worker was still installing, and Chromium then left that page without one.
+  const cached = () => page.evaluate(async cache => {
+    const r = await navigator.serviceWorker.getRegistration(); if (!r || !r.active || r.active.state !== 'activated') return false;
     const c = await caches.open(cache);
     return !!(await c.match('shows/simpsons.json')) && !!(await c.match('shows/ghibli.json')) && !!(await c.match('shows/buffy.json'));
-  }, CACHE, { timeout: 30000 });
-  ok(true, `${name}: SW cached the shows in ${CACHE}`);
+  }, CACHE);
+  let ready = false;
+  for (const end = Date.now() + 30000; !ready && Date.now() < end;) { ready = await cached(); if (!ready) await page.waitForTimeout(100); }
+  ok(ready, `${name}: SW cached the shows in ${CACHE}`);
   await page.reload();
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 10000 });
   await ctx.setOffline(true);

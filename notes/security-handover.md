@@ -27,3 +27,6 @@ Added 2026-12-30 (branch claude/beta-cleanup)
 - The audit's point about friends' first names was wrong: "picker" is empty in all 77 rows of shows/halloweenies.json, in every
   version in git, and the live sheet has no such column. Nothing to remove. If the group ever adds a "Picked By" column, the
   names would show in the public app and, after a refresh of the saved copy, in this repo.
+- "We've moved" notice on the two old addresses, live 2026-12-30. Next step, only when Alex says so: switch them off after people have had
+  a couple of weeks (workers_dev false in wrangler.jsonc, GitHub Pages off). A passkey saved at an old address doesn't work at the new
+  one; the sync code does. The Home Screen steps were tested with a stand-in for iOS's app mode, not on an iPhone.

@@ -47,6 +47,7 @@ Run only some suites by name, for example `node tests/run.mjs ghibli simpsons`, 
 | `auto-update.test.mjs` | An installed copy picks up a new deploy by itself when reopened, reloads once, no loop. Local only |
 | `autosync.test.mjs` | Two devices syncing through a local copy of the sync Worker (never the real one), and the sync-code passkey (Chromium's virtual authenticator on `localhost`; a stand-in in WebKit). Local only |
 | `security.test.mjs` | Crafted backup file, link, saved show, sync record and TVmaze answer never run script; the content policy and headers, at a Pages-style and a Cloudflare-style address. Outside addresses are stubbed. Local only |
+| `moved.test.mjs` | The "we've moved" notice on the old addresses: the list arrives by link, by sync and by pasted code; nothing saved; sync server down. Local only |
 | `../tools/sync-worker/test.mjs` | Sync merge and Worker unit tests. Local only |
 
 ## Keeping them current
