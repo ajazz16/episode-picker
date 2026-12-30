@@ -409,6 +409,76 @@
     return renderHome();
   }
 
+  // ----- "we've moved" notice, only on the old addresses -----
+  const NEW_HOME = 'https://episodes.alexzarnoski.com/';
+  const OLD_HOSTS = ['ajazz16.github.io', 'episode-picker.ajazz16.workers.dev'];
+  const hasMoved = OLD_HOSTS.includes(location.host);
+  // An app added to the Home Screen (or the Mac's Dock) from Safari keeps its own storage: a link opened from it can't
+  // reach the new app's list. So there the list travels by sync code; everywhere else one link carries it.
+  const ownStorage = () => navigator.standalone === true
+    || (/Apple/.test(navigator.vendor) && matchMedia('(display-mode: standalone)').matches);
+  function movedHTML() {
+    const marks = Object.values(state.shows).reduce((n, s) => n + ((s && s.watched) || []).length, 0);
+    const added = Object.keys(custom).length;
+    const synced = !!(readJSON('episode-picker-sync-v1', null) || {}).code;
+    const where = `<b>${esc(new URL(NEW_HOME).host)}</b>`;
+    const list = [marks && `${marks.toLocaleString('en-US')} watched mark${marks === 1 ? '' : 's'}`, added && `${added} added show${added === 1 ? '' : 's'}`].filter(Boolean).join(' and ');
+    let body;
+    if (ownStorage()) {
+      const spot = navigator.maxTouchPoints > 0 ? 'Home Screen' : 'Dock';
+      const add = `Open ${where} in Safari and add it to your ${spot}.`;
+      body = list || synced ? `<p>This old copy will be switched off soon. Three steps bring your ${list || 'list'} along:</p>
+        <ol class="moved-steps">
+          <li><span>Copy your sync code.${synced ? '' : ' This also turns on automatic sync, which keeps your list on the app’s sync server.'}</span>
+            <button class="pick-btn small" id="moveCodeBtn" type="button">Copy my sync code</button></li>
+          <li><span>${add}</span></li>
+          <li><span>In the new app, open <b>Backup & sync</b>, paste the code and tap <b>Use code</b>.</span></li>
+        </ol>` : `<p>This old copy will be switched off soon. ${add} There’s nothing saved here to bring along.</p>`;
+    } else if (list || synced) {
+      body = `<p>The new address is ${where}. This old one will be switched off soon, so bring your ${list || 'list'} along. Nothing here is deleted.</p>
+        <div class="btn-row"><button class="pick-btn small" id="moveBtn" type="button">Take my list there</button></div>`;
+    } else {
+      body = `<p>The new address is ${where}. This old one will be switched off soon. There’s nothing saved here to bring along.</p>
+        <div class="btn-row"><a class="pick-btn small" href="${esc(NEW_HOME)}">Go to the new address</a></div>`;
+    }
+    return `<section class="card backup moved" aria-labelledby="movedHead"><h2 id="movedHead">Episode Picker has moved</h2>${body}<div class="pool" id="moveStatus" role="status"></div></section>`;
+  }
+  function wireMoved() {
+    const say = t => { const el = $('#moveStatus'); if (el) el.textContent = t; };
+    const link = $('#moveBtn'), codeBtn = $('#moveCodeBtn');
+    // sends this device's latest changes first; false when the server couldn't be reached
+    const syncUp = async A => { await A.syncNow(); await A.syncNow(); return !A.status().error; };
+    if (link) link.addEventListener('click', async () => {
+      link.disabled = true; say('Getting your list ready...');
+      try {
+        const B = await loadBackup(), A = window.EPAutoSync, st = A.status();
+        if (st.on && !await syncUp(A)) throw 0;
+        const ids = slug => loadShow(slug).then(sh => sh.episodes.map(e => e.id).filter(Boolean));
+        location.href = NEW_HOME + (st.on ? `#/sync/${st.code}` : `#/import/${await B.toCode(B.snapshot(state, custom, { full: false }), ids)}`);
+        setTimeout(() => { link.disabled = false; say(''); }, 3000); // still here, or back again
+      } catch (_) { link.disabled = false; say('Couldn’t get your list ready. Check your connection and try again.'); }
+    });
+    if (codeBtn) {
+      loadBackup().catch(() => {}); // ready before the tap: Safari only allows copying right after one
+      codeBtn.addEventListener('click', async () => {
+        codeBtn.disabled = true;
+        try {
+          await loadBackup();
+          const A = window.EPAutoSync;
+          if (!A.status().on && !A.turnOn()) throw 0;
+          const code = A.status().code;
+          const copied = await navigator.clipboard.writeText(code).then(() => true, () => false);
+          say('Saving your list...');
+          const ok = await syncUp(A);
+          say(!ok ? 'Couldn’t reach the sync server. Check your connection and tap the button again.'
+            : copied ? 'Copied, and your list is saved. Now do step 2.'
+            : `Your list is saved. Copy this code yourself: ${code}`);
+        } catch (_) { say('That didn’t work. Check your connection and try again.'); }
+        codeBtn.disabled = false;
+      });
+    }
+  }
+
   // ----- home -----
   function renderHome() {
     setTheme(DEFAULT_ACCENT);
@@ -431,7 +501,7 @@
       </a>`;
     }).join('');
 
-    view().innerHTML = `
+    view().innerHTML = `${hasMoved ? movedHTML() : ''}
       <section class="card picker" aria-label="Surprise me from any show">
         ${ticketHTML({ code: "Can't decide?", title: 'Surprise me', meta: 'Pick from all your shows, or choose one show below.' })}
         <button class="pick-btn" id="surpriseBtn" type="button"></button>
@@ -460,6 +530,8 @@
       <a class="order-link" href="#/backup"><span><b>Backup & sync</b> Save your watched marks to a file, or move them to another device.</span><span aria-hidden="true">&#8594;</span></a>
       <p class="note">Shows marked “This device” were added in the app and live in this browser only.
       Built-in shows come from TVmaze and Wikipedia. Watched marks are saved in this browser.</p>`;
+
+    if (hasMoved) wireMoved();
 
     const renderChips = () => {
       const wrap = $('#showChips');
